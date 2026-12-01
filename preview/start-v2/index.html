@@ -3,6 +3,7 @@
 <head>
 <meta name="robots" content="noindex,nofollow">
 
+
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0A0A0A">
@@ -496,6 +497,196 @@
     </div>
   </footer>
 
-  
+  <script>
+  (function(){
+    /* The decoder rules below are the same free rules the Get Hired Kit page runs, copied here so that page is not touched. Nothing is sent anywhere: the post is read in the browser only. */
+    var TOOLS=["Gmail","Google Workspace","Google Sheets","Google Docs","Google Drive","Google Calendar","Outlook","Microsoft 365","Excel","Microsoft Word","MS Word","PowerPoint","Asana","Trello","ClickUp","Notion","Monday.com","Airtable","Basecamp","Slack","Microsoft Teams","Zoom","Loom","Calendly","Acuity","Canva","Adobe","Photoshop","Figma","CapCut","Premiere","HubSpot","Salesforce","GoHighLevel","GHL","Pipedrive","Zoho","Keap","ActiveCampaign","Mailchimp","Klaviyo","ConvertKit","Kit","Flodesk","MailerLite","QuickBooks","Xero","FreshBooks","Wave","Stripe","PayPal","Shopify","WooCommerce","WordPress","Squarespace","Wix","Kajabi","Teachable","Thinkific","Etsy","eBay","Amazon Seller Central","Zapier","Make.com","ManyChat","ChatGPT","Later","Hootsuite","Buffer","Metricool","Planoly","Meta Business Suite","LinkedIn","Instagram","TikTok","Pinterest","YouTube","Facebook","Zendesk","Gorgias","Freshdesk","Intercom","Dropbox","DocuSign","Follow Up Boss","kvCORE","Dotloop","SkySlope","Lofty","Apollo","Sales Navigator","Upwork","Jira"];
+    var TEST=/(start|begin|open|title|head)\s+(your|the)\s+(application|message|reply|proposal|response|cover letter|email)\s+with|(include|use|mention|type|write|put|add)\s+(the\s+)?(word|phrase|code|keyword|emoji|color|colour|fruit|animal)|subject\s*line|in\s+the\s+subject|answer\s+(these|the\s+following|the\s+questions)|(so|to\s+show|to\s+prove)\s+(that\s+)?(we\s+know\s+)?you\s+(read|have\s+read)|if\s+you\s+(read|made\s+it)\s+(this|to\s+the)|applications?\s+(without|that\s+don.?t)|will\s+(not\s+be|be\s+ignored|be\s+disregarded)|record\s+a\s+(short\s+)?(video|loom)|send\s+a\s+(short\s+)?(video|loom|voice)/i;
+    var FLAGS=[[/telegram|whats\s?app\s+(only|me)|signal\s+app/i,"Moves you to Telegram or WhatsApp straight away"],[/(pay|fee|deposit)\s+(for|to\s+cover)\s+(the\s+)?(training|equipment|software|onboarding|starter)/i,"Asks you to pay for training or equipment"],[/(cheque|check)\s+(to\s+)?(deposit|buy)|deposit\s+(a|the)\s+(cheque|check)/i,"Mentions depositing a check to buy equipment"],[/gift\s*cards?|crypto|bitcoin|usdt/i,"Mentions gift cards or crypto"],[/no\s+(interview|experience)\s+(needed|required)[\s\S]{0,80}\$\s?\d{2,3}\s*(\/|per)\s*(hr|hour)/i,"High hourly pay with no interview or experience"],[/(personal|bank)\s+(account|details)\s+(to|for)\s+(receive|process|transfer)/i,"Wants your bank account to move money"]];
+    function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+    function sentences(t){return t.replace(/\r/g,"").split(/(?<=[.!?])\s+|\n+/).map(function(s){return s.trim()}).filter(function(s){return s.length>6})}
+    function uniq(a){var o=[];a.forEach(function(x){if(o.map(function(y){return y.toLowerCase()}).indexOf(x.toLowerCase())<0)o.push(x)});return o}
+    function decode(t){
+      var ss=sentences(t), r={};
+      r.tests=uniq(ss.filter(function(s){return TEST.test(s)})).slice(0,4);
+      var CASED=["Later","Wave","Buffer","Lofty","Kit","Apollo","Make.com"];
+      r.tools=TOOLS.map(function(tl){var m=new RegExp("(^|[^A-Za-z])"+tl.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"($|[^A-Za-z])",CASED.indexOf(tl)>=0?"":"i").exec(t);return m?[tl,m.index]:null}).filter(Boolean).sort(function(a,b){return a[1]-b[1]}).map(function(x){return x[0]});
+      r.tools=r.tools.filter(function(x){return !(x==="Kit"&&!/convertkit|\bkit\b\s*(email|newsletter)/i.test(t))&&!(x==="GHL"&&r.tools.indexOf("GoHighLevel")>=0)});
+      var hrs=t.match(/\b\d{1,2}\s*(?:-|to|\u2013)\s*\d{1,2}\s*(?:hours|hrs)(?:\s*(?:per|a|\/)\s*(?:week|wk|day|month))?|\b\d{1,2}\s*(?:hours|hrs)\s*(?:per|a|\/)\s*(?:week|wk|day|month)|\bpart[- ]time\b|\bfull[- ]time\b|\bweekends?\b|\bflexible\s+hours\b/gi)||[];
+      var tz=t.match(/\b(?:EST|EDT|ET|PST|PDT|PT|CST|CDT|CT|MST|MT|AEST|AEDT|GMT|UTC|BST|CET)\b|\b(?:Eastern|Pacific|Central|Mountain)(?:\s+(?:time|standard))?\b|\b(?:US|UK|Australian)\s+(?:business\s+)?hours\b/g)||[];
+      r.hours=uniq(hrs.concat(tz)).slice(0,6);
+      var pay=t.match(/(?:US\$|\$|USD\s?|PHP\s?|\u20B1|\u00A3|\u20AC|AUD\s?)\s?\d[\d,]*(?:\.\d+)?(?:\s*(?:-|to|\u2013)\s*(?:US\$|\$|\u20B1|\u00A3|\u20AC)?\s?\d[\d,]*(?:\.\d+)?)?(?:\s*(?:\/|per|an?)\s*(?:hr|hour|month|mo|week|wk|project))?/gi)||[];
+      r.pay=uniq(pay.map(function(p){return p.trim()})).slice(0,4);
+      r.flags=FLAGS.filter(function(f){return f[0].test(t)}).map(function(f){return f[1]});
+      var duty=t.split(/\n/).map(function(l){return l.trim()}).filter(function(l){return /^[-\u2022*\u00B7\u25AA\u25CF\u2714\u2713]\s*\S/.test(l)||/^\d+[.)]\s+\S/.test(l)}).map(function(l){return l.replace(/^[-\u2022*\u00B7\u25AA\u25CF\u2714\u2713\d.)\s]+/,"")});
+      r.duties=duty.slice(0,3);
+      return r;
+    }
+
+    /* The look of the result is this page's own. The words are the kit page's own. */
+    function ic(n){return '<svg class="ic" aria-hidden="true"><use href="#i-'+n+'"/></svg>'}
+    function chips(a){return '<ul class="chips">'+a.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul>'}
+    function item(cls,icon,title,body){return '<div class="it'+(cls?' '+cls:'')+'"><span class="ib">'+ic(icon)+'</span><div><h3>'+title+'</h3>'+body+'</div></div>'}
+    function n(c,one,many){return c+" "+(c===1?one:many)}
+    function render(r){
+      var h='<h2>What this post is asking for</h2>';
+      h+='<ul class="pills">'
+        +'<li class="'+(r.tests.length?'hit':'')+'">'+ic('find')+(r.tests.length?n(r.tests.length,'hidden test','hidden tests'):'No hidden test')+'</li>'
+        +'<li>'+ic('grid')+(r.tools.length?n(r.tools.length,'tool named','tools named'):'No tools named')+'</li>'
+        +'<li class="'+(r.flags.length?'bad':'good')+'">'+ic(r.flags.length?'alert':'shield')+r.flags.length+' of 6 scam signs</li>'
+        +'</ul>';
+      h+=r.tests.length
+        ?'<div class="rc test"><h3>'+ic('find')+'The hidden test</h3><p>This post is checking whether you read it. Do exactly this:</p>'+r.tests.map(function(s){return '<blockquote><span>'+esc(s)+'</span></blockquote>'}).join("")+'<p class="dim">Most applicants miss it. Missing it usually means your application is deleted unread.</p></div>'
+        :'<div class="rc"><h3>'+ic('find')+'The hidden test</h3><p>No instruction test found in this post. That makes your first two lines matter even more: name the main task, the tools and the time zone before anything else.</p></div>';
+      var list=item('','grid','Tools they named',r.tools.length
+        ?chips(r.tools)+'<p class="dim">Name the ones you have used in your first two lines, with one real example.</p>'
+        :'<p class="dim">No specific tools named. Ask which ones they use in your reply, it shows you think ahead.</p>');
+      list+=item('','clock','Hours and time zone',r.hours.length?chips(r.hours):'<p class="dim">Not stated. Say which hours you can cover in their time zone.</p>');
+      list+=item('','coin','Pay',r.pay.length?chips(r.pay):'<p class="dim">Pay is not listed. Decide your number before you reply. <a href="/pricing-tool/">Work out your rate free</a>.</p>');
+      if(r.flags.length){
+        h+='<div class="rc">'+list+'</div>';
+        h+='<div class="rc flag"><h3>'+ic('alert')+'Scam warning signs</h3><ul>'+r.flags.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul><p class="dim">Real clients do not ask for money or move you to a private chat app before an interview.</p></div>';
+        h+='<div class="rc"><h3>'+ic('info')+'Our advice</h3><p>We would skip this one. Spend the time on a post from the <a href="/va-job-board">job board</a> instead.</p></div>';
+        return h;
+      }
+      list+=item('good','shield','Scam warning signs','<p>None of the 6 signs we check for showed up in this post.</p><p class="dim">Real clients do not ask for money or move you to a private chat app before an interview.</p>');
+      h+='<div class="rc">'+list+'</div>';
+      var social=["LinkedIn","Instagram","TikTok","Pinterest","YouTube","Facebook","Loom","Zoom","Upwork"];
+      var work=r.tools.filter(function(x){return social.indexOf(x)<0});
+      var task=r.duties[0]?r.duties[0].replace(/[.;:]$/,""):"";
+      task=task?task.charAt(0).toLowerCase()+task.slice(1):"";
+      var zone=null;r.hours.forEach(function(x){if(!zone&&!/^\d/.test(x)&&/EST|ET|PST|PT|CST|CT|GMT|UTC|AEST|Eastern|Pacific|Central|Mountain|business hours/i.test(x))zone=x});
+      var first=(task?"You need someone to "+task:"You need someone who can take this off your plate")+(work.length?", using "+work[0]:"")+(zone?", during "+zone.replace(/\s+hours$/i,"")+" hours":"")+". I have done exactly that, and here is how I would handle your first week.";
+      h+='<div class="rc draft"><h3>'+ic('pen')+'Your application draft</h3><p>'+esc(first)+'</p><div class="locked"><span class="lockb">'+ic('lock')+'</span><p aria-hidden="true">In my last role I took a client from a backlog of unanswered requests to a clean daily routine, using the same setup you described. For your first week I would map every recurring task, set up a simple tracker you can check in two minutes, and send you an end-of-day summary so nothing slips.</p><p aria-hidden="true">Interview answers for this post, a test task plan and three follow-up messages for day 3, day 7 and day 14.</p></div>';
+      h+='<div class="unlock"><a class="btn pink" href="/get-hired-kit/">Unlock the full application, $9</a><span class="once">One time. No subscription.</span></div>';
+      h+='<p class="dim">Plus interview answers, the test task plan and follow-ups for this post. Your post never left your browser.</p></div>';
+      return h;
+    }
+
+    var SAMPLE=[
+      "Part-time Virtual Assistant, 20 hours per week",
+      "",
+      "We are a small real estate team in Austin. We need a reliable VA to keep our inbox and calendar under control.",
+      "",
+      "What you will do:",
+      "- Clear the team inbox every morning and reply to routine questions",
+      "- Keep the calendar up to date and book showings",
+      "- Update client records every afternoon",
+      "- Build a simple weekly report",
+      "",
+      "Tools we use: Gmail, Google Calendar, Calendly, Follow Up Boss and Google Sheets.",
+      "Hours: mornings, Central time.",
+      "Pay: $8 to $12 per hour, paid weekly.",
+      "",
+      "To apply, start your message with the word Bluebonnet so we know you read this. Tell us which of these tools you have used before."
+    ].join("\n");
+
+    var input=document.getElementById("post"), err=document.getElementById("err"),
+        result=document.getElementById("result"), out=document.getElementById("result-in"),
+        pad=document.getElementById("pad"), go=document.getElementById("go"), lbl=go.querySelector(".lbl"),
+        sampleBtn=document.getElementById("sample"), clearBtn=document.getElementById("clear"), count=document.getElementById("count");
+    var still=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    /* Box states: empty, filled, error. Looks only. */
+    function sync(){var t=(input.value||"").trim(),w=t?t.split(/\s+/).length:0;pad.classList.toggle("has",w>0);sampleBtn.hidden=w>0;clearBtn.hidden=!w;count.textContent=w?w+(w===1?" word":" words"):""}
+    function calm(){err.textContent="";pad.classList.remove("bad");input.removeAttribute("aria-invalid")}
+    function show(scroll,anim){
+      out.innerHTML=render(decode((input.value||"").trim()));
+      result.classList.toggle("pop",!!anim&&!still);
+      result.hidden=false;
+      if(scroll){try{result.scrollIntoView({behavior:still?"auto":"smooth",block:"start"})}catch(e){result.scrollIntoView()}}
+    }
+    function run(scroll){
+      var t=(input.value||"").trim();
+      if(t.length<120){err.textContent="Paste the whole job post, at least a few lines, so there is something to decode.";pad.classList.add("bad");input.setAttribute("aria-invalid","true");input.focus();return;}
+      calm();
+      if(!scroll||still){show(scroll,false);return;}
+      /* A short busy state so the tap is felt before the page moves. */
+      go.classList.add("busy");go.setAttribute("aria-busy","true");lbl.textContent="Reading the post";
+      setTimeout(function(){go.classList.remove("busy");go.removeAttribute("aria-busy");lbl.textContent="Decode this post";show(true,true)},300);
+    }
+    go.addEventListener("click",function(){run(true)});
+    input.addEventListener("input",function(){sync();if(err.textContent)calm()});
+    sampleBtn.addEventListener("click",function(){input.value=SAMPLE;calm();sync();go.focus()});
+    clearBtn.addEventListener("click",function(){input.value="";calm();sync();input.focus()});
+    sync();
+    if(location.hash==="#demo"){input.value=SAMPLE;sync();run(false)}
+
+    /* Email box: the same MailerLite form and the same signup events the Start Here page has always used. */
+    var ML_START_URL="https://assets.mailerlite.com/jsonp/2199748/forms/185198994698273934/subscribe";
+    var mIn=document.getElementById("mail-in"), mGo=document.getElementById("mail-go"), mErr=document.getElementById("mail-err"),
+        mWrap=document.getElementById("mail-wrap"), mOk=document.getElementById("mail-ok");
+    function join(){
+      var email=(mIn.value||"").trim();
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){mErr.textContent="Enter a valid email address.";mIn.focus();return;}
+      mErr.textContent="";mGo.disabled=true;mGo.textContent="Sending";
+      var fd=new FormData();fd.append("fields[email]",email);fd.append("ml-submit","1");
+      fetch(ML_START_URL,{method:"POST",body:fd}).then(function(r){
+        if(!r.ok)throw new Error("bad status");
+        return r.json().catch(function(){return{success:true}});
+      }).then(function(j){
+        if(j&&j.success===false)throw new Error("rejected");
+        mWrap.hidden=true;mOk.hidden=false;
+        try{if(window.fbq)fbq("track","Lead",{content_name:"start-hub"})}catch(e){}
+        try{if(window.clarity)clarity("event","start_hub_signup")}catch(e){}
+      }).catch(function(){
+        mErr.textContent="That did not go through. Try again in a moment.";
+        mGo.disabled=false;mGo.textContent="Send it";
+      });
+    }
+    mGo.addEventListener("click",join);
+    mIn.addEventListener("keydown",function(e){if(e.key==="Enter")join()});
+    document.getElementById("go").addEventListener("click",function(){try{if(window.clarity)clarity("event","start_decode")}catch(e){}});
+
+    /* Live jobs: the same public feed and the same title filter the live Start Here page uses. */
+    var JOBS_URL="https://virtueasy-va-job-board.morgan-2bf.workers.dev/jobs";
+    var RELEVANT=/\b(virtual assistant|executive assistant|administrative|admin|personal assistant|assistant|social media|data entry|appointment setter|bookkeep(?:er|ing)?|operations coordinator)\b/i;
+    function plain(v){return String(v||"").replace(/&amp;/g,"&").replace(/&#0?39;|&apos;/g,"'").replace(/&quot;/g,'"').replace(/[\u2012-\u2015]/g,"-").replace(/-{2,}/g,"-").replace(/\s+/g," ").trim()}
+    function clean(v){return esc(plain(v))}
+    /* Tidy a feed title for display: drop id numbers and "(copy)", then sentence case. Short all-caps words, mixed-case names and the names below keep their capitals. */
+    var NAMES={};("Philippines Filipino Filipina India Indian Pakistan Pakistani Mexico Mexican Canada Canadian Australia Australian America American Americas Europe European Asia Asian Africa African Latin Nigeria Kenya Colombia Brazil Argentina Indonesia Vietnam Egypt Ireland Germany France Spain Italy British English Spanish French German Portuguese Mandarin Cantonese Chinese Japanese Korean Arabic Hindi Tagalog Urdu Italian Dutch Google Maps Microsoft Amazon Apple Meta Twitter Gmail Outlook Excel Asana Trello Notion Airtable Basecamp Slack Zoom Loom Calendly Canva Adobe Photoshop Figma Salesforce Pipedrive Zoho Keap Mailchimp Klaviyo Flodesk Xero Stripe Shopify Squarespace Wix Kajabi Etsy Zapier Hootsuite Metricool Instagram Pinterest Facebook Zendesk Dropbox Upwork Jira Telegram Discord Reddit Amazon").split(" ").forEach(function(w){NAMES[w.toLowerCase()]=w});
+    function tidy(v){
+      var t=plain(v).split("|")[0].replace(/\s*\(copy\)\s*$/i,"").replace(/\s*[-#]\s*\d+\s*$/,"").replace(/\s+\d{4,}\s*$/,"").replace(/[\s\-:,]+$/,"").trim();
+      if(!t)return "";
+      var shout=!/[a-z]/.test(t);
+      t=t.replace(/[A-Za-z][A-Za-z'.]*/g,function(w){
+        var bare=w.replace(/[.']/g,""), low=w.toLowerCase();
+        if(NAMES[low])return NAMES[low];
+        if(!shout&&bare.length<=6&&bare.length>1&&bare===bare.toUpperCase())return w;
+        if(!shout&&bare.length===1&&/[XI]/.test(bare))return w;
+        if(/[a-z][A-Z]/.test(w))return w;
+        return low;
+      });
+      return t.replace(/[A-Za-z]/,function(c){return c.toUpperCase()});
+    }
+    function where(v){var p=plain(v).split("|").slice(1).map(function(x){return x.trim()}).filter(function(x){return x&&!/^\d+$/.test(x)});return p.length?tidy(p[0]):""}
+    function money(v){
+      if(!v)return "";
+      var m=/^(\d+)\s*-\s*(\d+)\s*([A-Z]{3})(?:\s*\/\s*([A-Za-z]+))?$/.exec(plain(v));
+      if(!m)return clean(v);
+      var a=(+m[1]).toLocaleString("en-US"), b=(+m[2]).toLocaleString("en-US");
+      var per={monthly:" a month",annual:" a year",yearly:" a year",hourly:" an hour",weekly:" a week",daily:" a day"}[(m[4]||"").toLowerCase()];
+      if(m[4]&&!per)per=" / "+esc(m[4]);
+      return (m[1]===m[2]?a:a+" to "+b)+" "+m[3]+(per||"");
+    }
+    function when(j){var d=Math.floor((Date.now()-new Date(j.postedAt).getTime())/86400000);return d<=0?"Today":d===1?"Yesterday":d+"d ago"}
+    var box=document.getElementById("jobs");
+    fetch(JOBS_URL).then(function(r){return r.json()}).then(function(d){
+      var jobs=(d.jobs||[]).filter(function(j){return j.title&&RELEVANT.test(j.title)&&j.url});
+      if(!jobs.length)throw new Error("no jobs");
+      jobs.sort(function(a,b){return new Date(b.postedAt)-new Date(a.postedAt)});
+      box.innerHTML=jobs.slice(0,3).map(function(j){
+        var w=when(j), pay=money(j.salary), at=where(j.title);
+        return '<a class="job" href="/va-job-board"><span class="jt"><b>'+esc(tidy(j.title)||plain(j.title))+'</b><span class="jm"><i'+(pay?'':' class="none"')+'>'+(pay||"Pay not listed")+'</i><em'+(w==="Today"?' class="new"':'')+'>'+w+'</em>'+(at?'<em>'+esc(at)+'</em>':'')+'</span></span>'+ic('chev')+'</a>';
+      }).join("");
+      box.removeAttribute("aria-busy");
+      document.getElementById("n-jobs").textContent=jobs.length;
+      document.getElementById("t-job").textContent=tidy(jobs[0].title)||plain(jobs[0].title);
+      document.getElementById("t-when").textContent="Newest on the board, "+when(jobs[0]).toLowerCase();
+    }).catch(function(){
+      box.removeAttribute("aria-busy");
+      box.innerHTML='<a class="job msg" href="/va-job-board">'+ic('info')+'<span class="jt">The job list did not load. The job board has every post.</span>'+ic('chev')+'</a>';
+    });
+  })();
+  </script>
 </body>
 </html>
