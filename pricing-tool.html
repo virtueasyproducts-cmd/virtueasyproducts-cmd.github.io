@@ -722,7 +722,7 @@ select.form-input{appearance:none;background-image:url("data:image/svg+xml,%3Csv
 </footer>
 
   <script>
-    document.getElementById('footer-year').textContent = new Date().getFullYear();
+    (document.getElementById('footer-year')||{}).textContent = new Date().getFullYear();
   </script>
 </body>
 </html>

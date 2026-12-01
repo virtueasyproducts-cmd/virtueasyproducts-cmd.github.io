@@ -250,7 +250,7 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
 </footer>
 
 <script>
-  document.getElementById('footer-year').textContent = new Date().getFullYear();
+  (document.getElementById('footer-year')||{}).textContent = new Date().getFullYear();
 </script>
 </body>
 </html>

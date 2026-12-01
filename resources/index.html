@@ -37,96 +37,42 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&display=swap"></noscript>
   <link rel="stylesheet" href="/assets/css/main.css">
   <style>
-    .stub-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0 2rem 6rem;
+    /* Resources in the /start system (2026-11-30): a clean grid of tool and resource cards.
+       Shared parts live in /assets/css/ve-tools.css. */
+    .rs .stub-hero{text-align:left;padding:0}
+    .rs .stub-hero .label{margin:0 0 16px}
+    .rs .stub-hero h1{margin-bottom:14px}
+    .rs .stub-hero p{max-width:34em}
+    .rs .stack-head .label{display:block;margin:0 0 12px;color:var(--pink-ink)}
+    .rs .stack-head p{font-size:1rem;color:#2A2A2A;margin:0 0 8px;max-width:36em}
+    .rs .stack-head p[style]{color:var(--mute);margin-bottom:18px}
+    .rs .stub-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:22px}
+    .rs .stack .stub-grid{margin-top:0}
+    .rs .stub-card{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"ic ti" "de de" "go go";align-items:center;gap:10px 12px;border-radius:var(--r-l);padding:16px;text-decoration:none;color:inherit;transition:transform .18s var(--ease),box-shadow .18s}
+    .rs .stub-card-icon{grid-area:ic;display:grid;place-items:center;width:40px;height:40px;border-radius:var(--r-s);font-size:1.25rem;line-height:1}
+    .rs .stub-card-title{grid-area:ti;font-family:var(--display);font-size:1.5rem;line-height:1;letter-spacing:0.03em}
+    .rs .stub-card-desc{grid-area:de;font-size:0.9375rem;line-height:1.5}
+    .rs .stub-card-link{grid-area:go;display:flex;align-items:center;flex-wrap:wrap;gap:6px;min-height:28px;font-size:0.875rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase}
+    .rs .stub-card .badge{display:inline-flex;align-items:center;border-radius:999px;padding:3px 10px;font-size:0.75rem;font-weight:700;letter-spacing:0.1em;line-height:1.2}
+    .rs .stub-card:active{transform:scale(.98)}
+    /* on black: the Virtueasy tools */
+    .rs .on-black .stub-card{background:var(--surface);box-shadow:inset 0 0 0 1px var(--line-d);color:var(--paper)}
+    .rs .on-black .stub-card-icon{background:var(--paper)}
+    .rs .on-black .stub-card-desc{color:var(--mute-d)}
+    .rs .on-black .stub-card-link{color:var(--pink)}
+    .rs .on-black .badge{background:var(--pink);color:var(--ink);border:0}
+    .rs .on-black .badge.badge-free{background:transparent;color:var(--paper);box-shadow:inset 0 0 0 1.5px var(--line-d)}
+    /* on white: the recommended tool stack */
+    .rs .on-white .stub-card{background:#fff;border:1px solid var(--line);color:var(--ink)}
+    .rs .on-white .stub-card-icon{background:var(--ink)}
+    .rs .on-white .stub-card-desc{color:#2A2A2A}
+    .rs .on-white .stub-card-link{color:var(--pink-ink)}
+    @media(hover:hover){
+      .rs .stub-card:hover{transform:translateY(-3px)}
+      .rs .on-black .stub-card:hover{box-shadow:inset 0 0 0 1px rgba(248,248,248,0.4)}
+      .rs .on-white .stub-card:hover{box-shadow:0 14px 28px -18px rgba(10,10,10,0.45)}
     }
-
-    .stub-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 1.75rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-      text-decoration: none;
-      color: inherit;
-      transition: border-color 0.2s, transform 0.2s;
-    }
-
-    .stub-card:hover {
-      border-color: rgba(255,31,122,0.4);
-      transform: translateY(-2px);
-    }
-
-    .stub-card-coming {
-      border-style: dashed;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      min-height: 160px;
-      cursor: default;
-    }
-
-    .stub-card-coming:hover {
-      border-color: var(--border);
-      transform: none;
-    }
-
-    .stub-card-icon {
-      font-size: 1.5rem;
-    }
-
-    .stub-card-title {
-      font-family: var(--font-display);
-      font-size: 1.4rem;
-      letter-spacing: 0.03em;
-      color: var(--white);
-    }
-
-    .stub-card-desc {
-      font-size: 0.85rem;
-      color: var(--muted);
-      line-height: 1.55;
-      flex: 1;
-    }
-
-    .stub-card-link {
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--pink);
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-
-    .coming-icon {
-      font-size: 1.5rem;
-      opacity: 0.25;
-      margin-bottom: 0.5rem;
-    }
-
-    .coming-text {
-      font-size: 0.75rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    @media (max-width: 960px) {
-      .stub-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    @media (max-width: 600px) {
-      .stub-grid { grid-template-columns: 1fr; padding: 0 1.25rem 4rem; }
-    }
+    @media(min-width:560px){.rs .stub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
   </style>
 <script>(function(w,r){w._rwq=r;w[r]=w[r]||function(){(w[r].q=w[r].q||[]).push(arguments)}})(window,'rewardful');</script>
 <script async src="https://r.wdfl.co/rw.js" data-rewardful="e92558"></script>
@@ -157,6 +103,7 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
   }
 }
 </script>
+<link rel="stylesheet" href="/assets/css/ve-tools.css">
 <link rel="stylesheet" href="/assets/css/ve-shell.css">
 </head>
 <body>
@@ -174,12 +121,14 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
   </div>
 </header>
 
-  <main>
+  <main class="vt rs">
 
+  <section class="hero on-black">
+   <div class="in">
     <div class="stub-hero">
-      <span class="label">Tools &amp; Resources</span>
+      <span class="label kick pill">Tools &amp; Resources</span>
       <h1>Resource Library</h1>
-      <p>Everything Virtueasy has built for VAs, in one place. Updated regularly.</p>
+      <p class="lede">Everything Virtueasy has built for VAs, in one place. Updated regularly.</p>
     </div>
 
     <div class="stub-grid">
@@ -222,9 +171,13 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
       </a>
 
     </div>
+   </div>
+  </section>
 
-    <div class="stub-hero" style="padding-top:1rem;">
-      <span class="label">Tool Stack</span>
+  <section class="stack on-white">
+   <div class="in">
+    <div class="stub-hero stack-head">
+      <span class="label kick">Tool Stack</span>
       <h2 style="font-size:clamp(1.8rem,4vw,2.6rem);">Tools We Recommend</h2>
       <p>The tools we actually use and recommend to VAs, by job. No filler.</p>
       <p style="font-size:0.8rem;font-style:italic;">Disclosure: some links below are affiliate links. Virtueasy may earn a commission at no extra cost to you.</p>
@@ -289,6 +242,8 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
       </a>
 
     </div>
+   </div>
+  </section>
 
   </main>
 
@@ -316,7 +271,7 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
 </footer>
 
   <script>
-    document.getElementById('footer-year').textContent = new Date().getFullYear();
+    (function(){var fy=document.getElementById('footer-year');if(fy)fy.textContent=new Date().getFullYear();})();
   </script>
 
 

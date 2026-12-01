@@ -33,670 +33,115 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
   <meta name="twitter:card" content="summary_large_image" />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --pink: #FF1F7A;
-      --black: #0A0A0A;
-      --white: #F8F8F8;
-      --gray: #1a1a1a;
-      --gray2: #2a2a2a;
-      --muted: #888;
-      --border: rgba(255,255,255,0.08);
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--black);
-      color: var(--white);
-      font-family: 'Barlow', sans-serif;
-      font-weight: 400;
-      line-height: 1.6;
-      min-height: 100vh;
-    }
-
-    /* NAV */
-    nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 1.25rem 2rem;
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      background: rgba(10,10,10,0.95);
-      backdrop-filter: blur(8px);
-      z-index: 100;
-    }
-
-    .nav-logo {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.5rem;
-      letter-spacing: 0.05em;
-      color: var(--white);
-      text-decoration: none;
-    }
-
-    .nav-logo span { color: var(--pink); }
-
-    .nav-cta a {
-      background: var(--pink);
-      color: var(--black) !important;
-      font-family: 'Barlow', sans-serif;
-      font-weight: 600;
-      font-size: 0.8rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 0.5rem 1.25rem;
-      border-radius: 2px;
-      text-decoration: none;
-      transition: opacity 0.2s;
-      display: inline-block;
-    }
-
-    .nav-cta a:hover { opacity: 0.85; }
-
-    /* HERO */
-    .hero {
-      padding: 5rem 2rem 3rem;
-      max-width: 900px;
-      margin: 0 auto;
-    }
-
-    .hero-eyebrow {
-      font-family: 'Barlow', sans-serif;
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--pink);
-      margin-bottom: 1rem;
-    }
-
-    .hero h1 {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(3.5rem, 8vw, 6.5rem);
-      line-height: 0.95;
-      letter-spacing: 0.02em;
-      margin-bottom: 1.5rem;
-    }
-
-    .hero h1 span { color: var(--pink); }
-
-    .hero-sub {
-      font-size: 1.05rem;
-      color: var(--muted);
-      max-width: 520px;
-      font-weight: 300;
-    }
-
-    .hero-meta {
-      margin-top: 2rem;
-      display: flex;
-      align-items: center;
-      gap: 1.5rem;
-      font-size: 0.8rem;
-      color: var(--muted);
-      letter-spacing: 0.05em;
-    }
-
-    .hero-meta .dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--pink);
-      display: inline-block;
-    }
-
-    /* FILTERS */
-    .filters-wrap {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 0 2rem 2rem;
-    }
-
-    .filters {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-
-    .filter-btn {
-      background: var(--gray);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      font-family: 'Barlow', sans-serif;
-      font-size: 0.8rem;
-      font-weight: 500;
-      letter-spacing: 0.05em;
-      padding: 0.45rem 1rem;
-      min-height: 44px;
-      border-radius: 2px;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-
-    .filter-btn:hover,
-    .filter-btn.active {
-      background: var(--pink);
-      border-color: var(--pink);
-      color: var(--black);
-    }
-
-    /* JOBS */
-    .jobs-wrap {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 0 2rem 2rem;
-    }
-
-    .jobs-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 1.25rem;
-      padding-bottom: 1rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .jobs-count {
-      font-size: 0.8rem;
-      color: var(--muted);
-      letter-spacing: 0.05em;
-    }
-
-    .jobs-updated {
-      font-size: 0.75rem;
-      color: var(--muted);
-    }
-
-    .jobs-list {
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-    }
-
-    .job-card {
-      background: var(--gray);
-      border: 1px solid var(--border);
-      padding: 1.5rem;
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 1rem;
-      align-items: start;
-      transition: border-color 0.15s, background 0.15s;
-      text-decoration: none;
-      color: inherit;
-      cursor: pointer;
-    }
-
-    .job-card:hover {
-      border-color: var(--pink);
-      background: var(--gray2);
-    }
-
-    .job-title {
-      font-family: 'Barlow', sans-serif;
-      font-size: 1rem;
-      font-weight: 600;
-      color: var(--white);
-      margin-bottom: 0.25rem;
-    }
-
-    .job-company {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-bottom: 0.75rem;
-    }
-
-    .job-tags {
-      display: flex;
-      gap: 0.4rem;
-      flex-wrap: wrap;
-    }
-
-    .job-tag {
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 0.2rem 0.6rem;
-      border-radius: 2px;
-      background: rgba(255,31,122,0.12);
-      color: var(--pink);
-      border: 1px solid rgba(255,31,122,0.2);
-    }
-
-    .job-tag.type {
-      background: rgba(255,255,255,0.05);
-      color: var(--muted);
-      border-color: var(--border);
-    }
-
-    .job-right {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 0.75rem;
-    }
-
-    .job-salary {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--white);
-      white-space: nowrap;
-    }
-
-    .job-date {
-      font-size: 0.75rem;
-      color: var(--muted);
-      white-space: nowrap;
-    }
-
-    .job-apply {
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--pink);
-      display: flex;
-      align-items: center;
-      gap: 0.3rem;
-    }
-
-    .job-apply::after {
-      content: '→';
-    }
-
-    /* EMPTY / LOADING */
-    .state-msg {
-      text-align: center;
-      padding: 4rem 2rem;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .state-msg .label {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 2rem;
-      color: var(--white);
-      display: block;
-      margin-bottom: 0.5rem;
-    }
-
-    /* SYSTEM BANNER */
-    .blueprint-banner {
-      max-width: 900px;
-      margin: 2rem auto;
-      padding: 0 2rem 4rem;
-    }
-
-    .blueprint-inner {
-      background: var(--pink);
-      color: var(--black);
-      padding: 2rem 2.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 2rem;
-      flex-wrap: wrap;
-    }
-
-    .blueprint-text .eyebrow {
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      opacity: 0.9;
-      margin-bottom: 0.4rem;
-    }
-
-    .blueprint-text h2 {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 2rem;
-      line-height: 1;
-      letter-spacing: 0.02em;
-    }
-
-    .blueprint-text p {
-      font-size: 0.85rem;
-      opacity: 0.95;
-      margin-top: 0.4rem;
-      font-weight: 300;
-    }
-
-    .blueprint-btn {
-      background: var(--black);
-      color: var(--white);
-      font-family: 'Barlow', sans-serif;
-      font-weight: 700;
-      font-size: 0.8rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      padding: 0.75rem 1.75rem;
-      text-decoration: none;
-      white-space: nowrap;
-      transition: opacity 0.2s;
-    }
-
-    .blueprint-btn:hover { opacity: 0.8; }
-
-    /* EARLY ACCESS BANNER */
-    .early-banner {
-      display: none;
-      background: rgba(255,31,122,0.07);
-      border: 1px solid rgba(255,31,122,0.25);
-      padding: 1.1rem 1.35rem;
-      margin-bottom: 1.25rem;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.25rem;
-      flex-wrap: wrap;
-    }
-
-    .early-banner.show { display: flex; }
-
-    .early-banner .lock {
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--pink);
-      margin-bottom: 0.3rem;
-    }
-
-    .early-banner .headline {
-      font-family: 'Barlow', sans-serif;
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--white);
-    }
-
-    .early-banner .sub {
-      font-size: 0.82rem;
-      color: var(--muted);
-      font-weight: 300;
-      margin-top: 0.2rem;
-    }
-
-    .early-banner button {
-      background: var(--pink);
-      border: none;
-      color: var(--black);
-      font-family: 'Barlow', sans-serif;
-      font-weight: 700;
-      font-size: 0.75rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      padding: 0.7rem 1.4rem;
-      cursor: pointer;
-      transition: opacity 0.2s;
-      white-space: nowrap;
-    }
-
-    .early-banner button:hover { opacity: 0.85; }
-
-    /* Rate banner. Sits below the early-access ask and is deliberately quieter,
-       because the email capture is still the board's first goal. */
-    .rate-banner {
-      display: none;
-      background: var(--gray);
-      border: 1px solid var(--border);
-      border-left: 2px solid var(--pink);
-      padding: 1.1rem 1.35rem;
-      margin-bottom: 1.25rem;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.25rem;
-      flex-wrap: wrap;
-    }
-
-    .rate-banner.show { display: flex; }
-
-    .rate-banner .eyebrow {
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 0.3rem;
-    }
-
-    .rate-banner .headline {
-      font-family: 'Barlow', sans-serif;
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--white);
-    }
-
-    .rate-banner .sub {
-      font-size: 0.82rem;
-      color: var(--muted);
-      font-weight: 300;
-      margin-top: 0.2rem;
-    }
-
-    .rate-banner a.rate-cta {
-      background: transparent;
-      border: 1px solid var(--pink);
-      color: var(--pink);
-      font-family: 'Barlow', sans-serif;
-      font-weight: 700;
-      font-size: 0.75rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      padding: 0.7rem 1.4rem;
-      text-decoration: none;
-      cursor: pointer;
-      transition: background 0.2s, color 0.2s;
-      white-space: nowrap;
-    }
-
-    .rate-banner a.rate-cta:hover { background: var(--pink); color: var(--black); }
-
-    /* POPUP OVERLAY */
-    .popup-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(10,10,10,0.97);
-      z-index: 1000;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 2rem;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.4s ease;
-    }
-
-    .popup-overlay.active {
-      opacity: 1;
-      pointer-events: all;
-    }
-
-    .popup {
-      max-width: 480px;
-      width: 100%;
-      text-align: center;
-      position: relative;
-    }
-
-    .popup-close {
-      position: absolute;
-      top: -2.75rem;
-      right: 0;
-      background: none;
-      border: none;
-      color: var(--muted);
-      font-family: 'Barlow', sans-serif;
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      cursor: pointer;
-      padding: 0.5rem;
-      transition: color 0.2s;
-    }
-
-    .popup-close:hover { color: var(--white); }
-
-    .popup-skip {
-      display: block;
-      margin: 1.25rem auto 0;
-      background: none;
-      border: none;
-      color: var(--muted);
-      font-family: 'Barlow', sans-serif;
-      font-size: 0.8rem;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      cursor: pointer;
-      transition: color 0.2s;
-    }
-
-    .popup-skip:hover { color: var(--white); }
-
-    .popup-eyebrow {
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--pink);
-      margin-bottom: 1.25rem;
-    }
-
-    .popup h2 {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(2.5rem, 6vw, 4rem);
-      line-height: 1;
-      letter-spacing: 0.02em;
-      margin-bottom: 1rem;
-    }
-
-    .popup p {
-      font-size: 0.95rem;
-      color: var(--muted);
-      font-weight: 300;
-      margin-bottom: 2rem;
-      line-height: 1.7;
-    }
-
-    .popup-form {
-      display: flex;
-      gap: 0;
-      border: 1px solid var(--border);
-    }
-
-    .popup-email-field { flex: 1; }
-    .popup-label {
-      display: block;
-      margin-bottom: 0.4rem;
-      color: var(--white);
-      font-size: 0.78rem;
-      font-weight: 600;
-    }
-
-    .popup-input {
-      flex: 1;
-      background: var(--gray);
-      border: none;
-      padding: 0.9rem 1.25rem;
-      color: var(--white);
-      font-family: 'Barlow', sans-serif;
-      font-size: 0.9rem;
-      outline: none;
-    }
-
-    .popup-input::placeholder { color: var(--muted); }
-
-    .popup-submit {
-      background: var(--pink);
-      border: none;
-      color: var(--black);
-      font-family: 'Barlow', sans-serif;
-      font-weight: 700;
-      font-size: 0.8rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      padding: 0.9rem 1.5rem;
-      cursor: pointer;
-      transition: opacity 0.2s;
-      white-space: nowrap;
-    }
-
-    .popup-submit:hover { opacity: 0.85; }
-
-    .popup-note {
-      margin-top: 1rem;
-      font-size: 0.75rem;
-      color: var(--muted);
-    }
-
-    .popup-error {
-      display: none;
-      margin-top: 0.85rem;
-      font-size: 0.82rem;
-      color: var(--pink);
-    }
-
-    .popup-success {
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      gap: 1rem;
-    }
-
-    .popup-success .check {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background: rgba(255,31,122,0.15);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.4rem;
-    }
-
-    .popup-success h3 {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 2rem;
-      letter-spacing: 0.02em;
-    }
-
-    .popup-success p {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-bottom: 0;
-    }
-
-    /* RESPONSIVE */
-    @media (max-width: 600px) {
-      /* Get real listings into the first screenful. Previously the first job
-         card started at ~945px: past the fold on every phone. */
-      .hero h1 { font-size: clamp(2.6rem, 11vw, 6.5rem); margin-bottom: 0.85rem; }
-      .hero-sub { margin-bottom: 0.85rem; }
-      .hero-meta { margin-top: 0.75rem; }
-      .filters-wrap { padding-bottom: 1rem; }
-
-      /* Keep every category visible without requiring users to discover a
-         hidden horizontal scroll gesture. */
-      .filters {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        overflow: visible;
-      }
-      .filter-btn { width: 100%; padding-left: 0.6rem; padding-right: 0.6rem; }
-
-      .job-card { grid-template-columns: 1fr; }
-      .job-right { align-items: flex-start; flex-direction: row; flex-wrap: wrap; }
-      .blueprint-inner { flex-direction: column; }
-      nav { padding: 1rem; }
-      .hero { padding: 2.25rem 1.25rem 1.25rem; }
-      .job-card { padding: 1.15rem 1.25rem; }
-      .jobs-header { margin-bottom: 0.6rem; }
-      .filters-wrap, .jobs-wrap, .blueprint-banner { padding-left: 1.25rem; padding-right: 1.25rem; }
-      .popup-form { flex-direction: column; }
+    /* Job board in the /start system (2026-11-30): jobs read like the /start .jobs list.
+       Shared parts live in /assets/css/ve-tools.css. Display rules the script relies on are kept:
+       .early-banner and .rate-banner hide until .show, .popup-overlay shows on .active,
+       .popup-error and .popup-success start hidden and the script sets their display. */
+    .jb .hero h1 span{color:var(--pink)}
+    .jb .hero h1{margin-bottom:14px}
+    .jb .hero .lede{margin-bottom:14px}
+    .jb .hero-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:0.875rem;font-weight:600;color:var(--mute-d);margin:0 0 18px}
+    .jb .hero-meta .dot{width:6px;height:6px;border-radius:50%;background:var(--pink);display:inline-block}
+    .jb .hero-meta .dot:first-child{width:9px;height:9px;background:var(--live)}
+
+    /* filters */
+    .jb .filters{display:flex;flex-wrap:wrap;gap:8px}
+    .jb .filter-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:transparent;box-shadow:inset 0 0 0 1.5px var(--line-d);color:var(--paper);font-family:var(--body);font-size:0.9375rem;font-weight:600;letter-spacing:0;cursor:pointer;transition:background-color .15s,box-shadow .15s,color .15s}
+    .jb .filter-btn.active{background:var(--pink);box-shadow:none;color:var(--ink)}
+    .jb .filter-btn:active{transform:scale(.97)}
+    @media(hover:hover){.jb .filter-btn:not(.active):hover{box-shadow:inset 0 0 0 1.5px var(--paper)}}
+
+    /* the list */
+    .jb .jobsec{padding-top:28px}
+    .jb .jobs-header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px;font-size:0.875rem;color:var(--mute)}
+    .jb .jobs-count{font-weight:700;color:var(--ink)}
+    .jb .jobs-list{display:block}
+    .jb .jobs-list>*+*{border-top:1px solid var(--line)}
+    .jb .job-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:start;padding:16px;background:#fff;color:var(--ink);text-decoration:none;cursor:pointer;transition:background-color .15s}
+    .jb a.job-card:active{background:#EFEFEF}
+    @media(hover:hover){.jb a.job-card:hover{background:var(--paper)}}
+    .jb .job-left{min-width:0}
+    .jb .job-title{font-size:1.0625rem;font-weight:600;line-height:1.3;color:var(--ink)}
+    .jb .job-company{font-size:0.875rem;color:var(--mute);margin:3px 0 9px}
+    .jb .job-tags{display:flex;flex-wrap:wrap;gap:5px 6px}
+    .jb .job-tag{font-size:0.8125rem;font-weight:700;line-height:1.3;letter-spacing:0;text-transform:none;border:1.5px solid var(--ink);border-radius:999px;padding:1px 9px;background:none;color:var(--ink)}
+    .jb .job-tag.type{font-weight:500;border-color:#BDBDBD;color:var(--mute)}
+    .jb .job-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px;text-align:right}
+    .jb .job-salary{font-size:0.9375rem;font-weight:700;white-space:nowrap}
+    .jb .job-date{font-size:0.8125rem;color:var(--mute);white-space:nowrap}
+    .jb .job-apply{display:inline-flex;align-items:center;gap:5px;font-size:0.8125rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--pink-ink)}
+    .jb .job-apply::after{content:'→'}
+    .jb .state-msg{text-align:center;padding:40px 20px;color:var(--mute);font-size:0.9375rem}
+    .jb .state-msg .label{display:block;font-family:var(--display);font-size:2rem;font-weight:400;line-height:1;letter-spacing:0.02em;color:var(--ink);margin-bottom:8px}
+
+    /* asks between the jobs */
+    .jb .early-banner,.jb .rate-banner{display:none;align-items:center;justify-content:space-between;gap:12px 18px;flex-wrap:wrap;padding:18px 16px;margin-top:12px;border-radius:var(--r-l)}
+    .jb .early-banner.show,.jb .rate-banner.show{display:flex}
+    .jb .early-banner-text,.jb .rate-banner-text{flex:1 1 260px;min-width:0}
+    .jb .early-banner{background:var(--ink);color:var(--paper)}
+    .jb .rate-banner{background:#fff;border:1px solid var(--line);color:var(--ink)}
+    .jb .jobs-list>.early-banner,.jb .jobs-list>.rate-banner{margin:0;border-radius:0;border:0;border-top:1px solid var(--line)}
+    .jb .jobs-list>.rate-banner{background:var(--paper)}
+    .jb .early-banner .lock,.jb .rate-banner .eyebrow{font-size:0.75rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:6px}
+    .jb .early-banner .lock{color:var(--pink)}
+    .jb .rate-banner .eyebrow{color:var(--pink-ink)}
+    .jb .early-banner .headline,.jb .rate-banner .headline{font-size:1.0625rem;font-weight:700;line-height:1.3}
+    .jb .early-banner .sub,.jb .rate-banner .sub{font-size:0.9375rem;line-height:1.45;margin-top:4px}
+    .jb .early-banner .sub{color:var(--mute-d)}
+    .jb .rate-banner .sub{color:#2A2A2A}
+    .jb .early-banner button,.jb .rate-banner a.rate-cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border:0;border-radius:var(--r-m);font-family:var(--body);font-weight:700;font-size:0.9375rem;letter-spacing:0.08em;text-transform:uppercase;text-align:center;text-decoration:none;cursor:pointer;transition:background-color .15s,transform .12s var(--ease)}
+    .jb .early-banner button{background:var(--pink);color:var(--ink)}
+    .jb .rate-banner a.rate-cta{background:var(--ink);color:var(--paper)}
+    .jb .early-banner button:active,.jb .rate-banner a.rate-cta:active{transform:translateY(1px) scale(.985)}
+    @media(hover:hover){.jb .early-banner button:hover{background:var(--pink-hi)}.jb .rate-banner a.rate-cta:hover{background:#2A262B}}
+
+    /* photo and the kit */
+    .jb .vz-photo{max-width:none;padding:0;margin:0 0 16px}
+    .jb .blueprint-banner{max-width:none;margin:0;padding:0}
+    .jb .blueprint-inner{display:flex;flex-direction:column;align-items:stretch;gap:16px}
+    .jb .blueprint-text .eyebrow{font-size:0.75rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--pink);margin-bottom:8px}
+    .jb .blueprint-text h2{margin:0 0 8px}
+    .jb .blueprint-text p:last-child{font-size:1rem;color:var(--mute-d)}
+    .jb .blueprint-btn{display:flex;align-items:center;justify-content:center;min-height:52px;padding:8px 22px;border-radius:var(--r-m);background:var(--pink);color:var(--ink);font-weight:700;font-size:1rem;letter-spacing:0.08em;text-transform:uppercase;text-align:center;text-decoration:none;transition:background-color .15s,box-shadow .15s}
+    @media(hover:hover){.jb .blueprint-btn:hover{background:var(--pink-hi);box-shadow:0 8px 22px -10px rgba(255,31,122,0.8)}}
+
+    /* email popup, in the /start .mail style */
+    .jb .popup-overlay{position:fixed;inset:0;z-index:1100;display:flex;align-items:center;justify-content:center;padding:64px 16px 24px;overflow-y:auto;background:rgba(10,10,10,0.92);opacity:0;pointer-events:none;transition:opacity .3s ease}
+    .jb .popup-overlay.active{opacity:1;pointer-events:all}
+    .jb .popup{position:relative;width:100%;max-width:480px;margin:auto;padding:26px 20px 18px;border-radius:20px;background:var(--paper);color:var(--ink);text-align:center;box-shadow:0 22px 44px -24px rgba(255,31,122,0.55)}
+    .jb .popup-close{position:absolute;top:-52px;right:0;min-height:44px;padding:0 6px;background:none;border:0;color:var(--mute-d);font-family:var(--body);font-size:0.875rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer}
+    @media(hover:hover){.jb .popup-close:hover{color:#fff}}
+    .jb .popup p.popup-eyebrow{font-size:0.75rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--pink-ink);margin-bottom:10px}
+    .jb .popup h2{font-family:var(--display);font-size:clamp(2.25rem,9vw,3rem);line-height:1;letter-spacing:0.02em;color:var(--ink);margin:0 0 12px}
+    .jb .popup p{font-size:1rem;line-height:1.5;color:#2A2A2A;margin-bottom:18px}
+    .jb .popup-form{display:flex;align-items:flex-end;gap:8px;text-align:left}
+    .jb .popup-email-field{flex:1;min-width:0}
+    .jb .popup-label{display:block;margin-bottom:6px;font-size:0.875rem;font-weight:700;color:var(--ink)}
+    .jb .popup-input{display:block;width:100%;min-height:52px;padding:0 14px;border:2px solid var(--ink);border-radius:var(--r-m);background:#fff;color:var(--ink);font-family:var(--body);font-size:1rem}
+    .jb .popup-input::placeholder{color:#666;opacity:1}
+    .jb .popup-submit{min-height:52px;padding:0 20px;border:0;border-radius:var(--r-m);background:var(--pink);color:var(--ink);font-family:var(--body);font-weight:700;font-size:1rem;letter-spacing:0.08em;text-transform:uppercase;white-space:nowrap;cursor:pointer}
+    @media(hover:hover){.jb .popup-submit:hover{background:var(--pink-hi)}}
+    .jb .popup-submit[disabled]{opacity:.6}
+    .jb .popup p.popup-note{font-size:0.875rem;color:var(--mute);margin:10px 0 0}
+    .jb .popup p.popup-error{display:none;margin:10px 0 0;padding:10px 12px;border-left:4px solid var(--warn);background:var(--warn-bg);border-radius:0 var(--r-s) var(--r-s) 0;font-size:0.9375rem;font-weight:600;color:var(--ink);text-align:left}
+    .jb .popup-skip{display:inline-flex;align-items:center;min-height:44px;margin:6px auto 0;padding:0 8px;background:none;border:0;color:var(--mute);font-family:var(--body);font-size:0.9375rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+    @media(hover:hover){.jb .popup-skip:hover{color:var(--ink)}}
+    .jb .popup-success{display:none;flex-direction:column;align-items:center;gap:10px}
+    .jb .popup-success .check{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--ok-bg);color:var(--ok);font-size:1.5rem;font-weight:700}
+    .jb .popup-success h3{font-family:var(--display);font-size:2.25rem;line-height:1;letter-spacing:0.02em;color:var(--ink)}
+    .jb .popup-success p{margin:0}
+
+    @media(max-width:600px){
+      .jb .job-card{grid-template-columns:minmax(0,1fr)}
+      .jb .job-right{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 12px;text-align:left}
+      .jb .job-salary{white-space:normal}
+      .jb .job-apply{margin-left:auto}
+      .jb .early-banner button,.jb .rate-banner a.rate-cta{width:100%}
+      .jb .popup-form{flex-direction:column;align-items:stretch}
+    }
+    @media(min-width:700px){
+      .jb .blueprint-inner{flex-direction:row;align-items:center;justify-content:space-between}
+      .jb .blueprint-btn{flex-shrink:0}
     }
   </style>
   <link rel="stylesheet" href="/assets/css/main.css">
@@ -740,6 +185,7 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
 .vz-chip i{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,0.2);flex-shrink:0}
 @media(max-width:700px){.vz-photo{padding:0 1rem;margin-bottom:2rem}.vz-photo-in{height:210px}}
 </style>
+<link rel="stylesheet" href="/assets/css/ve-tools.css">
 <link rel="stylesheet" href="/assets/css/ve-shell.css">
 </head>
 <body>
@@ -756,10 +202,12 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
   </div>
 </header>
 
-  <section class="hero">
-    <p class="hero-eyebrow">Regularly Updated</p>
+  <main class="vt jb">
+  <section class="hero on-black">
+    <div class="in">
+    <p class="hero-eyebrow kick pill">Regularly Updated</p>
     <h1>Remote <span>VA</span> Jobs</h1>
-    <p class="hero-sub">Remote roles for virtual assistants, executive assistants, social media managers, and OBMs, pulled from public job sources and filtered down to VA work.</p>
+    <p class="hero-sub lede">Remote roles for virtual assistants, executive assistants, social media managers, and OBMs, pulled from public job sources and filtered down to VA work.</p>
     <div class="hero-meta">
       <span class="dot"></span>
       <span id="hero-count">Finding open jobs...</span>
@@ -768,26 +216,26 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
       <span class="dot"></span>
       <span>No agencies</span>
     </div>
+    <div class="filters-wrap">
+      <div class="filters" id="filters">
+        <button class="filter-btn active" data-filter="all">All Jobs</button>
+        <button class="filter-btn" data-filter="virtual assistant">Virtual Assistant</button>
+        <button class="filter-btn" data-filter="executive assistant">Executive Assistant</button>
+        <button class="filter-btn" data-filter="social media">Social Media</button>
+        <button class="filter-btn" data-filter="administrative">Administrative</button>
+        <button class="filter-btn" data-filter="online business manager">OBM</button>
+      </div>
+    </div>
+    </div>
   </section>
 
-<div class="vz-photo"><div class="vz-photo-in"><img src="/assets/photos/va-job-search.jpg" alt="A virtual assistant checking a job listing on her phone beside her laptop" width="960" height="640" loading="lazy" style="object-position:center 40%"><div class="vz-chip"><i></i><div><b>Updated every day</b><small>Remote VA, admin and social media jobs</small></div></div></div></div>
-  <div class="filters-wrap">
-    <div class="filters" id="filters">
-      <button class="filter-btn active" data-filter="all">All Jobs</button>
-      <button class="filter-btn" data-filter="virtual assistant">Virtual Assistant</button>
-      <button class="filter-btn" data-filter="executive assistant">Executive Assistant</button>
-      <button class="filter-btn" data-filter="social media">Social Media</button>
-      <button class="filter-btn" data-filter="administrative">Administrative</button>
-      <button class="filter-btn" data-filter="online business manager">OBM</button>
-    </div>
-  </div>
-
-  <div class="jobs-wrap">
+  <section class="jobsec on-white">
+  <div class="in jobs-wrap">
     <div class="jobs-header">
       <span class="jobs-count" id="jobs-count"></span>
       <span class="jobs-updated" id="jobs-updated"></span>
     </div>
-    <div class="jobs-list" id="jobs-list">
+    <div class="jobs-list jobs" id="jobs-list">
       <div class="state-msg">
         <span class="label">Loading</span>
         Finding open remote VA jobs...
@@ -829,9 +277,13 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
       <a class="rate-cta" href="https://get.deel.com/t51et0eti0e8" target="_blank" rel="noopener sponsored">Check out Deel</a>
     </div>
   </div>
+  </section>
 
+  <section class="jb-more on-black">
+  <div class="in">
+<div class="vz-photo"><div class="vz-photo-in"><img src="/assets/photos/va-job-search.jpg" alt="A virtual assistant checking a job listing on her phone beside her laptop" width="960" height="640" loading="lazy" style="object-position:center 40%"><div class="vz-chip"><i></i><div><b>Updated every day</b><small>Remote VA, admin and social media jobs</small></div></div></div></div>
   <div class="blueprint-banner">
-    <div class="blueprint-inner">
+    <div class="blueprint-inner kitcard">
       <div class="blueprint-text">
         <p class="eyebrow">Land more clients</p>
         <h2>The VA Starter Kit</h2>
@@ -840,6 +292,8 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
       <a href="/starterkit/" class="blueprint-btn">Get the Starter Kit →</a>
     </div>
   </div>
+  </div>
+  </section>
 
   <div class="popup-overlay" id="popup">
     <div class="popup">
@@ -873,6 +327,7 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
       </div>
     </div>
   </div>
+  </main>
 
   <script>
     const WORKER_URL = 'https://virtueasy-va-job-board.morgan-2bf.workers.dev/jobs';
@@ -1293,7 +748,7 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
 </footer>
 
   <script>
-    document.getElementById('footer-year').textContent = new Date().getFullYear();
+    (function(){var fy=document.getElementById('footer-year');if(fy)fy.textContent=new Date().getFullYear();})();
   </script>
 </body>
 </html>

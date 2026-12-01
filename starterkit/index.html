@@ -81,206 +81,146 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/ve-pages.css">
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --pink:#FF1F7A;--pink-dark:#D91565;--pink-glow:rgba(255,31,122,0.35);--pink-pale:rgba(255,31,122,0.08);
-  --black:#0A0A0A;--surface:#141214;--surface-2:#1e1a1e;--border:rgba(255,31,122,0.1);--border-s:rgba(255,255,255,0.07);
-  --white:#F8F8F8;--muted:#888;
-  --font-display:'Bebas Neue',sans-serif;--font-body:'Barlow',sans-serif;
-}
-html{scroll-behavior:smooth;font-size:16px}
-body{font-family:var(--font-body);background:var(--black);color:var(--white);-webkit-font-smoothing:antialiased;line-height:1.6}
-a{color:inherit;text-decoration:none}
-img{max-width:100%;display:block}
+/* VA Starter Kit: page parts on top of /assets/css/ve-pages.css (the /start system) */
+#modules,#tryit,#tools,#pricing{scroll-margin-top:56px}
+.hero h1 .mark{white-space:nowrap}
+.hero-guarantee span{color:var(--paper);font-weight:600}
 
-/* ── NAV ── */
-.site-nav{position:sticky;top:0;z-index:100;background:rgba(10,10,10,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 2rem;height:64px;display:flex;align-items:center;justify-content:space-between;gap:2rem}
-.nav-logo{display:flex;align-items:center;gap:0.5rem;text-decoration:none}
-.nav-logo img{display:block}
-.nav-logo-text{font-family:var(--font-display);font-size:1.6rem;letter-spacing:0.08em;color:var(--white);display:none}
-.nav-links{display:flex;align-items:center;gap:0.25rem;list-style:none;margin:0;padding:0;margin-left:auto}
-.nav-links li a{font-size:0.82rem;font-weight:500;color:rgba(248,248,248,0.65);padding:0.4rem 0.75rem;border-radius:4px;transition:color 0.2s;text-decoration:none;white-space:nowrap}
-.nav-links li a:hover,.nav-links li a.active{color:var(--white)}
-.nav-links li.nav-cta a{background:var(--pink);color:#0A0A0A;font-weight:700;font-size:0.78rem;letter-spacing:0.08em;text-transform:uppercase;padding:0.55rem 1.25rem;border-radius:3px;transition:background 0.2s,box-shadow 0.2s}
-.nav-links li.nav-cta a:hover{background:var(--pink-dark);box-shadow:0 0 20px var(--pink-glow)}
-.nav-community{display:inline-flex;align-items:center}
-.nav-toggle{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
-.nav-toggle span{display:block;width:22px;height:2px;background:var(--white);border-radius:2px;transition:0.2s}
-@media(max-width:860px){
-  .nav-toggle{display:flex}
-  .nav-links{display:none;position:absolute;top:64px;left:0;right:0;background:rgba(10,10,10,0.98);flex-direction:column;align-items:flex-start;padding:1rem 2rem 1.5rem;gap:0.25rem;border-bottom:1px solid var(--border)}
-  .nav-links.open{display:flex}
-  .nav-links li{width:100%}
-  .nav-links li a{display:block;padding:0.65rem 0;font-size:0.9rem}
-  .nav-links li.nav-cta{margin-top:0.5rem}
-  .nav-links li.nav-cta a{display:inline-block;padding:0.65rem 1.25rem}
-}
-
-/* ── HERO ── */
-.hero{padding:5rem 2rem 3rem;max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
-.hero-eyebrow{font-size:0.72rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--pink);margin-bottom:1rem}
-.hero h1{font-family:var(--font-display);font-size:clamp(3rem,6vw,5.5rem);letter-spacing:0.02em;line-height:0.95;margin-bottom:1.5rem}
-.hero h1 em{color:var(--pink);font-style:normal}
-.hero-sub{font-size:1.05rem;color:rgba(248,248,248,0.7);line-height:1.65;max-width:440px;margin-bottom:2rem}
-.hero-price{display:flex;align-items:baseline;gap:0.75rem;margin-bottom:2rem}
-.hero-price-num{font-family:var(--font-display);font-size:3rem;color:var(--white)}
-.hero-price-note{font-size:0.82rem;color:var(--muted)}
-.hero-ctas{display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center}
-.btn-primary{display:inline-block;background:var(--pink);color:#0A0A0A;font-family:var(--font-body);font-size:0.9rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:1rem 2.25rem;border-radius:3px;transition:all 0.2s;border:none;cursor:pointer}
-.btn-primary:hover{background:var(--pink-dark);box-shadow:0 0 28px var(--pink-glow);transform:translateY(-1px)}
-.btn-ghost{display:inline-block;background:transparent;color:var(--white);border:1px solid var(--border-s);font-family:var(--font-body);font-size:0.9rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:1rem 1.75rem;border-radius:3px;transition:all 0.2s;cursor:pointer}
-.btn-ghost:hover{border-color:rgba(255,31,122,0.45);color:var(--pink)}
-.hero-guarantee{font-size:0.75rem;color:var(--muted);margin-top:0.85rem}
-.hero-guarantee span{color:rgba(248,248,248,0.5)}
-
-/* ── SCREENSHOT STACK ── */
-.screenshots{position:relative}
-.screen-browser{background:var(--surface);border:1px solid rgba(255,31,122,0.2);border-radius:10px;overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,0.7),0 0 0 1px rgba(255,31,122,0.08)}
-.screen-bar{background:#0e0b0e;padding:0.7rem 1rem;display:flex;align-items:center;gap:0.5rem;border-bottom:1px solid rgba(255,31,122,0.1)}
-.screen-dots{display:flex;gap:5px}
-.screen-dot{width:10px;height:10px;border-radius:50%}
-.screen-dot.r{background:#ff5f57}
-.screen-dot.y{background:#ffbd2e}
-.screen-dot.g{background:#28c840}
-.screen-url{font-size:0.68rem;color:rgba(248,248,248,0.6);margin-left:0.5rem;letter-spacing:0.04em}
-.screen-video{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;background:#0a0a0a;line-height:0}
+/* walkthrough video in a browser frame */
+.screenshots{margin-top:26px}
+.screen-browser{background:var(--surface);border-radius:var(--r-l);overflow:hidden;box-shadow:inset 0 0 0 1px var(--line-d),0 22px 44px -24px rgba(255,31,122,0.55)}
+.screen-bar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line-d)}
+.screen-dots{display:flex;gap:6px;flex-shrink:0}
+.screen-dot{width:10px;height:10px;border-radius:50%;background:rgba(248,248,248,0.28)}
+.screen-dot.r{background:var(--pink)}
+.screen-url{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:0.8125rem;font-weight:500;color:var(--mute-d)}
 .screen-video-wrap{position:relative;line-height:0}
-.video-sound-btn{position:absolute;bottom:12px;right:12px;display:inline-flex;align-items:center;gap:6px;background:rgba(10,10,10,0.65);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,0.18);color:#fff;border-radius:20px;padding:7px 13px;font-size:0.72rem;font-weight:600;letter-spacing:0.04em;line-height:1;cursor:pointer;z-index:3;transition:background 0.2s,transform 0.2s}
-.video-sound-btn:hover{background:rgba(255,31,122,0.85);transform:translateY(-1px)}
-.video-sound-btn .vsb-icon{font-size:0.95rem}
+.screen-video{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;background:var(--ink)}
+.video-sound-btn{position:absolute;right:10px;bottom:10px;z-index:3;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;background:rgba(10,10,10,0.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:inset 0 0 0 1px rgba(248,248,248,0.25);color:#fff;font-size:0.8125rem;font-weight:700;letter-spacing:0.04em;line-height:1;transition:background-color .15s}
+.video-sound-btn .vsb-icon{font-size:1rem}
 .video-sound-btn.is-unmuted .vsb-text{display:none}
-.screen-glow{position:absolute;bottom:-40px;left:50%;transform:translateX(-50%);width:60%;height:80px;background:rgba(255,31,122,0.15);filter:blur(32px);border-radius:50%;pointer-events:none}
+@media(hover:hover){.video-sound-btn:hover{background:var(--pink);color:var(--ink)}}
 
-/* ── MARQUEE TICKER ── */
-.ticker{overflow:hidden;background:var(--surface);border-top:1px solid var(--border-s);border-bottom:1px solid var(--border-s);padding:1rem 0}
-.ticker-track{display:flex;gap:2.25rem;white-space:nowrap;width:max-content;animation:tickerScroll 34s linear infinite}
-.ticker-track span{font-size:0.8rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:rgba(248,248,248,0.55)}
-.ticker-track span.sep{color:var(--pink)}
+/* ticker band: scrolls inside its own clipped strip */
+.ticker{overflow:hidden;background:var(--paper);color:var(--ink);padding:14px 0;border-bottom:1px solid var(--line)}
+.ticker-track{display:flex;gap:22px;white-space:nowrap;width:max-content;animation:tickerScroll 34s linear infinite}
+.ticker-track span{font-size:0.8125rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;line-height:1.2}
+.ticker-track span.sep{color:var(--pink-ink)}
 @keyframes tickerScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media(prefers-reduced-motion:reduce){.ticker-track{animation:none;flex-wrap:wrap;width:auto;white-space:normal;padding:0 1.25rem;gap:0.75rem 1.5rem;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.ticker-track{animation:none;flex-wrap:wrap;width:auto;white-space:normal;padding:0 20px;gap:8px 18px;justify-content:center}}
 
-/* ── SECTIONS ── */
-.section{padding:5rem 2rem;max-width:1100px;margin:0 auto}
-.section-eyebrow{font-size:0.7rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--pink);margin-bottom:0.75rem}
-.section h2{font-family:var(--font-display);font-size:clamp(2.5rem,5vw,4rem);letter-spacing:0.02em;line-height:1;margin-bottom:1rem}
-.section-sub{font-size:1rem;color:var(--muted);max-width:540px;line-height:1.65;margin-bottom:3rem}
+/* module explorer */
+.mod-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.mod-tab{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-height:86px;padding:10px;border-radius:var(--r-m);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line-d);color:var(--paper);text-align:left;transition:background-color .15s,box-shadow .15s}
+.mod-tab.on{background:var(--pink);color:var(--ink);box-shadow:none}
+.mod-tab-num{font-family:var(--display);font-size:1.6rem;line-height:1;color:var(--pink)}
+.mod-tab.on .mod-tab-num{color:var(--ink)}
+.mod-tab-name{font-size:0.8125rem;font-weight:600;line-height:1.2}
+.mod-tab-free{margin-top:auto;font-size:0.6875rem;font-weight:700;letter-spacing:0.12em;line-height:1;border-radius:999px;padding:3px 7px;background:var(--pink);color:var(--ink)}
+.mod-tab.on .mod-tab-free{background:var(--ink);color:var(--paper)}
+@media(hover:hover){.mod-tab:not(.on):hover{box-shadow:inset 0 0 0 1.5px var(--pink)}}
+.mod-panel{background:var(--paper);color:var(--ink);border-radius:var(--r-l);padding:18px 16px 8px}
+.mod-panel-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:8px 12px;padding-bottom:12px}
+.mod-panel-label{font-size:0.75rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;line-height:1.2;color:var(--mute)}
+.mod-panel-title{font-family:var(--display);font-size:2rem;line-height:1;letter-spacing:0.02em;margin-top:6px}
+.mod-panel-output{font-size:0.75rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;line-height:1.2;border-radius:999px;padding:6px 10px;background:var(--ink);color:var(--paper)}
+.mod-lesson{display:flex;align-items:center;gap:12px;min-height:50px;padding:8px 0;border-top:1px solid var(--line);font-size:1rem;line-height:1.35}
+.mod-lesson-num{font-family:var(--display);font-size:1.3rem;line-height:1;color:var(--pink-ink);min-width:24px}
+.mod-lesson-title{flex:1;font-weight:500}
+.mod-lesson-state{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;background:var(--pink);color:var(--ink);font-size:0.75rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase}
+.mod-lesson-lock{font-size:0.875rem;opacity:0.55}
 
-/* ── MODULE EXPLORER ── */
-.mod-tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:0.5rem;margin-bottom:1.5rem}
-.mod-tab{background:var(--surface);border:1px solid var(--border-s);border-radius:4px;padding:0.85rem 0.5rem;cursor:pointer;text-align:center;transition:all 0.15s;font-family:var(--font-body)}
-.mod-tab:hover{border-color:rgba(255,31,122,0.35)}
-.mod-tab.on{border-color:var(--pink);background:var(--pink-pale)}
-.mod-tab-num{font-family:var(--font-display);font-size:1.5rem;line-height:1;color:rgba(255,255,255,0.5)}
-.mod-tab.on .mod-tab-num{color:var(--pink)}
-.mod-tab-name{font-size:0.68rem;color:var(--muted);margin-top:0.15rem;line-height:1.25}
-.mod-tab.on .mod-tab-name{color:var(--white)}
-.mod-tab-free{font-size:0.58rem;font-weight:700;letter-spacing:0.1em;color:var(--pink);margin-top:0.2rem}
-.mod-panel{background:var(--surface);border:1px solid var(--border-s);border-radius:6px;padding:1.75rem 1.85rem}
-.mod-panel-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:0.75rem;margin-bottom:1.25rem}
-.mod-panel-label{font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted)}
-.mod-panel-title{font-family:var(--font-display);font-size:2rem;letter-spacing:0.03em;line-height:1}
-.mod-panel-output{font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--pink)}
-.mod-lesson{display:flex;align-items:center;gap:0.9rem;padding:0.6rem 0;border-bottom:1px solid rgba(255,255,255,0.05);font-size:0.88rem}
-.mod-lesson:last-child{border-bottom:none}
-.mod-lesson-num{font-family:var(--font-display);font-size:1.1rem;color:var(--pink);min-width:22px}
-.mod-lesson-title{flex:1;color:rgba(248,248,248,0.85)}
-.mod-lesson-state{font-size:0.62rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--pink);display:inline-flex;align-items:center;min-height:24px;padding:0 0.2rem}
-.mod-lesson-lock{font-size:0.8rem;color:#8a828a}
+/* free preview */
+.frame{position:relative;border-radius:var(--r-l);overflow:hidden;background:var(--ink);box-shadow:0 22px 44px -24px rgba(255,31,122,0.55)}
+.frame-bar{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line-d)}
+.frame-bar .dots{display:flex;gap:6px;flex-shrink:0}
+.frame-bar .dots span{width:10px;height:10px;border-radius:50%;background:rgba(248,248,248,0.28)}
+.frame-bar .dots span:first-child{background:var(--pink)}
+.frame-url{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-radius:8px;background:var(--surface);padding:5px 10px;font-size:0.75rem;color:var(--mute-d)}
+.frame-badge{flex-shrink:0;font-size:0.6875rem;font-weight:700;letter-spacing:0.1em;line-height:1;border-radius:999px;padding:5px 9px;background:var(--pink);color:var(--ink);white-space:nowrap}
+.frame iframe{display:block;width:100%;height:620px;border:0;background:var(--ink)}
+.frame-fade{position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(to top,var(--ink) 30%,rgba(10,10,10,0));pointer-events:none}
+.tryit .cta{margin-top:18px}
+.tryit .cta .fine{margin-top:8px}
 
-/* ── PROMPT SHOWCASE ── */
-.prompt-cats{display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.5rem}
-.prompt-cat{background:var(--surface-2);border:1px solid var(--border-s);border-radius:20px;padding:0.45rem 1rem;font-size:0.78rem;color:rgba(248,248,248,0.7);cursor:pointer;font-family:var(--font-body);transition:all 0.15s}
-.prompt-cat:hover{border-color:rgba(255,31,122,0.35)}
-.prompt-cat.on{background:var(--pink);border-color:var(--pink);color:#0A0A0A;font-weight:600}
-.prompt-item{background:var(--surface);border:1px solid var(--border-s);border-radius:5px;padding:1rem 1.15rem;margin-bottom:0.6rem;display:flex;gap:1rem;align-items:flex-start}
-.prompt-num{font-family:var(--font-display);font-size:1.15rem;color:var(--pink);min-width:32px}
-.prompt-text{flex:1;font-size:0.85rem;color:rgba(248,248,248,0.8);line-height:1.6}
-.prompt-copy{background:transparent;border:1px solid var(--border-s);color:var(--muted);border-radius:3px;padding:0.3rem 0.7rem;font-size:0.68rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;font-family:var(--font-body);flex-shrink:0;transition:all 0.15s}
-.prompt-copy:hover{border-color:var(--pink);color:var(--pink)}
-.prompt-copy.done{border-color:var(--pink);color:var(--pink)}
-.prompt-more{font-size:0.8rem;color:var(--muted);margin-top:1rem}
+/* prompts */
+.prompt-cats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.prompt-cat{min-height:44px;padding:0 16px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--line-d);font-size:0.9375rem;font-weight:600;color:rgba(248,248,248,0.86);transition:background-color .15s,box-shadow .15s}
+.prompt-cat.on{background:var(--pink);color:var(--ink);box-shadow:none}
+@media(hover:hover){.prompt-cat:not(.on):hover{box-shadow:inset 0 0 0 1.5px var(--pink)}}
+.prompt-item{display:grid;grid-template-columns:auto 1fr;gap:10px 12px;align-items:start;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line-d);border-radius:var(--r-l);padding:16px;margin-bottom:10px}
+.prompt-num{font-family:var(--display);font-size:1.3rem;line-height:1.2;color:var(--pink)}
+.prompt-text{font-size:1rem;line-height:1.55;color:rgba(248,248,248,0.9)}
+.prompt-copy{grid-column:2;justify-self:start;min-height:40px;padding:0 18px;border-radius:999px;background:var(--paper);color:var(--ink);font-size:0.8125rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;transition:background-color .15s}
+.prompt-copy.done{background:var(--ok-bg);color:var(--ok)}
+.prompt-more{margin-top:6px}
 
-/* ── TOOLS STRIP ── */
-.tools-strip{background:var(--surface);border-top:1px solid var(--border-s);border-bottom:1px solid var(--border-s);padding:3rem 2rem}
-.tools-strip-inner{max-width:1100px;margin:0 auto}
-.tools-strip h3{font-family:var(--font-display);font-size:clamp(1.8rem,3vw,2.5rem);letter-spacing:0.03em;margin-bottom:0.5rem}
-.tools-strip p{font-size:0.88rem;color:var(--muted);margin-bottom:2rem;max-width:500px}
-.tools-chips{display:flex;flex-wrap:wrap;gap:0.6rem}
-.tool-chip{background:var(--surface-2);border:1px solid var(--border-s);border-radius:3px;padding:0.6rem 1rem;font-size:0.8rem;font-weight:600;color:rgba(248,248,248,0.7);display:flex;align-items:center;gap:0.5rem}
-.tool-chip span{color:var(--pink)}
+/* every tool */
+.tools-strip h3{font-family:var(--display);font-weight:400;font-size:2.25rem;line-height:1;letter-spacing:0.02em;margin-bottom:18px;text-wrap:balance}
+.tools-chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tool-chip{display:flex;align-items:center;gap:10px;min-height:58px;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-m);font-size:0.9375rem;font-weight:600;line-height:1.25}
+.tool-chip span{display:grid;place-items:center;width:34px;height:34px;border-radius:var(--r-s);background:var(--paper);font-size:1.05rem;line-height:1;flex-shrink:0}
 
-/* ── HOW IT WORKS ── */
-.how{padding:5rem 2rem;max-width:780px;margin:0 auto;text-align:center}
-.how h2{font-family:var(--font-display);font-size:clamp(2.5rem,5vw,4rem);letter-spacing:0.02em;margin-bottom:0.75rem}
-.how p{font-size:0.95rem;color:var(--muted);margin-bottom:3rem}
-.steps{display:flex;flex-direction:column;gap:0;text-align:left;position:relative}
-.steps::before{content:'';position:absolute;left:19px;top:24px;bottom:24px;width:2px;background:linear-gradient(to bottom,var(--pink),rgba(255,31,122,0.1));pointer-events:none}
-.step{display:flex;gap:1.5rem;padding:1.5rem 0;position:relative}
-.step-num{width:40px;height:40px;border-radius:50%;background:var(--pink);color:#0A0A0A;font-family:var(--font-display);font-size:1.2rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative;z-index:1}
-.step-body h4{font-family:var(--font-display);font-size:1.3rem;letter-spacing:0.03em;margin-bottom:0.3rem}
-.step-tag{font-size:0.65rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--pink);margin-bottom:0.25rem}
-.step-body p{font-size:0.85rem;color:var(--muted);line-height:1.6}
+/* how it works */
+.steps{display:grid;gap:10px}
+.step{display:flex;gap:14px;align-items:flex-start;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line-d);border-radius:var(--r-l);padding:16px}
+.step-num{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--pink);color:var(--ink);font-family:var(--display);font-size:1.4rem;line-height:1;padding-top:2px;flex-shrink:0}
+.step-tag{font-size:0.75rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;line-height:1.2;color:var(--pink);margin:2px 0 6px}
+.step-body h4{font-family:var(--display);font-weight:400;font-size:1.5rem;line-height:1.05;letter-spacing:0.02em;margin-bottom:6px}
+.step-body p{font-size:0.9375rem;line-height:1.55;color:var(--mute-d)}
 
-/* ── WHAT YOU'LL BUILD ── */
-.proof{padding:5rem 2rem;background:var(--surface);border-top:1px solid var(--border-s)}
-.proof-inner{max-width:1100px;margin:0 auto}
-.proof h2{font-family:var(--font-display);font-size:clamp(2rem,4vw,3rem);letter-spacing:0.02em;margin-bottom:2.5rem;text-align:center}
+/* tick lists drawn with a ring, for lists that carry no check character of their own */
+.ck{list-style:none}
+.ck li{position:relative;padding:6px 0 6px 34px;font-size:1.0625rem;font-weight:500;line-height:1.4}
+.ck li::before{content:"\2713";position:absolute;left:0;top:6px;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--pink-ink);color:var(--pink-ink);font-size:0.8125rem;font-weight:700;line-height:1}
+.kitcard .ck li::before,.on-black .ck li::before{box-shadow:inset 0 0 0 1.5px var(--pink);color:var(--pink)}
 
-/* ── FAQ ── */
-.faq-wrap{max-width:720px;margin:0 auto}
-.faq-item{border-bottom:1px solid var(--border-s)}
-.faq-q{width:100%;background:none;border:none;color:var(--white);font-family:var(--font-body);font-size:1rem;font-weight:600;text-align:left;padding:1.15rem 0;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem}
-.faq-q:hover{color:var(--pink)}
-.faq-icon{color:var(--pink);font-size:1.1rem;line-height:1;transition:transform 0.2s;flex-shrink:0}
+/* FAQ, built by the page script */
+.faq-wrap{display:grid;gap:10px}
+.faq-item{background:var(--surface);box-shadow:inset 0 0 0 1px var(--line-d);border-radius:var(--r-m)}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:56px;padding:12px 14px 12px 16px;text-align:left;font-size:1.0625rem;font-weight:700;line-height:1.3;color:var(--paper)}
+.faq-icon{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--pink);color:var(--ink);font-size:1.25rem;font-weight:600;line-height:1;flex-shrink:0;transition:transform .2s var(--ease)}
 .faq-item.open .faq-icon{transform:rotate(45deg)}
-.faq-a{max-height:0;overflow:hidden;transition:max-height 0.25s ease}
-.faq-item.open .faq-a{max-height:320px}
-.faq-a p{font-size:0.9rem;color:var(--muted);line-height:1.7;padding:0 0 1.15rem}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .25s ease}
+.faq-item.open .faq-a{max-height:520px}
+.faq-a p{padding:0 16px 16px;font-size:1rem;line-height:1.6;color:var(--mute-d)}
 
-/* ── PRICING / CTA ── */
-.pricing{padding:5rem 2rem;max-width:640px;margin:0 auto;text-align:center}
-.pricing h2{font-family:var(--font-display);font-size:clamp(2.5rem,5vw,4rem);letter-spacing:0.02em;margin-bottom:0.5rem}
-.pricing-card{background:var(--surface);border:1px solid rgba(255,31,122,0.25);border-radius:6px;padding:2.5rem;margin-top:2rem}
-.pricing-badge{display:inline-block;background:var(--pink);color:#0A0A0A;font-size:0.65rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;padding:0.25rem 0.75rem;border-radius:2px;margin-bottom:1.25rem}
-.pricing-amount{font-family:var(--font-display);font-size:5rem;color:var(--white);line-height:1}
-.pricing-note{font-size:0.82rem;color:var(--muted);margin:0.25rem 0 1.5rem}
-.pricing-includes{list-style:none;display:flex;flex-direction:column;gap:0.5rem;margin-bottom:2rem;text-align:left}
-.pricing-includes li{display:flex;align-items:flex-start;gap:0.6rem;font-size:0.85rem;color:rgba(248,248,248,0.8)}
-.pricing-includes li::before{content:'✓';color:var(--pink);font-weight:700;flex-shrink:0}
-.pricing-cta{width:100%;background:var(--pink);color:#0A0A0A;border:none;font-family:var(--font-body);font-size:0.95rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:1.1rem;border-radius:3px;cursor:pointer;transition:all 0.2s;display:block;text-align:center}
-.pricing-cta:hover{background:var(--pink-dark);box-shadow:0 0 32px var(--pink-glow)}
-.pricing-sub{font-size:0.75rem;color:var(--muted);margin-top:0.75rem}
+/* pricing card */
+.pricing-card .head{align-items:flex-start}
+.pricing-card .kick{margin:4px 0 0}
+.kitcard .pricing-amount{font-size:2.6rem;padding:9px 14px 6px}
+.pricing-note{margin:-4px 0 14px}
+.pricing-includes{margin-bottom:18px}
+.sale-terms{margin-top:10px}
+.pricing-sub{margin-top:10px}
 
-/* ── FOOTER ── */
-.footer{background:var(--surface);border-top:1px solid var(--border-s);padding:2rem;text-align:center;font-size:0.78rem;color:var(--muted)}
-.footer a{color:var(--muted)}
-.footer a:hover{color:var(--white)}
-.sale-terms{font-size:0.75rem;color:var(--muted);line-height:1.55;margin-top:0.8rem}
-.sale-terms a{text-decoration:underline;text-underline-offset:2px}
+/* sticky buy bar on phones, shown once the hero scrolls away */
 .mobile-buy-bar{display:none}
-
-/* ── RESPONSIVE ── */
-@media(max-width:900px){
-  .hero{grid-template-columns:1fr;gap:2.5rem}
-  .mod-tabs{grid-template-columns:repeat(3,1fr)}
-}
 @media(max-width:600px){
-  body{padding-bottom:72px}
-  .hero{padding:3rem 1.25rem 2rem}
-  .mod-tabs{grid-template-columns:repeat(2,1fr)}
-  .mod-panel{padding:1.25rem}
-  .mod-panel-title{font-size:1.6rem}
-  .prompt-item{flex-wrap:wrap}
-  .proof ul{grid-template-columns:1fr !important}
-  .tools-strip,.section,.how,.pricing{padding:3rem 1.25rem}
-  .hero-ctas .btn-primary,.hero-ctas .btn-ghost{width:100%;text-align:center}
-  .mobile-buy-bar{position:fixed;z-index:150;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:0.75rem;padding:0.65rem max(1rem,env(safe-area-inset-right)) calc(0.65rem + env(safe-area-inset-bottom)) max(1rem,env(safe-area-inset-left));background:rgba(10,10,10,0.97);border-top:1px solid rgba(255,31,122,0.35);transform:translateY(110%);transition:transform 0.2s ease;box-shadow:0 -8px 24px rgba(0,0,0,0.35)}
+  body{padding-bottom:76px}
+  .mobile-buy-bar{position:fixed;z-index:150;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(16px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:rgba(10,10,10,0.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line-d);transform:translateY(110%);transition:transform .2s ease}
   .mobile-buy-bar.show{transform:translateY(0)}
-  .mobile-buy-copy{font-size:0.78rem;color:var(--muted);line-height:1.25}
-  .mobile-buy-copy strong{display:block;color:var(--white);font-size:0.9rem}
-  .mobile-buy-bar a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:var(--pink);color:#0A0A0A;font-size:0.78rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;padding:0.65rem 1rem;border-radius:3px;white-space:nowrap}
+  .mobile-buy-copy{font-size:0.8125rem;line-height:1.3;color:var(--mute-d)}
+  .mobile-buy-copy strong{display:block;font-size:0.9375rem;color:var(--paper)}
+  .mobile-buy-bar a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:var(--r-m);background:var(--pink);color:var(--ink);font-size:0.875rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;white-space:nowrap}
+}
+
+@media(min-width:560px){.steps,.ck.two{grid-template-columns:1fr 1fr}.ck.two{display:grid;gap:0 20px}}
+@media(min-width:700px){
+  .mod-tabs{grid-template-columns:repeat(6,1fr)}
+  .tools-chips{grid-template-columns:repeat(4,1fr)}
+  .tools-strip h3{font-size:2.6rem}
+  .prompt-item{grid-template-columns:auto 1fr auto}
+  .prompt-copy{grid-column:auto}
+  .mod-panel{padding:22px 22px 10px}
+}
+@media(max-width:374px){
+  .mod-tab{padding:9px 8px}
+  .mod-tab-name{font-size:0.75rem}
+  .tool-chip{font-size:0.875rem;padding:10px}
 }
 </style>
 <script>(function(w,r){w._rwq=r;w[r]=w[r]||function(){(w[r].q=w[r].q||[]).push(arguments)}})(window,'rewardful');</script>
@@ -299,6 +239,11 @@ img{max-width:100%;display:block}
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+
 <!-- NAV -->
 <header class="vbar">
   <div class="vin">
@@ -312,35 +257,35 @@ img{max-width:100%;display:block}
   </div>
 </header>
 
+<main>
 <!-- HERO -->
-<section class="hero">
-  <div class="hero-content">
-    <div class="hero-eyebrow">The VA Starter Kit</div>
-    <h1>Your First Client<br>Is <em>Closer</em> Than<br>You Think.</h1>
-    <p class="hero-sub">6 self-guided modules, 33 lessons, 260 prompts, 6 built-in AI tools, a pricing calculator, proposal builder, and portfolio builder. Everything in one dashboard.</p>
-    <div class="hero-price">
-      <span class="hero-price-num">$27</span>
-      <span class="hero-price-note">One-time. Instant access. Yours forever.</span>
-    </div>
-    <div class="hero-ctas">
-      <a href="https://buy.stripe.com/bJe14ngv08Qo87h5EqdAk00" class="btn-primary" target="_blank" rel="noopener" data-rewardful>Get Instant Access - $27 →</a>
-      <a href="#modules" class="btn-ghost">See What's Inside</a>
-    </div>
-    <p class="hero-guarantee">Less than dinner out. <span>No subscription. No upsells.</span></p>
-    <p class="sale-terms">Payments processed securely by Messick Marketing, the company behind Virtueasy.</p>
-    <p class="sale-terms">Instant digital access. All sales are final and non-refundable except where required by law. <a href="/terms-of-sale">Terms of Sale</a>.</p>
-  </div>
-
-  <div class="screenshots">
-    <div class="screen-browser">
-      <div class="screen-bar">
-        <div class="screen-dots">
-          <div class="screen-dot r"></div>
-          <div class="screen-dot y"></div>
-          <div class="screen-dot g"></div>
-        </div>
-        <span class="screen-url">virtueasy.com/starterkit/</span>
+<section class="hero on-black" aria-label="The VA Starter Kit">
+  <div class="in">
+    <div class="hero-content">
+      <p class="kick"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>The VA Starter Kit</p>
+      <h1>Your First Client<br>Is <em class="mark">Closer<svg class="mk" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8C20 3 38 10 55 6S88 4 98 7" pathLength="1" vector-effect="non-scaling-stroke"/></svg></em> Than<br>You Think.</h1>
+      <p class="lede">6 self-guided modules, 33 lessons, 260 prompts, 6 built-in AI tools, a pricing calculator, proposal builder, and portfolio builder. Everything in one dashboard.</p>
+      <div class="hero-price buy">
+        <span class="hero-price-num sticker">$27</span>
+        <span class="hero-price-note say">One-time. Instant access. Yours forever.</span>
       </div>
+      <a href="https://buy.stripe.com/bJe14ngv08Qo87h5EqdAk00" class="btn pink wide" target="_blank" rel="noopener" data-rewardful>Get Instant Access - $27 →</a>
+      <p class="quiet"><a href="#modules">See What's Inside<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+      <p class="hero-guarantee fine">Less than dinner out. <span>No subscription. No upsells.</span></p>
+      <p class="sale-terms fine">Payments processed securely by Messick Marketing, the company behind Virtueasy.</p>
+      <p class="sale-terms fine">Instant digital access. All sales are final and non-refundable except where required by law. <a href="/terms-of-sale">Terms of Sale</a>.</p>
+    </div>
+
+    <div class="screenshots">
+      <div class="screen-browser">
+        <div class="screen-bar">
+          <div class="screen-dots">
+            <div class="screen-dot r"></div>
+            <div class="screen-dot y"></div>
+            <div class="screen-dot g"></div>
+          </div>
+          <span class="screen-url">virtueasy.com/starterkit/</span>
+        </div>
       <div class="screen-video-wrap">
         <video
           id="kitVideo"
@@ -354,8 +299,8 @@ img{max-width:100%;display:block}
           <span class="vsb-icon" aria-hidden="true">&#x1F507;</span><span class="vsb-text">Tap for sound</span>
         </button>
       </div>
+      </div>
     </div>
-    <div class="screen-glow"></div>
   </div>
 </section>
 
@@ -365,68 +310,65 @@ img{max-width:100%;display:block}
 </div>
 
 <!-- MODULE EXPLORER -->
-<div class="section" id="modules">
-  <div class="section-eyebrow">What's inside</div>
-  <h2>Six Modules.<br>Zero Fluff.</h2>
-  <p class="section-sub">Tap a module to see its actual lessons. Each one has a single job: move you closer to a paying client.</p>
+<section class="on-black" id="modules" aria-label="What's inside">
+  <div class="in">
+    <p class="kick">What's inside</p>
+    <h2>Six Modules.<br>Zero Fluff.</h2>
+    <p class="sub">Tap a module to see its actual lessons. Each one has a single job: move you closer to a paying client.</p>
 
-  <div class="mod-tabs" id="modTabs" role="tablist" aria-label="Module list"></div>
-  <div class="mod-panel" id="modPanel" role="tabpanel"></div>
-</div>
+    <div class="mod-tabs" id="modTabs" role="tablist" aria-label="Module list"></div>
+    <div class="mod-panel" id="modPanel" role="tabpanel"></div>
+  </div>
+</section>
 
 <!-- LIVE PREVIEW SECTION -->
-<div id="tryit" style="background:#050505; padding:5rem 1.5rem;">
-  <div style="max-width:860px; margin:0 auto;">
-    <div style="text-align:center; margin-bottom:2.5rem;">
-      <span style="display:inline-block; background:#FF1F7A; color:#0A0A0A; font-size:0.6rem; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; padding:0.3rem 0.9rem; margin-bottom:1rem;">Try Before You Buy</span>
-      <h2 style="font-family:'Bebas Neue',sans-serif; font-size:clamp(2.2rem,5vw,3.4rem); letter-spacing:0.04em; color:#F8F8F8; line-height:1.05; margin-bottom:0.75rem;">Start Day 1 Right Now. Free.</h2>
-      <p style="font-size:1rem; color:rgba(248,248,248,0.5); max-width:480px; margin:0 auto; font-family:'Barlow',sans-serif;">This is the real thing. Pick your niche, complete the checklist, and see exactly what you're getting before you spend a dollar.</p>
-    </div>
+<section class="tryit on-white" id="tryit" aria-label="Free preview">
+  <div class="in">
+    <p class="kick">Try Before You Buy</p>
+    <h2>Start Day 1 Right Now. Free.</h2>
+    <p class="sub">This is the real thing. Pick your niche, complete the checklist, and see exactly what you're getting before you spend a dollar.</p>
 
-    <div style="position:relative; border-radius:14px; overflow:hidden; border:1px solid rgba(255,31,122,0.3); box-shadow:0 0 80px rgba(255,31,122,0.12);">
-      <div style="background:#111; border-bottom:1px solid #1e1e1e; padding:10px 18px; display:flex; align-items:center; gap:1rem;">
-        <div style="display:flex; gap:6px; flex-shrink:0;">
-          <span style="width:12px;height:12px;border-radius:50%;background:#ff5f57;display:inline-block;"></span>
-          <span style="width:12px;height:12px;border-radius:50%;background:#febc2e;display:inline-block;"></span>
-          <span style="width:12px;height:12px;border-radius:50%;background:#28c840;display:inline-block;"></span>
-        </div>
-        <div style="flex:1; background:#1a1a1a; border-radius:5px; padding:4px 12px; font-size:11px; color:#8a8a8a; font-family:'Barlow',sans-serif;">virtueasy.com/starterkit/</div>
-        <span style="background:#FF1F7A22;border:1px solid #FF1F7A55;color:#FF1F7A;font-size:10px;font-weight:700;padding:3px 12px;border-radius:20px;letter-spacing:0.5px;font-family:'Barlow',sans-serif;white-space:nowrap;flex-shrink:0;">FREE PREVIEW</span>
+    <div class="frame">
+      <div class="frame-bar">
+        <div class="dots"><span></span><span></span><span></span></div>
+        <div class="frame-url">virtueasy.com/starterkit/</div>
+        <span class="frame-badge">FREE PREVIEW</span>
       </div>
       <iframe
         src="/starterkit/preview"
-        style="width:100%;height:620px;border:none;display:block;background:#0A0A0A;"
         title="VA Starter Kit Interactive Preview"
         loading="lazy"
         sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"
       ></iframe>
-      <div style="position:absolute;bottom:0;left:0;right:0;height:90px;background:linear-gradient(to top,#050505 40%,transparent);pointer-events:none;"></div>
+      <div class="frame-fade"></div>
     </div>
 
-    <div style="text-align:center; margin-top:2rem;">
-      <a href="https://buy.stripe.com/bJe14ngv08Qo87h5EqdAk00" target="_blank" rel="noopener" style="display:inline-block; background:#FF1F7A; color:#0A0A0A; font-family:'Barlow',sans-serif; font-weight:700; font-size:0.82rem; letter-spacing:0.12em; text-transform:uppercase; padding:1rem 2.5rem; text-decoration:none; border-radius:3px;" data-rewardful>Unlock the Full Kit - $27 →</a>
-      <p style="font-size:0.75rem; color:rgba(248,248,248,0.62); font-family:'Barlow',sans-serif; margin-top:0.6rem;">One-time payment. Instant access. No subscription.</p>
-      <p style="font-size:0.75rem; color:rgba(248,248,248,0.62); font-family:'Barlow',sans-serif; margin-top:0.3rem;">Payments processed securely by Messick Marketing, the company behind Virtueasy.</p>
+    <div class="cta">
+      <a href="https://buy.stripe.com/bJe14ngv08Qo87h5EqdAk00" target="_blank" rel="noopener" class="btn pink wide" data-rewardful>Unlock the Full Kit - $27 →</a>
+      <p class="fine">One-time payment. Instant access. No subscription.</p>
+      <p class="fine">Payments processed securely by Messick Marketing, the company behind Virtueasy.</p>
     </div>
   </div>
-</div>
+</section>
 
 <!-- PROMPT SHOWCASE -->
-<div class="section">
-  <div class="section-eyebrow">260 plug-and-play prompts</div>
-  <h2>Copy. Paste. Send.</h2>
-  <p class="section-sub">Real prompts from inside the kit. Pick a category and try one - they work in ChatGPT, Claude, or any AI tool you already use.</p>
+<section class="on-black" aria-label="Prompts">
+  <div class="in">
+    <p class="kick">260 plug-and-play prompts</p>
+    <h2>Copy. Paste. Send.</h2>
+    <p class="sub">Real prompts from inside the kit. Pick a category and try one - they work in ChatGPT, Claude, or any AI tool you already use.</p>
 
-  <div class="prompt-cats" id="promptCats"></div>
-  <div id="promptList"></div>
-  <p class="prompt-more">These are 9 of 260. The full library is organised across business setup, positioning, client ops, outreach, social media, research, writing, and power prompts.</p>
-</div>
+    <div class="prompt-cats" id="promptCats"></div>
+    <div id="promptList"></div>
+    <p class="prompt-more fine">These are 9 of 260. The full library is organised across business setup, positioning, client ops, outreach, social media, research, writing, and power prompts.</p>
+  </div>
+</section>
 
 <!-- TOOLS STRIP -->
-<div class="tools-strip" id="tools">
-  <div class="tools-strip-inner">
+<section class="tools-strip on-white" id="tools" aria-label="Tools">
+  <div class="in">
     <h3>Plus Every Tool You Need.</h3>
-    <p>All built into the dashboard. No separate subscriptions, no extra tabs.</p>
+    <p class="sub">All built into the dashboard. No separate subscriptions, no extra tabs.</p>
     <div class="tools-chips">
       <div class="tool-chip"><span>💬</span> 260 Plug-and-Play Prompts</div>
       <div class="tool-chip"><span>💰</span> VA Pricing Calculator</div>
@@ -438,94 +380,103 @@ img{max-width:100%;display:block}
       <div class="tool-chip"><span>🔁</span> Message Rewriter</div>
     </div>
   </div>
-</div>
+</section>
 
 <!-- HOW IT WORKS -->
-<div class="how">
-  <h2>How It Works</h2>
-  <p>Buy once. Log in. Follow the modules.</p>
-  <div class="steps">
-    <div class="step">
-      <div class="step-num">1</div>
-      <div class="step-body">
-        <div class="step-tag">$27, one-time</div>
-        <h4>Buy &amp; Get Access Instantly</h4>
-        <p>You'll receive your access code immediately after checkout. No waiting, no email drip, no onboarding call.</p>
+<section class="how on-black" aria-label="How it works">
+  <div class="in">
+    <h2>How It Works</h2>
+    <p class="sub">Buy once. Log in. Follow the modules.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <div class="step-tag">$27, one-time</div>
+          <h4>Buy &amp; Get Access Instantly</h4>
+          <p>You'll receive your access code immediately after checkout. No waiting, no email drip, no onboarding call.</p>
+        </div>
       </div>
-    </div>
-    <div class="step">
-      <div class="step-num">2</div>
-      <div class="step-body">
-        <div class="step-tag">Instant access</div>
-        <h4>Log In to Your Dashboard</h4>
-        <p>Everything is inside - modules, tools, prompts. Work at your own pace, module by module. Self-guided, no videos.</p>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <div class="step-tag">Instant access</div>
+          <h4>Log In to Your Dashboard</h4>
+          <p>Everything is inside - modules, tools, prompts. Work at your own pace, module by module. Self-guided, no videos.</p>
+        </div>
       </div>
-    </div>
-    <div class="step">
-      <div class="step-num">3</div>
-      <div class="step-body">
-        <div class="step-tag">At your pace</div>
-        <h4>Follow the Modules in Order</h4>
-        <p>Each module has a clear output. Don't move on until you have it. The structure is the strategy.</p>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <div class="step-tag">At your pace</div>
+          <h4>Follow the Modules in Order</h4>
+          <p>Each module has a clear output. Don't move on until you have it. The structure is the strategy.</p>
+        </div>
       </div>
-    </div>
-    <div class="step">
-      <div class="step-num">4</div>
-      <div class="step-body">
-        <div class="step-tag">Always available</div>
-        <h4>Use the Tools Anytime</h4>
-        <p>The AI tools, prompts, proposal builder, and pricing calculator are always accessible from the sidebar.</p>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <div class="step-tag">Always available</div>
+          <h4>Use the Tools Anytime</h4>
+          <p>The AI tools, prompts, proposal builder, and pricing calculator are always accessible from the sidebar.</p>
+        </div>
       </div>
     </div>
   </div>
-</div>
+</section>
 
 <!-- WHAT YOU'LL BUILD -->
-<div class="proof">
-  <div class="proof-inner">
+<section class="proof on-white" aria-label="What you'll build">
+  <div class="in">
     <h2>What You'll Build by the End</h2>
-    <ul style="list-style:none;padding:0;margin:2rem auto 0;max-width:660px;display:grid;grid-template-columns:repeat(2,1fr);gap:0.9rem 1.75rem;text-align:left;">
-      <li style="font-size:0.9rem;color:rgba(248,248,248,0.8);line-height:1.5;">A clear VA offer you can explain in one sentence</li>
-      <li style="font-size:0.9rem;color:rgba(248,248,248,0.8);line-height:1.5;">A starter portfolio, even with zero clients</li>
-      <li style="font-size:0.9rem;color:rgba(248,248,248,0.8);line-height:1.5;">A pricing structure you can stand behind</li>
-      <li style="font-size:0.9rem;color:rgba(248,248,248,0.8);line-height:1.5;">A lead list of businesses to reach out to</li>
-      <li style="font-size:0.9rem;color:rgba(248,248,248,0.8);line-height:1.5;">Outreach messages ready to send</li>
-      <li style="font-size:0.9rem;color:rgba(248,248,248,0.8);line-height:1.5;">Follow-up scripts that keep conversations alive</li>
-      <li style="font-size:0.9rem;color:rgba(248,248,248,0.8);line-height:1.5;">A client-ready proposal you can send</li>
+    <ul class="ck two">
+      <li>A clear VA offer you can explain in one sentence</li>
+      <li>A starter portfolio, even with zero clients</li>
+      <li>A pricing structure you can stand behind</li>
+      <li>A lead list of businesses to reach out to</li>
+      <li>Outreach messages ready to send</li>
+      <li>Follow-up scripts that keep conversations alive</li>
+      <li>A client-ready proposal you can send</li>
     </ul>
   </div>
-</div>
+</section>
 
 <!-- FAQ -->
-<div class="section">
-  <h2 style="text-align:center">Questions.</h2>
-  <div class="faq-wrap" id="faqWrap" style="margin-top:2rem"></div>
-</div>
+<section class="on-black" aria-label="Questions">
+  <div class="in">
+    <h2>Questions.</h2>
+    <div class="faq-wrap" id="faqWrap"></div>
+  </div>
+</section>
 
 <!-- PRICING -->
-<div class="pricing" id="pricing">
-  <h2>One Price.<br>Everything Inside.</h2>
-  <div class="pricing-card">
-    <div class="pricing-badge">VA Starter Kit</div>
-    <div class="pricing-amount">$27</div>
-    <div class="pricing-note">One-time payment. Yours forever.</div>
-    <ul class="pricing-includes">
-      <li>6 structured modules (33 lessons)</li>
-      <li>Self-guided execution module (no videos)</li>
-      <li>6 built-in AI tools (cold DM, follow-up, proposal opener, pricing, rewrite, custom)</li>
-      <li>260 plug-and-play ChatGPT prompts</li>
-      <li>Proposal builder</li>
-      <li>Portfolio builder</li>
-      <li>VA pricing calculator</li>
-      <li>Progress tracking dashboard</li>
-      <li>Instant access - no waiting</li>
-    </ul>
-    <a href="https://buy.stripe.com/bJe14ngv08Qo87h5EqdAk00" class="pricing-cta" target="_blank" rel="noopener" data-rewardful>Get Instant Access - $27 →</a>
-    <p class="sale-terms">Payments processed securely by Messick Marketing, the company behind Virtueasy.</p>
-    <p class="sale-terms">Instant digital access. All sales are final and non-refundable except where required by law. <a href="/terms-of-sale">Read the Terms of Sale</a>.</p>
-    <p class="pricing-sub">Questions? Email hello@virtueasy.com</p>
+<section class="pricing on-white" id="pricing" aria-label="Pricing">
+  <div class="in">
+    <h2>One Price.<br>Everything Inside.</h2>
+    <div class="kitcard pricing-card">
+      <div class="head">
+        <p class="pricing-badge kick">VA Starter Kit</p>
+        <div class="pricing-amount price">$27</div>
+      </div>
+      <div class="pricing-note fine">One-time payment. Yours forever.</div>
+      <ul class="pricing-includes ck">
+        <li>6 structured modules (33 lessons)</li>
+        <li>Self-guided execution module (no videos)</li>
+        <li>6 built-in AI tools (cold DM, follow-up, proposal opener, pricing, rewrite, custom)</li>
+        <li>260 plug-and-play ChatGPT prompts</li>
+        <li>Proposal builder</li>
+        <li>Portfolio builder</li>
+        <li>VA pricing calculator</li>
+        <li>Progress tracking dashboard</li>
+        <li>Instant access - no waiting</li>
+      </ul>
+      <a href="https://buy.stripe.com/bJe14ngv08Qo87h5EqdAk00" class="btn pink wide" target="_blank" rel="noopener" data-rewardful>Get Instant Access - $27 →</a>
+      <p class="sale-terms fine">Payments processed securely by Messick Marketing, the company behind Virtueasy.</p>
+      <p class="sale-terms fine">Instant digital access. All sales are final and non-refundable except where required by law. <a href="/terms-of-sale">Read the Terms of Sale</a>.</p>
+      <p class="pricing-sub fine">Questions? Email hello@virtueasy.com</p>
+    </div>
   </div>
-</div>
+</section>
+</main>
 
 <!-- FOOTER -->
 <footer class="vfoot">
@@ -838,5 +789,6 @@ function copyText(text, done){
   });
 })();
 </script>
+
 </body>
 </html>

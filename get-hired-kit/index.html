@@ -28,106 +28,87 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/ve-pages.css">
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --pink:#FF1F7A;--pink-dark:#D91565;--pink-glow:rgba(255,31,122,0.35);
-  --black:#0A0A0A;--surface:#141214;--surface-2:#1e1a1e;--border:rgba(255,31,122,0.1);--border-s:rgba(255,255,255,0.07);
-  --white:#F8F8F8;--muted:#888;
-  --font-display:'Bebas Neue',sans-serif;--font-body:'Barlow',sans-serif;
+/* Get Hired Kit: page parts on top of /assets/css/ve-pages.css (the /start system) */
+#decode{scroll-margin-top:56px}
+.trust .ticks{margin-bottom:20px}
+
+/* free decoder: the /start paste pad, results as cards on black */
+.dec-box{background:var(--paper);color:var(--ink);border-radius:var(--r-l);overflow:hidden;box-shadow:0 22px 44px -24px rgba(255,31,122,0.55)}
+.dec-box:focus-within{outline:3px solid var(--pink);outline-offset:3px}
+.dec-box label{display:flex;align-items:center;gap:7px;min-height:46px;padding:0 14px;border-bottom:1px solid var(--line);font-size:0.75rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;line-height:1.2}
+.dec-box label .ic{width:16px;height:16px}
+.dec-box textarea{display:block;width:100%;height:170px;resize:vertical;border:0;outline:0;background:transparent;font-family:var(--body);font-size:1rem;line-height:1.45;padding:12px 14px;color:var(--ink)}
+.dec-box textarea::placeholder{color:#666;opacity:1}
+.dec-row{margin-top:12px}
+.dec-hint{display:block;margin-top:8px;font-size:0.9375rem;line-height:1.4;color:var(--mute-d);text-align:center}
+.dec-hint a{display:inline-block;padding:10px 0;color:var(--paper);font-weight:600;text-decoration:underline;text-decoration-color:var(--pink);text-underline-offset:3px}
+.dec-err{margin-top:12px;padding:10px 14px 10px 12px;border-left:4px solid var(--warn);border-radius:0 var(--r-s) var(--r-s) 0;background:var(--warn-bg);font-size:0.9375rem;font-weight:600;line-height:1.35;color:var(--ink)}
+.dec-err:empty{display:none}
+.dec-out{display:none;margin-top:18px;gap:12px;scroll-margin-top:68px}
+.dec-out.show{display:grid}
+.dec-card{background:var(--surface);color:var(--paper);box-shadow:inset 0 0 0 1px var(--line-d);border-radius:var(--r-l);padding:18px 16px}
+.dec-card h3{font-size:0.75rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;line-height:1.2;color:var(--pink);margin-bottom:10px}
+.dec-card p,.dec-card li{font-size:1rem;line-height:1.5}
+.dec-card .dim{color:var(--mute-d);font-size:0.9375rem}
+.dec-card ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.dec-card ul.chips li{font-size:0.9375rem;font-weight:600;line-height:1.3;border:1.5px solid var(--paper);border-radius:999px;padding:3px 12px}
+.dec-card.test{box-shadow:inset 0 0 0 2px var(--pink)}
+.dec-card.test blockquote{margin:12px 0;padding:14px 14px 16px;border-radius:var(--r-m);background:var(--surface-2);font-size:1.125rem;font-weight:600;line-height:1.55;text-decoration:underline;text-decoration-color:var(--pink);text-decoration-thickness:3px;text-underline-offset:5px;text-decoration-skip-ink:none}
+.dec-card.flag{background:var(--warn-bg);color:var(--ink);box-shadow:inset 0 0 0 1.5px #E2B93B}
+.dec-card.flag h3{color:var(--warn-ink)}
+.dec-card.flag .dim{color:#4A3A10}
+.dec-card.flag li{position:relative;padding-left:18px;font-weight:600}
+.dec-card.flag li::before{content:"";position:absolute;left:2px;top:0.55em;width:8px;height:8px;border-radius:2px;background:var(--ink)}
+.dec-lock{position:relative;overflow:hidden;min-height:330px}
+.dec-lock .first{font-size:1.0625rem;line-height:1.5;margin-bottom:8px}
+.dec-lock .blur{filter:blur(5px);user-select:none;pointer-events:none;color:rgba(248,248,248,0.8);line-height:1.6;margin-bottom:8px}
+.dec-lock-cta{position:absolute;left:0;right:0;bottom:0;padding:48px 16px 16px;background:linear-gradient(180deg,rgba(25,22,26,0),var(--surface) 42%);text-align:center}
+.dec-lock-cta a{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;padding:8px 18px;border-radius:var(--r-m);background:var(--pink);color:var(--ink);font-weight:700;font-size:1rem;line-height:1.15;letter-spacing:0.06em;text-transform:uppercase;transition:background-color .15s,box-shadow .15s}
+.dec-lock-cta small{display:block;margin-top:10px;font-size:0.875rem;line-height:1.4;color:var(--mute-d)}
+@media(hover:hover){.dec-lock-cta a:hover{background:var(--pink-hi);box-shadow:0 8px 22px -10px rgba(255,31,122,0.8)}}
+
+/* why nobody replies */
+.problem .card.ink{margin-top:18px;font-size:1.0625rem;line-height:1.55}
+
+/* same VA, same job */
+.compare{display:grid;gap:12px}
+.compare-card{border-radius:var(--r-l);padding:18px 16px;font-size:1rem;line-height:1.55}
+.compare-card.bad{background:var(--surface);box-shadow:inset 0 0 0 1px var(--line-d);color:var(--mute-d)}
+.compare-card.good{background:var(--paper);color:var(--ink);box-shadow:0 22px 44px -24px rgba(255,31,122,0.55)}
+.compare-label{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:0.75rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;line-height:1.2}
+.compare-card.good .compare-label{color:var(--pink-ink)}
+.compare-label .ic{width:16px;height:16px;stroke-width:2.6}
+.compare-note{margin-top:14px}
+
+/* what's inside: numbered cards */
+.docs{display:grid;gap:10px}
+.doc-card{display:grid;grid-template-columns:46px 1fr;gap:4px 12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:var(--r-l);padding:16px}
+.doc-num{grid-row:span 2;display:grid;place-items:center;width:46px;height:46px;border-radius:var(--r-s);background:var(--ink);color:var(--pink);font-family:var(--display);font-size:1.6rem;line-height:1;padding-top:3px}
+.doc-name{font-family:var(--display);font-size:1.45rem;line-height:1.05;letter-spacing:0.03em;padding-top:3px}
+.doc-desc{font-size:0.9375rem;line-height:1.5;color:var(--mute)}
+
+/* who it's for */
+.who-list{list-style:none;display:grid;gap:10px}
+.who-item{display:flex;gap:12px;align-items:flex-start;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line-d);border-radius:var(--r-m);padding:14px 16px;font-size:1rem;line-height:1.45}
+.who-item::before{content:"\2192";display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--pink);color:var(--ink);font-weight:700;font-size:0.875rem;line-height:1;flex-shrink:0}
+.not-for{margin-top:14px;font-size:1rem;line-height:1.5;color:var(--mute-d)}
+.not-for strong{color:var(--paper)}
+.not-for a{color:var(--pink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+
+/* closing cards */
+.final .kitcard h2{margin-bottom:16px}
+
+@media(min-width:560px){.docs,.who-list{grid-template-columns:1fr 1fr}}
+@media(min-width:640px){.compare{grid-template-columns:1fr 1fr}}
+@media(min-width:700px){
+  .dec-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .dec-row .btn.wide{display:inline-flex;width:auto;min-width:280px}
+  .dec-hint{margin-top:0;text-align:left}
+  .dec-lock-cta a{display:inline-flex;width:auto}
 }
-html{scroll-behavior:smooth;font-size:16px}
-body{font-family:var(--font-body);background:var(--black);color:var(--white);-webkit-font-smoothing:antialiased;line-height:1.6}
-a{color:inherit;text-decoration:none}
-
-.draft-banner{background:#2a0f1b;color:var(--pink);text-align:center;font-size:0.75rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;padding:0.5rem 1rem}
-
-.site-nav{position:sticky;top:0;z-index:100;background:rgba(10,10,10,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 2rem;height:64px;display:flex;align-items:center;justify-content:space-between;gap:2rem}
-.nav-logo{font-family:var(--font-display);font-size:1.6rem;letter-spacing:0.08em;color:var(--white)}
-.nav-logo span{color:var(--pink)}
-.nav-links{display:flex;align-items:center;gap:0.25rem;list-style:none;margin-left:auto}
-.nav-links li a{font-size:0.82rem;font-weight:500;color:rgba(248,248,248,0.65);padding:0.4rem 0.75rem;border-radius:4px;white-space:nowrap}
-.nav-links li.nav-cta a{background:var(--pink);color:#fff;font-weight:700;font-size:0.78rem;letter-spacing:0.08em;text-transform:uppercase;padding:0.55rem 1.25rem;border-radius:3px}
-@media(max-width:680px){.nav-links li:not(.nav-cta){display:none}.site-nav{padding:0 1rem}}
-
-.hero{padding:5rem 2rem 4rem;text-align:center;max-width:780px;margin:0 auto}
-.hero-eyebrow{font-size:0.72rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--pink);margin-bottom:1.25rem;display:flex;align-items:center;justify-content:center;gap:0.5rem}
-.hero-eyebrow::before,.hero-eyebrow::after{content:'';display:block;height:1px;width:32px;background:var(--pink);opacity:0.4}
-.hero-title{font-family:var(--font-display);font-size:clamp(3rem,8vw,5.5rem);letter-spacing:0.02em;line-height:1;margin-bottom:1.5rem}
-.hero-title span{color:var(--pink)}
-.hero-sub{font-size:1.1rem;color:var(--muted);line-height:1.7;max-width:580px;margin:0 auto 2.5rem}
-.price-tag{display:inline-flex;align-items:baseline;gap:0.4rem;margin-bottom:2rem}
-.price-num{font-family:var(--font-display);font-size:4rem;color:var(--pink);line-height:1}
-.price-label{font-size:0.85rem;color:var(--muted);font-weight:500}
-.hero-cta{display:inline-block;background:var(--pink);color:#fff;font-weight:700;font-size:1rem;letter-spacing:0.06em;text-transform:uppercase;padding:1rem 2.5rem;border-radius:4px;transition:background 0.2s,box-shadow 0.2s;margin-bottom:0.85rem}
-.hero-cta:hover{background:var(--pink-dark);box-shadow:0 0 28px var(--pink-glow)}
-.hero-sub-cta{font-size:0.78rem;color:var(--muted)}
-
-.trust-bar{border-top:1px solid var(--border-s);border-bottom:1px solid var(--border-s);padding:1.5rem 2rem;display:flex;align-items:center;justify-content:center;gap:2.5rem;flex-wrap:wrap}
-.trust-item{display:flex;align-items:center;gap:0.5rem;font-size:0.82rem;font-weight:600;color:rgba(248,248,248,0.55);letter-spacing:0.04em;text-transform:uppercase}
-
-.section{padding:5rem 2rem;max-width:960px;margin:0 auto}
-.section-eyebrow{font-size:0.7rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--pink);margin-bottom:0.75rem}
-.section-title{font-family:var(--font-display);font-size:clamp(2rem,5vw,3.2rem);letter-spacing:0.02em;margin-bottom:1rem;line-height:1.05}
-.section-sub{font-size:0.95rem;color:var(--muted);line-height:1.7;max-width:560px;margin-bottom:3rem}
-
-.problem{max-width:760px}
-.problem p{font-size:1.05rem;color:rgba(248,248,248,0.8);line-height:1.75;margin-bottom:1.1rem}
-.problem p strong{color:var(--white)}
-
-.docs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
-@media(max-width:720px){.docs-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:480px){.docs-grid{grid-template-columns:1fr}}
-.doc-card{background:var(--surface);border:1px solid var(--border-s);border-radius:10px;padding:1.5rem 1.25rem}
-.doc-num{font-family:var(--font-display);font-size:1.6rem;color:var(--pink);line-height:1;margin-bottom:0.6rem}
-.doc-name{font-family:var(--font-display);font-size:1.15rem;letter-spacing:0.04em;margin-bottom:0.4rem}
-.doc-desc{font-size:0.84rem;color:var(--muted);line-height:1.6}
-
-.compare-section{background:var(--surface);border-top:1px solid var(--border-s);border-bottom:1px solid var(--border-s);padding:5rem 2rem}
-.compare-inner{max-width:860px;margin:0 auto}
-.compare{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-top:2.5rem}
-@media(max-width:640px){.compare{grid-template-columns:1fr}}
-.compare-card{border-radius:10px;padding:1.5rem;font-size:0.92rem;line-height:1.65}
-.compare-card.bad{background:var(--black);border:1px solid var(--border-s);color:rgba(248,248,248,0.55)}
-.compare-card.good{background:var(--black);border:1px solid rgba(255,31,122,0.45)}
-.compare-label{font-size:0.7rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:0.75rem}
-.compare-card.bad .compare-label{color:var(--muted)}
-.compare-card.good .compare-label{color:var(--pink)}
-.compare-note{font-size:0.82rem;color:var(--muted);margin-top:1.25rem;max-width:620px}
-
-.get-section{padding:5rem 2rem;max-width:800px;margin:0 auto}
-.get-list{list-style:none;display:flex;flex-direction:column;gap:0.85rem;margin-top:2.5rem}
-.get-item{display:flex;align-items:flex-start;gap:1rem;font-size:0.95rem;line-height:1.5}
-.get-check{width:22px;height:22px;border-radius:50%;background:var(--pink);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;flex-shrink:0;margin-top:1px}
-
-.who-section{background:var(--surface);border-top:1px solid var(--border-s);border-bottom:1px solid var(--border-s);padding:5rem 2rem}
-.who-inner{max-width:760px;margin:0 auto}
-.who-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0.75rem 2rem;margin-top:2.5rem}
-@media(max-width:540px){.who-list{grid-template-columns:1fr}}
-.who-item{display:flex;align-items:flex-start;gap:0.65rem;font-size:0.9rem;color:rgba(248,248,248,0.75);line-height:1.5}
-.who-item::before{content:'→';color:var(--pink);font-weight:700;flex-shrink:0}
-.not-for{margin-top:2.5rem;font-size:0.88rem;color:var(--muted);line-height:1.7}
-.not-for strong{color:rgba(248,248,248,0.8)}
-
-.faq{max-width:760px;margin:0 auto;padding:5rem 2rem}
-.faq details{border-bottom:1px solid var(--border-s);padding:1.1rem 0}
-.faq summary{cursor:pointer;font-weight:600;font-size:1rem;list-style:none}
-.faq summary::after{content:'+';float:right;color:var(--pink);font-weight:700}
-.faq details[open] summary::after{content:'−'}
-.faq details p{margin-top:0.75rem;font-size:0.9rem;color:var(--muted);line-height:1.7}
-
-.cta-section{padding:6rem 2rem;text-align:center;max-width:620px;margin:0 auto}
-.cta-section .hero-title{font-size:clamp(2.2rem,6vw,4rem);margin-bottom:1rem}
-.cta-section .hero-sub{margin-bottom:2rem}
-
-.site-footer{background:#070707;border-top:1px solid var(--border-s);padding:3rem 2rem;text-align:center}
-.footer-logo{font-family:var(--font-display);font-size:1.4rem;letter-spacing:0.1em;margin-bottom:0.75rem}
-.footer-logo span{color:var(--pink)}
-.footer-links{display:flex;justify-content:center;gap:1.5rem;flex-wrap:wrap;margin-bottom:1.5rem}
-.footer-links a{font-size:0.78rem;color:var(--muted)}
-.footer-copy{font-size:0.72rem;color:#444}
-@media(max-width:480px){.hero,.section,.get-section,.faq,.cta-section{padding-left:1rem;padding-right:1rem}}
 </style>
 <script>(function(w,r){w._rwq=r;w[r]=w[r]||function(){(w[r].q=w[r].q||[]).push(arguments)}})(window,'rewardful');</script>
 <script async src="https://r.wdfl.co/rw.js" data-rewardful="e92558"></script>
@@ -141,19 +122,26 @@ a{color:inherit;text-decoration:none}
     </script>
 <script src="/assets/js/track.js" defer></script>
 <style id="vz-photo-css">
-.vz-photo{max-width:1100px;margin:0 auto 2.5rem;padding:0 2rem}
-.vz-photo-in{position:relative;border-radius:18px;overflow:hidden;height:300px;box-shadow:0 24px 60px rgba(0,0,0,0.45)}
+.vz-photo{margin:0}
+.vz-photo-in{position:relative;border-radius:var(--r-l,16px);overflow:hidden;height:220px;box-shadow:0 22px 44px -28px rgba(10,10,10,0.5)}
 .vz-photo-in img{width:100%;height:100%;object-fit:cover;display:block}
-.vz-photo-in::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,0) 55%,rgba(10,10,10,0.35))}
-.vz-chip{position:absolute;left:16px;bottom:16px;z-index:1;display:flex;align-items:center;gap:0.6rem;background:rgba(255,255,255,0.96);color:#111;border-radius:12px;padding:0.65rem 0.9rem;font-family:'Barlow',sans-serif;box-shadow:0 12px 30px rgba(0,0,0,0.25);max-width:86%;text-decoration:none}
-.vz-chip b{display:block;font-size:0.9rem;font-weight:700;line-height:1.25}
-.vz-chip small{display:block;font-size:0.74rem;color:#666}
-.vz-chip i{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,0.2);flex-shrink:0}
-@media(max-width:700px){.vz-photo{padding:0 1rem;margin-bottom:2rem}.vz-photo-in{height:210px}}
+.vz-photo-in::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,0) 50%,rgba(10,10,10,0.4));pointer-events:none}
+.vz-chip{position:absolute;left:12px;bottom:12px;z-index:1;display:flex;align-items:center;gap:10px;background:#fff;color:#0A0A0A;border-radius:12px;padding:10px 14px;font-family:'Barlow',sans-serif;box-shadow:0 12px 30px rgba(0,0,0,0.25);max-width:calc(100% - 24px);text-decoration:none}
+.vz-chip b{display:block;font-size:0.9375rem;font-weight:700;line-height:1.25}
+.vz-chip small{display:block;font-size:0.8125rem;line-height:1.3;color:#5A5A5A}
+.vz-chip i{width:9px;height:9px;border-radius:50%;background:#13A05B;box-shadow:0 0 0 4px rgba(19,160,91,0.2);flex-shrink:0}
+@media(min-width:700px){.vz-photo-in{height:320px}}
 </style>
 <link rel="stylesheet" href="/assets/css/ve-shell.css">
 </head>
 <body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM14 3v5h5M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></symbol>
+</svg>
 
 <header class="vbar">
   <div class="vin">
@@ -167,71 +155,50 @@ a{color:inherit;text-decoration:none}
   </div>
 </header>
 
+<main>
 <!-- HERO -->
-<section class="hero">
-  <div class="hero-eyebrow">VA Get Hired Kit</div>
-  <h1 class="hero-title">Stop applying<br><span>into silence.</span></h1>
-  <p class="hero-sub">You found the job. You sent the application. Nobody wrote back. This kit covers everything between the job post and the yes: reading the listing, writing the application, the interview, the paid test task and the follow-up.</p>
-  <div class="price-tag">
-    <span class="price-num">$9</span>
-    <span class="price-label">one time, instant access</span>
+<section class="hero on-black" aria-label="VA Get Hired Kit">
+  <div class="in">
+    <p class="kick"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>VA Get Hired Kit</p>
+    <h1>Stop applying<br><span>into <em class="mark">silence.<svg class="mk" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8C20 3 38 10 55 6S88 4 98 7" pathLength="1" vector-effect="non-scaling-stroke"/></svg></em></span></h1>
+    <p class="lede">You found the job. You sent the application. Nobody wrote back. This kit covers everything between the job post and the yes: reading the listing, writing the application, the interview, the paid test task and the follow-up.</p>
+    <div class="buy">
+      <span class="price-num sticker">$9</span>
+      <span class="price-label say">one time, instant access</span>
+    </div>
+    <a href="https://buy.stripe.com/bJeeVdgv01nW5Z9c2OdAk03" class="btn pink wide" data-rewardful>Get the Kit</a>
+    <p class="fine">Payments processed securely by Messick Marketing, the company behind Virtueasy.</p>
+    <p class="fine">One-time payment. No subscription. Already bought it? <a href="login">Sign in</a>.</p>
+    <p class="quiet"><a href="#decode">Or try it free first: decode a job post<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
   </div>
-  <br>
-  <a href="https://buy.stripe.com/bJeeVdgv01nW5Z9c2OdAk03" class="hero-cta" data-rewardful>Get the Kit</a>
-  <p class="hero-sub-cta" style="margin-top:0.9rem">Payments processed securely by Messick Marketing, the company behind Virtueasy.</p>
-  <p class="hero-sub-cta">One-time payment. No subscription. Already bought it? <a href="login" style="color:var(--pink);text-decoration:underline">Sign in</a>.</p>
-  <p class="hero-sub-cta" style="margin-top:0.8rem"><a href="#decode" style="color:var(--white);text-decoration:underline">Or try it free first: decode a job post</a></p>
 </section>
 
-<div class="trust-bar">
-  <div class="trust-item">✓ Paste any job post</div>
-  <div class="trust-item">✓ 20 interview answers</div>
-  <div class="trust-item">✓ 6 test tasks walked through</div>
-  <div class="trust-item">✓ Scam check built in</div>
-</div>
+<!-- WHAT IT COVERS + PHOTO -->
+<section class="trust on-white" aria-label="What the kit covers">
+  <div class="in">
+    <ul class="ticks two">
+      <li><span class="tk" aria-hidden="true">✓</span> Paste any job post</li>
+      <li><span class="tk" aria-hidden="true">✓</span> 20 interview answers</li>
+      <li><span class="tk" aria-hidden="true">✓</span> 6 test tasks walked through</li>
+      <li><span class="tk" aria-hidden="true">✓</span> Scam check built in</li>
+    </ul>
+    <div class="vz-photo"><div class="vz-photo-in"><img src="/assets/photos/va-hired.jpg" alt="A smiling virtual assistant at his laptop in a home office" width="960" height="640" loading="lazy" style="object-position:center 30%"><a class="vz-chip" href="#decode"><i></i><div><b>Try it free first</b><small>Paste a job post, see the hidden test</small></div></a></div></div>
+  </div>
+</section>
 
-<div class="vz-photo"><div class="vz-photo-in"><img src="/assets/photos/va-hired.jpg" alt="A smiling virtual assistant at his laptop in a home office" width="960" height="640" loading="lazy" style="object-position:center 30%"><a class="vz-chip" href="#decode"><i></i><div><b>Try it free first</b><small>Paste a job post, see the hidden test</small></div></a></div></div>
 <!-- FREE DECODER -->
-<style>
-.dec{padding:4.5rem 2rem;max-width:820px;margin:0 auto}
-.dec-box{background:var(--surface);border:1px solid rgba(255,31,122,0.3);border-radius:14px;padding:1.6rem}
-.dec-box label{display:block;font-size:0.72rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:0.6rem}
-.dec-box textarea{width:100%;min-height:190px;resize:vertical;font-family:var(--font-body);font-size:0.95rem;line-height:1.55;padding:0.9rem;border-radius:8px;border:1px solid rgba(255,255,255,0.12);background:#0d0c0d;color:var(--white)}
-.dec-box textarea:focus{outline:2px solid var(--pink);outline-offset:1px;border-color:transparent}
-.dec-row{display:flex;gap:0.8rem;align-items:center;margin-top:0.9rem;flex-wrap:wrap}
-.dec-btn{font-family:var(--font-body);font-weight:700;font-size:0.82rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.9rem 1.5rem;border:0;border-radius:4px;background:var(--pink);color:#fff;cursor:pointer}
-.dec-hint{font-size:0.82rem;color:var(--muted)}
-.dec-err{color:var(--pink);font-size:0.88rem;margin-top:0.6rem;min-height:1em}
-.dec-out{display:none;margin-top:1.4rem;gap:0.8rem}
-.dec-out.show{display:grid}
-.dec-card{border:1px solid var(--border-s);border-radius:10px;padding:1rem 1.1rem;background:#0f0d0f}
-.dec-card h3{font-size:0.7rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--pink);margin-bottom:0.5rem}
-.dec-card p,.dec-card li{font-size:0.95rem;line-height:1.55;color:var(--white)}
-.dec-card ul{list-style:none;display:flex;flex-wrap:wrap;gap:0.4rem}
-.dec-card ul.chips li{font-size:0.82rem;font-weight:600;padding:0.25rem 0.6rem;border-radius:999px;background:rgba(255,255,255,0.07)}
-.dec-card .dim{color:var(--muted)}
-.dec-card.test{border-color:rgba(255,31,122,0.45);background:rgba(255,31,122,0.06)}
-.dec-card.test blockquote{border-left:3px solid var(--pink);padding:0.3rem 0 0.3rem 0.8rem;margin:0.4rem 0;font-size:0.95rem}
-.dec-card.flag{border-color:rgba(250,204,21,0.4);background:rgba(250,204,21,0.05)}
-.dec-card.flag h3{color:#facc15}
-.dec-lock{position:relative;overflow:hidden}
-.dec-lock .blur{filter:blur(5px);user-select:none;pointer-events:none;color:rgba(248,248,248,0.8);font-size:0.95rem;line-height:1.6}
-.dec-lock .first{font-size:0.95rem;line-height:1.6;margin-bottom:0.4rem}
-.dec-lock-cta{position:absolute;left:0;right:0;bottom:0;padding:2.2rem 1rem 1rem;background:linear-gradient(180deg,transparent,#0f0d0f 45%);text-align:center}
-.dec-lock-cta a{display:inline-block;font-weight:700;font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.85rem 1.4rem;border-radius:4px;background:var(--pink);color:#fff}
-.dec-lock-cta small{display:block;margin-top:0.5rem;font-size:0.78rem;color:var(--muted)}
-@media(max-width:600px){.dec{padding:3rem 1rem}.dec-box{padding:1.1rem}.dec-btn{width:100%}}
-</style>
-<section class="dec" id="decode" aria-label="Free job post decoder">
-  <div class="section-eyebrow">Try it free</div>
-  <h2 class="section-title">Paste a job post.<br>See what it is really asking for.</h2>
-  <p style="color:var(--muted);margin-bottom:1.4rem">Copy any VA job post from the job board, Upwork, LinkedIn or a Facebook group. The decoder pulls out the hidden test, the tools, the hours, the pay and any scam warning signs. Free, no sign-up, nothing leaves your browser.</p>
-  <div class="dec-box">
-    <label for="dec-in">The job post</label>
-    <textarea id="dec-in" placeholder="Paste the whole post here, including the part at the bottom about how to apply."></textarea>
+<section class="dec on-black" id="decode" aria-label="Free job post decoder">
+  <div class="in">
+    <p class="kick">Try it free</p>
+    <h2>Paste a job post.<br>See what it is really asking for.</h2>
+    <p class="sub">Copy any VA job post from the job board, Upwork, LinkedIn or a Facebook group. The decoder pulls out the hidden test, the tools, the hours, the pay and any scam warning signs. Free, no sign-up, nothing leaves your browser.</p>
+    <div class="dec-box">
+      <label for="dec-in"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg>The job post</label>
+      <textarea id="dec-in" placeholder="Paste the whole post here, including the part at the bottom about how to apply."></textarea>
+    </div>
     <div class="dec-row">
-      <button class="dec-btn" id="dec-go" type="button">Decode this post</button>
-      <span class="dec-hint">No job post handy? <a href="/va-job-board" style="color:var(--pink);text-decoration:underline">Grab one from the job board</a>.</span>
+      <button class="btn pink wide" id="dec-go" type="button">Decode this post<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <span class="dec-hint">No job post handy? <a href="/va-job-board">Grab one from the job board</a>.</span>
     </div>
     <p class="dec-err" id="dec-err" role="alert"></p>
     <div class="dec-out" id="dec-out" aria-live="polite"></div>
@@ -297,94 +264,83 @@ a{color:inherit;text-decoration:none}
 </script>
 
 <!-- THE PROBLEM -->
-<section class="section problem">
-  <div class="section-eyebrow">Why nobody replies</div>
-  <h2 class="section-title">It is not your skills.<br>It is your first two lines.</h2>
-  <p>A VA job post often gets 50 or more applications. The person hiring reads the first two lines of each one, on their phone, between other things.</p>
-  <p>Most applications open with "I am writing to apply" and a list of skills. Those first two lines could have been sent to any job, so they get skipped.</p>
-  <p>The ones that get a reply name <strong>the main task, the tools and the time zone</strong> from the post, before anything else. That proves you read it. This kit makes you do that on every application, in about 10 minutes.</p>
+<section class="problem on-white" aria-label="Why nobody replies">
+  <div class="in">
+    <p class="kick">Why nobody replies</p>
+    <h2>It is not your skills.<br>It is your first two lines.</h2>
+    <div class="prose">
+      <p>A VA job post often gets 50 or more applications. The person hiring reads the first two lines of each one, on their phone, between other things.</p>
+      <p>Most applications open with "I am writing to apply" and a list of skills. Those first two lines could have been sent to any job, so they get skipped.</p>
+    </div>
+    <p class="card ink">The ones that get a reply name <strong>the main task, the tools and the time zone</strong> from the post, before anything else. That proves you read it. This kit makes you do that on every application, in about 10 minutes.</p>
+  </div>
 </section>
 
 <!-- BEFORE / AFTER -->
-<div class="compare-section">
-  <div class="compare-inner">
-    <div class="section-eyebrow">Same VA, same job</div>
-    <h2 class="section-title">Which one gets the reply?</h2>
+<section class="compare-section on-black" aria-label="Before and after">
+  <div class="in">
+    <p class="kick">Same VA, same job</p>
+    <h2>Which one gets the reply?</h2>
     <div class="compare">
       <div class="compare-card bad">
-        <div class="compare-label">The usual application</div>
-        Dear Sir/Madam, I am writing to apply for the Virtual Assistant position. I am a hardworking, dedicated and detail-oriented professional with excellent communication skills. I can handle any task you give me and I am a fast learner...
+        <p class="compare-label"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>The usual application</p>
+        <p>Dear Sir/Madam, I am writing to apply for the Virtual Assistant position. I am a hardworking, dedicated and detail-oriented professional with excellent communication skills. I can handle any task you give me and I am a fast learner...</p>
       </div>
       <div class="compare-card good">
-        <div class="compare-label">After the kit</div>
-        You need your inbox taken from 400 unread to zero and kept there, Eastern mornings. I set up a label and filter system in Gmail for a 1,200-email inbox last month, screenshot attached. In week one I'd draft replies for your approval and send a 5-minute end-of-day summary. Happy to do a short paid test task first.
+        <p class="compare-label"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>After the kit</p>
+        <p>You need your inbox taken from 400 unread to zero and kept there, Eastern mornings. I set up a label and filter system in Gmail for a 1,200-email inbox last month, screenshot attached. In week one I'd draft replies for your approval and send a 5-minute end-of-day summary. Happy to do a short paid test task first.</p>
       </div>
     </div>
-    <p class="compare-note">The second one names the task, the tool and the time zone in the first sentence. That is the whole trick, and the kit walks you through it every time.</p>
-  </div>
-</div>
-
-<!-- WHAT'S INSIDE -->
-<section class="section">
-  <div class="section-eyebrow">What's inside</div>
-  <h2 class="section-title">From job post to hired.<br>Five steps and a tracker.</h2>
-  <p class="section-sub">Each part is the step most VAs skip. Do them in order on your next application.</p>
-  <div class="docs-grid">
-    <div class="doc-card">
-      <div class="doc-num">01</div>
-      <div class="doc-name">Read the listing</div>
-      <p class="doc-desc">Six questions that pull out the real job, the tools, the hours and the hidden test many posts include. Plus a scam check so you never pay to "start work."</p>
-    </div>
-    <div class="doc-card">
-      <div class="doc-num">02</div>
-      <div class="doc-name">Write the application</div>
-      <p class="doc-desc">A five-line structure, four ChatGPT prompts that use the listing itself, and how to show proof when you have no clients yet.</p>
-    </div>
-    <div class="doc-card">
-      <div class="doc-num">03</div>
-      <div class="doc-name">The interview</div>
-      <p class="doc-desc">The 20 questions VA interviews actually ask, with sample answers you adapt, and the questions to ask them back.</p>
-    </div>
-    <div class="doc-card">
-      <div class="doc-num">04</div>
-      <div class="doc-name">The paid test task</div>
-      <p class="doc-desc">The 6 trial tasks clients use most, from spreadsheet clean-up to a customer complaint, with what each one is really testing.</p>
-    </div>
-    <div class="doc-card">
-      <div class="doc-num">05</div>
-      <div class="doc-name">Follow up</div>
-      <p class="doc-desc">Five short messages for after applying, after the interview, after the test task and after a no.</p>
-    </div>
-    <div class="doc-card">
-      <div class="doc-num">+</div>
-      <div class="doc-name">Application tracker</div>
-      <p class="doc-desc">Log every application. After 20, it shows you whether your first lines are working or need a rewrite.</p>
-    </div>
+    <p class="compare-note fine">The second one names the task, the tool and the time zone in the first sentence. That is the whole trick, and the kit walks you through it every time.</p>
   </div>
 </section>
 
-<!-- EVERYTHING INCLUDED -->
-<section class="get-section">
-  <div class="section-eyebrow">Everything included</div>
-  <h2 class="section-title">Built for the next job you apply to.</h2>
-  <ul class="get-list">
-    <li class="get-item"><span class="get-check">✓</span>Listing decoder: 6 questions to run on every job post</li>
-    <li class="get-item"><span class="get-check">✓</span>7 scam warning signs, so you know when to walk away</li>
-    <li class="get-item"><span class="get-check">✓</span>4 ChatGPT prompts: decode the post, draft, cut it down, check it like the client would</li>
-    <li class="get-item"><span class="get-check">✓</span>No-experience proof: one-hour practice projects for 4 common job types</li>
-    <li class="get-item"><span class="get-check">✓</span>20 interview questions with sample answers</li>
-    <li class="get-item"><span class="get-check">✓</span>6 paid test tasks, each with what the client is checking and how to hand it back</li>
-    <li class="get-item"><span class="get-check">✓</span>5 follow-up messages, ready to copy</li>
-    <li class="get-item"><span class="get-check">✓</span>Application tracker</li>
-    <li class="get-item"><span class="get-check">✓</span>Lifetime access</li>
-  </ul>
+<!-- WHAT'S INSIDE -->
+<section class="inside on-white" aria-label="What's inside">
+  <div class="in">
+    <p class="kick">What's inside</p>
+    <h2>From job post to hired.<br>Five steps and a tracker.</h2>
+    <p class="sub">Each part is the step most VAs skip. Do them in order on your next application.</p>
+    <div class="docs">
+      <div class="doc-card">
+        <div class="doc-num">01</div>
+        <div class="doc-name">Read the listing</div>
+        <p class="doc-desc">Six questions that pull out the real job, the tools, the hours and the hidden test many posts include. Plus a scam check so you never pay to "start work."</p>
+      </div>
+      <div class="doc-card">
+        <div class="doc-num">02</div>
+        <div class="doc-name">Write the application</div>
+        <p class="doc-desc">A five-line structure, four ChatGPT prompts that use the listing itself, and how to show proof when you have no clients yet.</p>
+      </div>
+      <div class="doc-card">
+        <div class="doc-num">03</div>
+        <div class="doc-name">The interview</div>
+        <p class="doc-desc">The 20 questions VA interviews actually ask, with sample answers you adapt, and the questions to ask them back.</p>
+      </div>
+      <div class="doc-card">
+        <div class="doc-num">04</div>
+        <div class="doc-name">The paid test task</div>
+        <p class="doc-desc">The 6 trial tasks clients use most, from spreadsheet clean-up to a customer complaint, with what each one is really testing.</p>
+      </div>
+      <div class="doc-card">
+        <div class="doc-num">05</div>
+        <div class="doc-name">Follow up</div>
+        <p class="doc-desc">Five short messages for after applying, after the interview, after the test task and after a no.</p>
+      </div>
+      <div class="doc-card">
+        <div class="doc-num">+</div>
+        <div class="doc-name">Application tracker</div>
+        <p class="doc-desc">Log every application. After 20, it shows you whether your first lines are working or need a rewrite.</p>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- WHO IT'S FOR -->
-<div class="who-section">
-  <div class="who-inner">
-    <div class="section-eyebrow">Who this is for</div>
-    <h2 class="section-title">You apply.<br>You hear nothing.</h2>
+<section class="who-section on-black" aria-label="Who this is for">
+  <div class="in">
+    <p class="kick">Who this is for</p>
+    <h2>You apply.<br>You hear nothing.</h2>
     <ul class="who-list">
       <li class="who-item">You apply on Upwork, OnlineJobs.ph, LinkedIn or job boards and rarely get replies</li>
       <li class="who-item">You're new and don't know what to show when you have no clients yet</li>
@@ -393,43 +349,67 @@ a{color:inherit;text-decoration:none}
       <li class="who-item">You use ChatGPT for applications but they still sound like everyone else's</li>
       <li class="who-item">You've been burned by a fake job before and want to spot the next one</li>
     </ul>
-    <p class="not-for"><strong>Not for you if</strong> you want to find clients through cold outreach instead of job posts. That is what the <a href="/starterkit/" style="color:var(--pink);text-decoration:underline">VA Starter Kit</a> is for.</p>
+    <p class="not-for"><strong>Not for you if</strong> you want to find clients through cold outreach instead of job posts. That is what the <a href="/starterkit/">VA Starter Kit</a> is for.</p>
   </div>
-</div>
+</section>
 
 <!-- FAQ -->
-<section class="faq">
-  <div class="section-eyebrow">Questions</div>
-  <h2 class="section-title">Before you buy</h2>
-  <details>
-    <summary>Will this get me hired?</summary>
-    <p>Nobody can honestly promise that. What it does is fix the reasons most applications get skipped, so more of yours get read and answered. Getting the job is still on you.</p>
-  </details>
-  <details>
-    <summary>I have no experience. Is this still useful?</summary>
-    <p>Yes. There is a section on exactly that: one-hour practice projects that give you something real to show, for inbox, social media, data entry and scheduling jobs.</p>
-  </details>
-  <details>
-    <summary>Do I need ChatGPT Plus?</summary>
-    <p>No. The prompts work on the free version of ChatGPT, or any similar AI tool.</p>
-  </details>
-  <details>
-    <summary>Which job sites does it work for?</summary>
-    <p>Any site where you answer a job someone posted: Upwork, OnlineJobs.ph, LinkedIn, Facebook groups, and the Virtueasy Job Board.</p>
-  </details>
-  <details>
-    <summary>How is this different from the VA Starter Kit?</summary>
-    <p>The Starter Kit is about going out and finding clients yourself. This kit is about winning jobs that are already posted. They work well together, but you don't need one to use the other.</p>
-  </details>
+<section class="on-white" aria-label="Questions">
+  <div class="in">
+    <p class="kick">Questions</p>
+    <h2>Before you buy</h2>
+    <div class="faq">
+      <details>
+        <summary>Will this get me hired?</summary>
+        <p>Nobody can honestly promise that. What it does is fix the reasons most applications get skipped, so more of yours get read and answered. Getting the job is still on you.</p>
+      </details>
+      <details>
+        <summary>I have no experience. Is this still useful?</summary>
+        <p>Yes. There is a section on exactly that: one-hour practice projects that give you something real to show, for inbox, social media, data entry and scheduling jobs.</p>
+      </details>
+      <details>
+        <summary>Do I need ChatGPT Plus?</summary>
+        <p>No. The prompts work on the free version of ChatGPT, or any similar AI tool.</p>
+      </details>
+      <details>
+        <summary>Which job sites does it work for?</summary>
+        <p>Any site where you answer a job someone posted: Upwork, OnlineJobs.ph, LinkedIn, Facebook groups, and the Virtueasy Job Board.</p>
+      </details>
+      <details>
+        <summary>How is this different from the VA Starter Kit?</summary>
+        <p>The Starter Kit is about going out and finding clients yourself. This kit is about winning jobs that are already posted. They work well together, but you don't need one to use the other.</p>
+      </details>
+    </div>
+  </div>
 </section>
 
-<!-- BOTTOM CTA -->
-<section class="cta-section">
-  <div class="section-eyebrow">Get started</div>
-  <h2 class="hero-title" style="margin-bottom:2rem">$9. One time.<br><span>Use it on every application.</span></h2>
-  <a href="https://buy.stripe.com/bJeeVdgv01nW5Z9c2OdAk03" class="hero-cta" data-rewardful>Get Instant Access - $9</a>
-  <p class="hero-sub-cta" style="margin-top:1rem">Payments processed securely by Messick Marketing, the company behind Virtueasy.</p>
+<!-- EVERYTHING INCLUDED + BOTTOM CTA -->
+<section class="final on-black" aria-label="Get the kit">
+  <div class="in">
+    <div class="kitcard">
+      <p class="kick">Everything included</p>
+      <h2>Built for the next job you apply to.</h2>
+      <ul class="ticks">
+        <li><span class="tk" aria-hidden="true">✓</span>Listing decoder: 6 questions to run on every job post</li>
+        <li><span class="tk" aria-hidden="true">✓</span>7 scam warning signs, so you know when to walk away</li>
+        <li><span class="tk" aria-hidden="true">✓</span>4 ChatGPT prompts: decode the post, draft, cut it down, check it like the client would</li>
+        <li><span class="tk" aria-hidden="true">✓</span>No-experience proof: one-hour practice projects for 4 common job types</li>
+        <li><span class="tk" aria-hidden="true">✓</span>20 interview questions with sample answers</li>
+        <li><span class="tk" aria-hidden="true">✓</span>6 paid test tasks, each with what the client is checking and how to hand it back</li>
+        <li><span class="tk" aria-hidden="true">✓</span>5 follow-up messages, ready to copy</li>
+        <li><span class="tk" aria-hidden="true">✓</span>Application tracker</li>
+        <li><span class="tk" aria-hidden="true">✓</span>Lifetime access</li>
+      </ul>
+    </div>
+    <div class="kitcard cta">
+      <p class="kick">Get started</p>
+      <h2>$9. One time.<br><span class="pk">Use it on every application.</span></h2>
+      <a href="https://buy.stripe.com/bJeeVdgv01nW5Z9c2OdAk03" class="btn pink wide" data-rewardful>Get Instant Access - $9</a>
+      <p class="fine">Payments processed securely by Messick Marketing, the company behind Virtueasy.</p>
+    </div>
+  </div>
 </section>
+</main>
 
 <footer class="vfoot">
   <div class="vin">

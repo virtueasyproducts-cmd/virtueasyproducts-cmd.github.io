@@ -52,6 +52,7 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
 .vz-chip i{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,0.2);flex-shrink:0}
 @media(max-width:700px){.vz-photo{padding:0 1rem;margin-bottom:2rem}.vz-photo-in{height:210px}}
 </style>
+<link rel="stylesheet" href="/assets/css/ve-tools.css">
 <link rel="stylesheet" href="/assets/css/ve-shell.css">
 </head>
 <body>
@@ -68,84 +69,93 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
   </div>
 </header>
 
-  <main>
+  <main class="vt ca">
   <style id="audit-styles">
-    .au{max-width:760px;margin:0 auto;padding:3.5rem 1.25rem 5rem}
-    .au-kicker{font-family:var(--font-body);font-size:0.72rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--pink);margin:0 0 0.8rem}
-    .au h1{font-family:var(--font-display);font-weight:400;font-size:clamp(2.6rem,7vw,4.4rem);line-height:0.95;letter-spacing:0.02em;color:#F8F8F8;margin:0 0 0.9rem}
-    .au h1 em{font-style:normal;color:var(--pink)}
-    .au-lede{font-family:var(--font-body);font-size:1.05rem;color:rgba(248,248,248,0.65);margin:0 0 1.8rem}
-    .au-name{display:flex;gap:0.6rem;margin-bottom:1.6rem}
-    .au-name input{flex:1;min-width:0;font-family:var(--font-body);font-size:1rem;padding:0.9rem 1rem;border-radius:10px;border:1px solid rgba(255,255,255,0.14);background:#111;color:#F8F8F8}
-    .au-name input:focus,.au-rate input:focus{outline:2px solid var(--pink);outline-offset:1px;border-color:transparent}
-    .au-progress{height:6px;border-radius:3px;background:rgba(255,255,255,0.08);overflow:hidden;margin-bottom:1.4rem}
-    .au-progress span{display:block;height:100%;width:0;background:var(--pink);transition:width .3s}
-    .au-type{display:none}
-    .au-type.on{display:block;animation:auIn .3s ease}
-    .au-type h2{font-family:var(--font-display);font-weight:400;font-size:clamp(1.9rem,5vw,2.6rem);line-height:1;letter-spacing:0.02em;color:#F8F8F8;margin:0 0 1.2rem}
-    .au-types{display:grid;grid-template-columns:1fr 1fr;gap:0.7rem}
-    .au-tile{display:flex;flex-direction:column;align-items:flex-start;gap:0.5rem;text-align:left;font-family:var(--font-body);font-size:1rem;font-weight:700;color:#F8F8F8;background:#111;border:1px solid rgba(255,255,255,0.12);border-radius:14px;padding:1.1rem;cursor:pointer;transition:border-color .15s,background .15s}
-    .au-tile i{font-style:normal;font-size:1.6rem;line-height:1}
-    .au-tile small{font-weight:500;font-size:0.82rem;color:rgba(248,248,248,0.55)}
-    .au-tile:hover,.au-tile:focus-visible{border-color:var(--pink);background:#160f13;outline:none}
-    .au-q{display:none}
-    .au-q.on{display:block;animation:auIn .3s ease}
+    /* Client audit in the /start system (2026-11-30). Shared parts live in /assets/css/ve-tools.css. */
+    .ca .au{display:block}
+    .ca .au-kicker{margin:0 0 16px}
+    .ca .au-intro h1 em{font-style:normal;color:var(--pink)}
+    .ca .au-pad{padding:16px 14px 14px}
+    .ca .au-name{display:flex;margin-bottom:14px}
+    .ca .au-name input{flex:1;min-width:0}
+    .ca .au-progress{height:6px;border-radius:3px;background:#E3E3E3;overflow:hidden;margin-bottom:16px}
+    .ca .au-progress span{display:block;height:100%;width:0;background:var(--pink);transition:width .3s}
+    .ca .au-type{display:none}
+    .ca .au-type.on{display:block;animation:auIn .3s ease}
+    .ca .au-type h2,.ca .au-q h2{font-family:var(--display);font-weight:400;font-size:2rem;line-height:1;letter-spacing:0.02em;color:var(--ink);margin:0 0 14px}
+    .ca .au-types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .ca .au-tile{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0;text-align:left;font-family:var(--body);font-size:1rem;font-weight:700;line-height:1.25;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:var(--r-m);padding:14px 12px;cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .12s var(--ease)}
+    .ca .au-tile i{font-style:normal;font-size:1.6rem;line-height:1}
+    .ca .au-tile small{font-weight:500;font-size:0.8125rem;line-height:1.3;color:var(--mute)}
+    .ca .au-tile:active,.ca .au-opt:active{transform:scale(.985)}
+    .ca .au-q{display:none}
+    .ca .au-q.on{display:block;animation:auIn .3s ease}
     @keyframes auIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-    .au-area{display:inline-flex;align-items:center;gap:0.45rem;font-family:var(--font-body);font-size:0.7rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:rgba(248,248,248,0.55);margin-bottom:0.6rem}
-    .au-q h2{font-family:var(--font-display);font-weight:400;font-size:clamp(1.9rem,5vw,2.6rem);line-height:1;letter-spacing:0.02em;color:#F8F8F8;margin:0 0 1.2rem}
-    .au-opts{display:grid;gap:0.6rem}
-    .au-opt{text-align:left;font-family:var(--font-body);font-size:1rem;font-weight:600;color:#F8F8F8;background:#111;border:1px solid rgba(255,255,255,0.12);border-radius:12px;padding:1rem 1.1rem;cursor:pointer;transition:border-color .15s,background .15s}
-    .au-opt:hover,.au-opt:focus-visible{border-color:var(--pink);background:#160f13;outline:none}
-    .au-back{margin-top:1rem;background:none;border:0;color:rgba(248,248,248,0.5);font-family:var(--font-body);font-size:0.85rem;cursor:pointer;padding:0}
-    .au-res{display:none}
-    .au-res.on{display:block;animation:auIn .4s ease}
-    .au-top{display:grid;grid-template-columns:auto 1fr;gap:1.6rem;align-items:center;background:#111;border:1px solid rgba(255,31,122,0.3);border-radius:16px;padding:1.4rem;margin-bottom:1.2rem}
-    .au-dial{position:relative;width:132px;height:132px}
-    .au-dial svg{transform:rotate(-90deg)}
-    .au-dial b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:400;font-size:2.8rem;color:#F8F8F8;line-height:1}
-    .au-dial b small{font-family:var(--font-body);font-size:0.62rem;font-weight:700;letter-spacing:0.14em;color:rgba(248,248,248,0.5);margin-top:0.2rem}
-    .au-hours{font-family:var(--font-display);font-weight:400;font-size:3.2rem;line-height:0.9;color:var(--pink)}
-    .au-hours-l{font-family:var(--font-body);font-size:0.9rem;color:rgba(248,248,248,0.7);margin-top:0.35rem}
-    .au-biz{font-family:var(--font-body);font-size:0.72rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:rgba(248,248,248,0.5);margin-bottom:0.4rem}
-    .au-gaps{display:grid;gap:0.7rem;margin-bottom:1.2rem}
-    .au-gap{display:grid;grid-template-columns:auto 1fr auto;gap:0.9rem;align-items:center;background:#0f0d0f;border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:0.95rem 1.1rem}
-    .au-gap i{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;background:rgba(255,31,122,0.14);color:var(--pink);font-style:normal;font-size:1.15rem}
-    .au-gap b{display:block;font-family:var(--font-body);font-weight:700;font-size:1rem;color:#F8F8F8}
-    .au-gap span{font-family:var(--font-body);font-size:0.88rem;color:rgba(248,248,248,0.6)}
-    .au-gap em{font-style:normal;font-family:var(--font-display);font-size:1.4rem;color:#F8F8F8;white-space:nowrap}
-    .au-lock{position:relative;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,0.1);background:#0f0d0f;padding:1.3rem}
-    .au-lock .blur{filter:blur(5px);user-select:none;pointer-events:none}
-    .au-lock .blur p{font-family:var(--font-body);color:rgba(248,248,248,0.75);margin:0 0 0.7rem;line-height:1.6}
-    .au-lock-cta{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1.2rem;background:linear-gradient(180deg,rgba(10,10,10,0.35),rgba(10,10,10,0.92) 55%)}
-    .au-lock-cta h3{font-family:var(--font-display);font-weight:400;font-size:2rem;letter-spacing:0.02em;color:#F8F8F8;margin:0 0 0.8rem;line-height:1}
-    .au-lock-cta ul{list-style:none;padding:0;margin:0 0 1rem;display:flex;flex-wrap:wrap;justify-content:center;gap:0.4rem}
-    .au-lock-cta li{font-family:var(--font-body);font-size:0.8rem;font-weight:600;color:#F8F8F8;border:1px solid rgba(255,255,255,0.2);border-radius:999px;padding:0.25rem 0.65rem}
-    .au-lock-cta small{display:block;font-family:var(--font-body);font-size:0.78rem;color:rgba(248,248,248,0.55);margin-top:0.6rem}
-    .au-again{margin-top:1.4rem;background:none;border:1px solid rgba(255,255,255,0.2);color:#F8F8F8;border-radius:6px;padding:0.6rem 1rem;font-family:var(--font-body);font-size:0.85rem;cursor:pointer}
-    .au-full{display:none}
-    .au-full.on{display:block}
-    .au-full h3{font-family:var(--font-display);font-weight:400;font-size:1.8rem;letter-spacing:0.02em;color:#F8F8F8;margin:1.6rem 0 0.8rem}
-    .au-plan{display:grid;gap:0.6rem}
-    .au-week{background:#0f0d0f;border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:1rem 1.1rem}
-    .au-week b{font-family:var(--font-body);font-size:0.7rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--pink)}
-    .au-week p{font-family:var(--font-body);font-size:0.95rem;color:#F8F8F8;margin:0.3rem 0 0;line-height:1.55}
-    .au-steps{margin:0.5rem 0 0;padding-left:1.1rem;font-family:var(--font-body);font-size:0.9rem;color:rgba(248,248,248,0.75);line-height:1.6}
-    .au-rate{display:flex;align-items:center;gap:0.6rem;font-family:var(--font-body);color:rgba(248,248,248,0.7);margin:0.4rem 0 0.8rem}
-    .au-rate input{width:90px;font-family:var(--font-body);font-size:1rem;padding:0.5rem 0.6rem;border-radius:8px;border:1px solid rgba(255,255,255,0.14);background:#111;color:#F8F8F8}
-    .au-pitch{white-space:pre-wrap;font-family:var(--font-body);font-size:0.95rem;line-height:1.6;color:#F8F8F8;background:#111;border:1px solid rgba(255,255,255,0.12);border-radius:12px;padding:1rem 1.1rem}
-    .au-actions{display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:0.8rem}
-    .au-actions button{font-family:var(--font-body);font-weight:700;font-size:0.78rem;letter-spacing:0.08em;text-transform:uppercase;padding:0.75rem 1.1rem;border-radius:6px;border:0;background:var(--pink);color:#fff;cursor:pointer}
-    .au-actions button.ghost{background:transparent;border:1px solid rgba(255,255,255,0.25)}
-    @media(max-width:600px){.au{padding:2.5rem 1rem 4rem}.au-top{grid-template-columns:1fr;justify-items:center;text-align:center}.au-name{flex-direction:column}}
-    @media print{.site-nav,.site-footer,.au-lock,.au-again,.au-actions,.au-intro,.au-rate{display:none!important}body,main{background:#fff!important}.au *{color:#111!important;border-color:#ccc!important;background:#fff!important}.au-dial svg circle:last-child{stroke:#FF1F7A!important}.au-hours,.au-week b{color:#FF1F7A!important}}
+    .ca .au-area{display:inline-flex;align-items:center;gap:7px;font-family:var(--body);font-size:0.75rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+    .ca .au-opts{display:grid;gap:8px}
+    .ca .au-opt{display:flex;align-items:center;min-height:52px;text-align:left;font-family:var(--body);font-size:1rem;font-weight:600;line-height:1.3;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:var(--r-m);padding:12px 14px;cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .12s var(--ease)}
+    .ca .au-back{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;padding:0 4px;background:none;border:0;font-family:var(--body);font-size:0.9375rem;font-weight:600;color:var(--mute);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+    @media(hover:hover){.ca .au-tile:hover,.ca .au-opt:hover{border-color:var(--ink);box-shadow:0 8px 20px -14px rgba(10,10,10,0.5)}.ca .au-back:hover{color:var(--ink)}}
+    .ca .au-tile:focus-visible,.ca .au-opt:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+    .ca .au-intro .vz-photo{margin:20px 0 0}
+
+    .ca .au-res{display:none;scroll-margin-top:56px}
+    .ca .au-res.on{display:block;animation:auIn .4s ease}
+    .ca .au-top{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;background:var(--ink);color:var(--paper);border-radius:var(--r-l);padding:20px;margin-bottom:14px;box-shadow:0 22px 44px -24px rgba(255,31,122,0.55)}
+    .ca .au-dial{position:relative;width:132px;height:132px}
+    .ca .au-dial svg{transform:rotate(-90deg)}
+    .ca .au-dial b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--display);font-weight:400;font-size:2.8rem;color:var(--paper);line-height:1}
+    .ca .au-dial b small{font-family:var(--body);font-size:0.62rem;font-weight:700;letter-spacing:0.14em;color:var(--mute-d);margin-top:3px}
+    .ca .au-hours{font-family:var(--display);font-weight:400;font-size:3.2rem;line-height:0.9;color:var(--pink)}
+    .ca .au-hours-l{font-size:0.9375rem;line-height:1.4;color:rgba(248,248,248,0.86);margin-top:6px}
+    .ca .au-biz{font-size:0.75rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--mute-d);margin-bottom:6px}
+    .ca .au-gaps{display:grid;gap:10px;margin-bottom:14px}
+    .ca .au-gap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:var(--r-l);padding:14px}
+    .ca .au-gap i{display:grid;place-items:center;width:40px;height:40px;border-radius:var(--r-s);background:var(--ink);color:var(--paper);font-style:normal;font-size:1.15rem}
+    .ca .au-gap b{display:block;font-weight:700;font-size:1rem;line-height:1.3}
+    .ca .au-gap span{display:block;font-size:0.875rem;line-height:1.4;color:var(--mute);margin-top:2px}
+    .ca .au-gap em{font-style:normal;font-family:var(--display);font-size:1.5rem;line-height:1;color:var(--ink);white-space:nowrap}
+    .ca .au-lock{position:relative;border-radius:var(--r-l);overflow:hidden;background:var(--ink);color:var(--paper);padding:20px;min-height:360px}
+    .ca .au-lock .blur{filter:blur(5px);user-select:none;pointer-events:none}
+    .ca .au-lock .blur p{color:rgba(248,248,248,0.8);margin:0 0 10px;line-height:1.6}
+    .ca .au-lock-cta{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px 16px;background:linear-gradient(180deg,rgba(10,10,10,0.35),rgba(10,10,10,0.94) 50%)}
+    .ca .au-lock-cta h3{font-family:var(--display);font-weight:400;font-size:2rem;line-height:1;letter-spacing:0.02em;color:var(--paper);margin:0 0 12px;text-wrap:balance}
+    .ca .au-lock-cta ul{list-style:none;padding:0;margin:0 0 16px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+    .ca .au-lock-cta li{font-size:0.8125rem;font-weight:600;line-height:1.3;color:var(--paper);border:1.5px solid var(--line-d);border-radius:999px;padding:3px 10px}
+    .ca .au-lock-cta .btn{width:100%;max-width:340px}
+    .ca .au-lock-cta small{display:block;font-size:0.8125rem;line-height:1.4;color:var(--mute-d);margin-top:10px}
+    .ca .au-lock-cta small a{display:inline-block;padding:4px 0}
+    .ca .au-full{display:none}
+    .ca .au-full.on{display:block}
+    .ca .au-full h3{font-family:var(--display);font-weight:400;font-size:1.8rem;line-height:1;letter-spacing:0.02em;color:var(--ink);margin:26px 0 12px}
+    .ca .au-full h3:first-child{margin-top:6px}
+    .ca #au-allgaps p{color:var(--mute)!important}
+    .ca .au-plan{display:grid;gap:10px}
+    .ca .au-week{background:#fff;border:1px solid var(--line);border-radius:var(--r-l);padding:14px 16px}
+    .ca .au-week b{font-size:0.75rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--pink-ink)}
+    .ca .au-week p{font-size:1rem;line-height:1.5;color:var(--ink);margin:6px 0 0}
+    .ca .au-steps{margin:6px 0 0;padding-left:20px;font-size:0.9375rem;line-height:1.55;color:#2A2A2A}
+    .ca .au-rate{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--ink);margin:0 0 12px}
+    .ca .au-rate input{width:110px;flex:none}
+    .ca .au-pitch{white-space:pre-wrap;font-size:1rem;line-height:1.6;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:var(--r-l);padding:14px 16px}
+    .ca .au-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+    .ca .au-actions button,.ca .au-again{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:8px 20px;border:0;border-radius:var(--r-m);font-family:var(--body);font-weight:700;font-size:0.9375rem;letter-spacing:0.08em;text-transform:uppercase;background:var(--pink);color:var(--ink);cursor:pointer;transition:transform .12s var(--ease),background-color .15s}
+    .ca .au-actions button.ghost,.ca .au-again{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+    .ca .au-again{margin-top:22px}
+    .ca .au-actions button:active,.ca .au-again:active{transform:translateY(1px) scale(.985)}
+    @media(hover:hover){.ca .au-actions button:not(.ghost):hover{background:var(--pink-hi)}.ca .au-actions button.ghost:hover,.ca .au-again:hover{box-shadow:inset 0 0 0 2px var(--pink)}}
+    @media(max-width:600px){.ca .au-top{grid-template-columns:1fr;justify-items:center;text-align:center}.ca .au-actions button{flex:1 1 100%}.ca .au-again{width:100%}}
+    @media(max-width:359px){.ca .au-types{grid-template-columns:1fr}}
+    @media print{header.vbar,footer.vfoot,.site-nav,.site-footer,.au-lock,.au-again,.au-actions,.au-intro,.au-rate{display:none!important}body,main{background:#fff!important}.au *{color:#111!important;border-color:#ccc!important;background:#fff!important;box-shadow:none!important}.au-dial svg circle:last-child{stroke:#FF1F7A!important}.au-hours,.au-week b{color:#FF1F7A!important}}
   </style>
 
   <div class="au">
-    <div class="au-intro" id="au-intro">
-      <p class="au-kicker">Free tool for VAs</p>
+    <section class="au-intro hero on-black" id="au-intro">
+      <div class="in">
+      <p class="au-kicker kick pill">Free tool for VAs</p>
       <h1>The first-win <em>client audit.</em></h1>
-      <p class="au-lede">Pick what you offer, then ten taps about a prospect's business. See where their week leaks, and what you would fix first.</p>
-<div class="vz-photo" style="padding:0;margin-bottom:1.6rem"><div class="vz-photo-in"><img src="/assets/photos/va-office.jpg" alt="A virtual assistant working at a bright home office desk" width="960" height="640" loading="lazy" style="object-position:center 40%"><div class="vz-chip"><i></i><div><b>10 taps, about 2 minutes</b><small>Free score and top 3 gaps</small></div></div></div></div>
+      <p class="au-lede lede">Pick what you offer, then ten taps about a prospect's business. See where their week leaks, and what you would fix first.</p>
+      <div class="au-pad pad">
       <div class="au-name"><input id="au-biz" type="text" maxlength="60" placeholder="Prospect's business name (optional)" aria-label="Prospect's business name"></div>
       <div class="au-progress" aria-hidden="true"><span id="au-bar"></span></div>
       <div class="au-type on" id="au-type">
@@ -158,9 +168,13 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
         </div>
       </div>
       <div id="au-qs"></div>
-    </div>
+      </div>
+<div class="vz-photo" style="padding:0"><div class="vz-photo-in"><img src="/assets/photos/va-office.jpg" alt="A virtual assistant working at a bright home office desk" width="960" height="640" loading="lazy" style="object-position:center 40%"><div class="vz-chip"><i></i><div><b>10 taps, about 2 minutes</b><small>Free score and top 3 gaps</small></div></div></div></div>
+      </div>
+    </section>
 
-    <div class="au-res" id="au-res" aria-live="polite">
+    <section class="au-res on-white" id="au-res" aria-live="polite">
+      <div class="in">
       <div class="au-top">
         <div class="au-dial"><svg width="132" height="132" viewBox="0 0 132 132" aria-hidden="true"><circle cx="66" cy="66" r="56" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="12"/><circle id="au-ring" cx="66" cy="66" r="56" fill="none" stroke="#FF1F7A" stroke-width="12" stroke-linecap="round" stroke-dasharray="351.9" stroke-dashoffset="351.9" style="transition:stroke-dashoffset 1s ease"/></svg><b><span id="au-score">0</span><small>OPS SCORE</small></b></div>
         <div>
@@ -197,7 +211,8 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
         <div class="au-actions"><button type="button" id="au-copy">Copy message</button><button type="button" class="ghost" onclick="window.print()">Print or save PDF</button></div>
       </div>
       <button class="au-again" type="button" id="au-again">Audit another prospect</button>
-    </div>
+      </div>
+    </section>
   </div>
 
   <script>
@@ -382,6 +397,6 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
     <p>&copy; 2026 Virtueasy. Owned and operated by <a href="https://messickmarketing.com" target="_blank" rel="noopener">Messick Marketing</a>.</p>
   </div>
 </footer>
-  <script>document.getElementById('footer-year').textContent = new Date().getFullYear();</script>
+  <script>(function(){var fy=document.getElementById('footer-year');if(fy)fy.textContent=new Date().getFullYear();})();</script>
 </body>
 </html>

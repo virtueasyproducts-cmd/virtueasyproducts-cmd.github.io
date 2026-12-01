@@ -542,7 +542,7 @@ nav {
     $('.ml-subscribe-form-186185848583095645 .row-success').show();
     $('.ml-subscribe-form-186185848583095645 .row-form').hide();
   }
-  document.getElementById('footer-year').textContent = new Date().getFullYear();
+  (document.getElementById('footer-year')||{}).textContent = new Date().getFullYear();
 </script>
 </body>
 </html>

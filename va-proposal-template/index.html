@@ -31,165 +31,49 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/main.css">
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --pink: #FF1F7A;
-      --black: #0A0A0A;
-      --white: #F8F8F8;
-      --gray: #141414;
-      --gray2: #1e1a1e;
-      --mid: #666;
-      --light: rgba(248,248,248,0.65);
-      --border: rgba(255,31,122,0.18);
-    }
-    html { scroll-behavior: smooth; }
-    body { background: var(--black); color: var(--white); font-family: 'Barlow', sans-serif; font-weight: 400; line-height: 1.75; overflow-x: hidden; }
-
-    nav {
-      position: sticky; top: 0; z-index: 100;
-      background: rgba(10,10,10,0.95); backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0 2rem; height: 64px; gap: 1rem;
-    }
-    .nav-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; letter-spacing: 0.08em; color: var(--white); text-decoration: none; }
-    .nav-logo span { color: var(--pink); }
-    .nav-back { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mid); text-decoration: none; white-space: nowrap; }
-    .nav-back:hover { color: var(--pink); }
-    .nav-cta { background: var(--pink); color: var(--white); font-family: 'Barlow', sans-serif; font-weight: 700; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.5rem 1rem; text-decoration: none; white-space: nowrap; }
-    .nav-cta:hover { background: #d4005a; }
-
-    /* HERO */
-    .hero {
-      position: relative;
-      padding: 6rem 2rem 4rem;
-      text-align: center;
-      overflow: hidden;
-    }
-    .hero-bg {
-      position: absolute; inset: 0;
-      background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(255,31,122,0.18) 0%, transparent 70%);
-      pointer-events: none;
-    }
-    .hero-grid {
-      position: absolute; inset: 0;
-      background-image: linear-gradient(rgba(255,31,122,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,31,122,0.04) 1px, transparent 1px);
-      background-size: 80px 80px;
-      pointer-events: none;
-    }
-    .hero-inner { position: relative; max-width: 720px; margin: 0 auto; }
-    .hero-badge {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      background: rgba(255,31,122,0.1); border: 1px solid rgba(255,31,122,0.25);
-      border-radius: 99px; padding: 0.35rem 1rem; margin-bottom: 1.75rem;
-      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--pink);
-    }
-    .hero-badge-dot { width: 6px; height: 6px; background: var(--pink); border-radius: 50%; }
-    .hero h1 {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(3rem, 8vw, 6rem);
-      letter-spacing: 0.03em; line-height: 0.95;
-      margin-bottom: 1.5rem;
-    }
-    .hero h1 em { font-style: normal; color: var(--pink); display: block; }
-    .hero-sub { font-size: 1.05rem; color: var(--light); max-width: 520px; margin: 0 auto 2.5rem; line-height: 1.7; }
-    .hero-ctas { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 3rem; }
-    .btn-primary {
-      display: inline-block; background: var(--pink); color: var(--white);
-      font-family: 'Barlow', sans-serif; font-weight: 700; font-size: 0.85rem;
-      letter-spacing: 0.12em; text-transform: uppercase; padding: 0.9rem 2.2rem;
-      text-decoration: none; transition: background 0.2s;
-    }
-    .btn-primary:hover { background: #d4005a; }
-    .btn-secondary {
-      display: inline-block; background: transparent; color: var(--white);
-      border: 1px solid rgba(255,255,255,0.2); font-family: 'Barlow', sans-serif;
-      font-weight: 700; font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase;
-      padding: 0.9rem 2.2rem; text-decoration: none; transition: border-color 0.2s, color 0.2s;
-    }
-    .btn-secondary:hover { border-color: var(--pink); color: var(--pink); }
-
-    /* TEMPLATE PREVIEW */
-    .preview-section {
-      max-width: 860px; margin: 0 auto;
-      padding: 0 2rem 5rem;
-    }
-    .preview-label {
-      text-align: center; font-size: 0.68rem; font-weight: 700;
-      letter-spacing: 0.2em; text-transform: uppercase;
-      color: var(--pink); margin-bottom: 1.5rem;
-    }
-    .template-mockup {
-      background: #fff;
-      border-radius: 8px;
-      overflow: hidden;
-      box-shadow: 0 32px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,31,122,0.1);
-    }
-    .mockup-topbar {
-      background: #f0f0f0; padding: 0.65rem 1rem;
-      display: flex; align-items: center; gap: 0.5rem;
-      border-bottom: 1px solid #e0e0e0;
-    }
-    .mock-dot { width: 10px; height: 10px; border-radius: 50%; }
-    .template-body { padding: 2.5rem 3rem; color: #1a1a1a; font-family: 'Barlow', sans-serif; }
-    .tpl-header { border-bottom: 2px solid #FF1F7A; padding-bottom: 1.2rem; margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: flex-start; }
-    .tpl-brand { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; letter-spacing: 0.06em; color: #0A0A0A; }
-    .tpl-brand span { color: #FF1F7A; }
-    .tpl-meta { text-align: right; font-size: 0.78rem; color: #666; line-height: 1.6; }
-    .tpl-section { margin-bottom: 1.4rem; }
-    .tpl-section-label { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #FF1F7A; margin-bottom: 0.3rem; }
-    .tpl-section h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem; letter-spacing: 0.04em; color: #0A0A0A; margin-bottom: 0.35rem; }
-    .tpl-placeholder { height: 8px; background: #f0f0f0; border-radius: 4px; margin-bottom: 0.4rem; }
-    .tpl-placeholder.short { width: 60%; }
-    .tpl-placeholder.medium { width: 80%; }
-    .tpl-price-row { display: flex; justify-content: space-between; align-items: center; padding: 0.6rem 0.8rem; background: #fff5f9; border-left: 3px solid #FF1F7A; margin-top: 0.5rem; }
-    .tpl-price-label { font-size: 0.75rem; font-weight: 700; color: #0A0A0A; }
-    .tpl-price-value { font-family: 'Bebas Neue', sans-serif; font-size: 1.3rem; color: #FF1F7A; }
-
-    /* WHAT'S INCLUDED */
-    .includes-section {
-      background: var(--gray); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
-      padding: 5rem 2rem;
-    }
-    .includes-inner { max-width: 860px; margin: 0 auto; }
-    .section-eyebrow { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--pink); margin-bottom: 0.75rem; text-align: center; }
-    .section-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2rem, 5vw, 3.5rem); letter-spacing: 0.03em; text-align: center; margin-bottom: 3rem; }
-    .includes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.5rem; }
-    .include-item {
-      background: var(--gray2); border: 1px solid var(--border);
-      padding: 1.5rem; border-radius: 4px;
-    }
-    .include-icon { font-size: 1.5rem; margin-bottom: 0.75rem; }
-    .include-title { font-weight: 700; font-size: 0.95rem; color: var(--white); margin-bottom: 0.35rem; }
-    .include-desc { font-size: 0.82rem; color: var(--light); line-height: 1.55; }
-
-    /* HOW TO USE */
-    .how-section { padding: 5rem 2rem; max-width: 860px; margin: 0 auto; }
-    .steps { display: flex; flex-direction: column; gap: 0; }
-    .step { display: flex; gap: 1.5rem; align-items: flex-start; padding: 1.5rem 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
-    .step:last-child { border-bottom: none; }
-    .step-num {
-      font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: 0.04em;
-      color: var(--pink); min-width: 48px; line-height: 1;
-    }
-    .step-title { font-weight: 700; font-size: 1rem; color: var(--white); margin-bottom: 0.3rem; }
-    .step-desc { font-size: 0.9rem; color: var(--light); line-height: 1.6; }
-
-    /* BOTTOM CTA */
-    .bottom-cta { background: var(--pink); padding: 5rem 2rem; text-align: center; }
-    .bottom-cta-label { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.75); margin-bottom: 0.75rem; }
-    .bottom-cta h2 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2rem, 5vw, 3.5rem); letter-spacing: 0.03em; color: var(--white); margin-bottom: 0.75rem; }
-    .bottom-cta p { font-size: 1rem; color: rgba(255,255,255,0.85); max-width: 460px; margin: 0 auto 2rem; }
-    .btn-dark { display: inline-block; background: var(--black); color: var(--white); font-family: 'Barlow', sans-serif; font-weight: 700; font-size: 0.82rem; letter-spacing: 0.15em; text-transform: uppercase; padding: 0.9rem 2rem; text-decoration: none; }
-    .btn-dark:hover { background: #1a1a1a; }
-
-    footer { background: var(--black); border-top: 1px solid rgba(255,255,255,0.06); text-align: center; padding: 2rem; font-size: 0.78rem; color: var(--mid); }
-    footer a { color: var(--pink); text-decoration: none; }
-
-    @media (max-width: 600px) {
-      .template-body { padding: 1.5rem; }
-      .tpl-header { flex-direction: column; gap: 0.5rem; }
-      .tpl-meta { text-align: left; }
+    /* Proposal template page in the /start system (2026-11-30). Shared parts live in /assets/css/ve-tools.css. */
+    .pr .hero h1 em{font-style:normal;color:var(--pink);display:block}
+    .pr .hero-ctas{display:flex;flex-direction:column;gap:6px;margin-bottom:22px}
+    .pr .hero-ctas .quiet{margin-top:0}
+    .pr .hero-proof{display:flex;align-items:center;gap:0.75rem;margin:0 0 26px}
+    .pr .preview-label{font-size:0.75rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--mute-d);margin:0 0 12px}
+    .pr .template-mockup{background:#fff;border-radius:var(--r-l);overflow:hidden;box-shadow:0 22px 44px -24px rgba(255,31,122,0.55)}
+    .pr .mockup-topbar{background:#EFEFEF;padding:10px 14px;display:flex;align-items:center;gap:7px;border-bottom:1px solid #E0E0E0}
+    .pr .mock-dot{width:10px;height:10px;border-radius:50%}
+    .pr .template-body{padding:22px 18px;color:#1a1a1a;font-family:var(--body);line-height:1.5}
+    .pr .tpl-header{border-bottom:2px solid var(--pink);padding-bottom:14px;margin-bottom:18px;display:flex;flex-direction:column;gap:8px}
+    .pr .tpl-brand{font-family:var(--display);font-size:1.8rem;line-height:1;letter-spacing:0.06em;color:var(--ink)}
+    .pr .tpl-brand span{color:var(--pink)}
+    .pr .tpl-meta{font-size:0.8125rem;color:#666;line-height:1.6}
+    .pr .tpl-section{margin-bottom:18px}
+    .pr .tpl-section:last-child{margin-bottom:0}
+    .pr .tpl-section-label{font-size:0.6875rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--pink-ink);margin-bottom:4px}
+    .pr .tpl-section h3{font-family:var(--display);font-size:1.25rem;line-height:1.1;letter-spacing:0.04em;color:var(--ink);margin-bottom:8px}
+    .pr .tpl-placeholder{height:8px;background:#EDEDED;border-radius:4px;margin-bottom:6px}
+    .pr .tpl-placeholder.short{width:60%}
+    .pr .tpl-placeholder.medium{width:80%}
+    .pr .tpl-price-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;background:#FFF1F7;border-radius:var(--r-s);margin-top:6px}
+    .pr .tpl-price-label{font-size:0.8125rem;font-weight:700;color:var(--ink)}
+    .pr .tpl-price-value{font-family:var(--display);font-size:1.4rem;line-height:1;color:var(--pink-ink)}
+    .pr .section-eyebrow{display:block;font-size:0.75rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;margin:0 0 12px;color:var(--pink-ink)}
+    .pr .on-black .section-eyebrow{color:var(--pink)}
+    .pr .includes-grid{display:grid;gap:12px}
+    .pr .include-item{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:var(--r-l);padding:16px}
+    .pr .include-icon{display:grid;place-items:center;width:40px;height:40px;border-radius:var(--r-s);background:var(--ink);font-size:1.2rem;line-height:1;flex-shrink:0}
+    .pr .include-title{font-weight:700;font-size:1.0625rem;line-height:1.3;color:var(--ink);margin:2px 0 4px}
+    .pr .include-desc{font-size:0.9375rem;line-height:1.5;color:#2A2A2A}
+    .pr .steps{background:var(--surface);border-radius:var(--r-l);box-shadow:inset 0 0 0 1px var(--line-d);padding:2px 16px}
+    .pr .step{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-top:1px solid var(--line-d)}
+    .pr .step:first-child{border-top:0}
+    .pr .step-title{font-weight:700;font-size:1.0625rem;line-height:1.3;color:var(--paper);margin:6px 0 4px}
+    .pr .step-desc{font-size:0.9375rem;line-height:1.5;color:var(--mute-d)}
+    .pr .bottom-cta-label{display:block;font-size:0.75rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--pink-ink);margin:0 0 12px}
+    @media(min-width:700px){
+      .pr .hero-ctas{flex-direction:row;align-items:center;gap:14px}
+      .pr .template-body{padding:32px 36px}
+      .pr .tpl-header{flex-direction:row;justify-content:space-between;align-items:flex-start}
+      .pr .tpl-meta{text-align:right}
+      .pr .includes-grid{grid-template-columns:1fr 1fr}
     }
   </style>
 <script>(function(w,r){w._rwq=r;w[r]=w[r]||function(){(w[r].q=w[r].q||[]).push(arguments)}})(window,'rewardful');</script>
@@ -228,6 +112,7 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
   "genre": "Business template"
 }
 </script>
+<link rel="stylesheet" href="/assets/css/ve-tools.css">
 <link rel="stylesheet" href="/assets/css/ve-shell.css">
 </head>
 <body>
@@ -244,156 +129,171 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
   </div>
 </header>
 
+<main class="vt pr">
 <!-- HERO -->
-<section class="hero">
-  <div class="hero-bg" aria-hidden="true"></div>
-  <div class="hero-grid" aria-hidden="true"></div>
-  <div class="hero-inner">
-    <div class="hero-badge">
-      <span class="hero-badge-dot" aria-hidden="true"></span>
+<section class="hero on-black">
+  <div class="in hero-inner">
+    <p class="hero-badge kick pill">
       Free Download
-    </div>
+    </p>
     <h1>VA Proposal<br><em>Template</em></h1>
-    <p class="hero-sub">A professional, ready-to-edit proposal template for virtual assistants. Fill in your details, customize the scope, and send it today - no design skills needed.</p>
+    <p class="hero-sub lede">A professional, ready-to-edit proposal template for virtual assistants. Fill in your details, customize the scope, and send it today - no design skills needed.</p>
     <div class="hero-ctas">
-      <a href="/va-proposal-template/template" class="btn-primary" target="_blank">Open Template - Free</a>
-      <a href="#how-to-use" class="btn-secondary">How It Works</a>
+      <a href="/va-proposal-template/template" class="btn pink wide fit" target="_blank">Open Template - Free</a>
+      <p class="quiet"><a href="#how-to-use">How It Works</a></p>
     </div>
 
     <!-- Social proof faces -->
-    <div style="display:flex;align-items:center;justify-content:center;gap:0.75rem;margin-top:2rem;">
+    <div class="hero-proof">
       <div style="display:flex;">
         <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=80&q=80" loading="lazy" aria-hidden="true" style="width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid #0A0A0A;margin-right:-8px;">
         <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&q=80" loading="lazy" aria-hidden="true" style="width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid #0A0A0A;margin-right:-8px;">
         <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=80&q=80" loading="lazy" aria-hidden="true" style="width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid #0A0A0A;">
       </div>
-      <span style="font-size:0.8rem;color:rgba(248,248,248,0.5);">Used by <strong style="color:rgba(248,248,248,0.85);">247+ VAs</strong> to close their first clients</span>
+      <span style="font-size:0.875rem;color:rgba(248,248,248,0.7);">Used by <strong style="color:rgba(248,248,248,0.95);">247+ VAs</strong> to close their first clients</span>
+    </div>
+
+    <!-- TEMPLATE PREVIEW -->
+    <div class="preview-section">
+      <p class="preview-label">Template Preview</p>
+      <div class="template-mockup">
+        <div class="mockup-topbar">
+          <span class="mock-dot" style="background:#ff5f57"></span>
+          <span class="mock-dot" style="background:#febc2e"></span>
+          <span class="mock-dot" style="background:#28c840"></span>
+        </div>
+        <div class="template-body">
+          <div class="tpl-header">
+            <div>
+              <div class="tpl-brand">VIRTUE<span>EASY</span></div>
+              <div style="font-size:0.75rem;color:#777;margin-top:0.2rem;">[Your Name / Business Name]</div>
+            </div>
+            <div class="tpl-meta">
+              Proposal<br>
+              Prepared for: [Client Name]<br>
+              Date: [Date]
+            </div>
+          </div>
+          <div class="tpl-section">
+            <div class="tpl-section-label">01 - Their Situation</div>
+            <h3>What You're Working With</h3>
+            <div class="tpl-placeholder medium"></div>
+            <div class="tpl-placeholder"></div>
+            <div class="tpl-placeholder short"></div>
+          </div>
+          <div class="tpl-section">
+            <div class="tpl-section-label">02 - Scope of Work</div>
+            <h3>What I'll Do for You</h3>
+            <div class="tpl-placeholder medium"></div>
+            <div class="tpl-placeholder"></div>
+            <div class="tpl-placeholder short"></div>
+          </div>
+          <div class="tpl-section">
+            <div class="tpl-section-label">03 - Investment</div>
+            <div class="tpl-price-row">
+              <span class="tpl-price-label">[Package Name]</span>
+              <span class="tpl-price-value">$XXX/mo</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- TEMPLATE PREVIEW -->
-<div class="preview-section">
-  <p class="preview-label">Template Preview</p>
-  <div class="template-mockup">
-    <div class="mockup-topbar">
-      <span class="mock-dot" style="background:#ff5f57"></span>
-      <span class="mock-dot" style="background:#febc2e"></span>
-      <span class="mock-dot" style="background:#28c840"></span>
-    </div>
-    <div class="template-body">
-      <div class="tpl-header">
-        <div>
-          <div class="tpl-brand">VIRTUE<span>EASY</span></div>
-          <div style="font-size:0.75rem;color:#999;margin-top:0.2rem;">[Your Name / Business Name]</div>
-        </div>
-        <div class="tpl-meta">
-          Proposal<br>
-          Prepared for: [Client Name]<br>
-          Date: [Date]
-        </div>
-      </div>
-      <div class="tpl-section">
-        <div class="tpl-section-label">01 - Their Situation</div>
-        <h3>What You're Working With</h3>
-        <div class="tpl-placeholder medium"></div>
-        <div class="tpl-placeholder"></div>
-        <div class="tpl-placeholder short"></div>
-      </div>
-      <div class="tpl-section">
-        <div class="tpl-section-label">02 - Scope of Work</div>
-        <h3>What I'll Do for You</h3>
-        <div class="tpl-placeholder medium"></div>
-        <div class="tpl-placeholder"></div>
-        <div class="tpl-placeholder short"></div>
-      </div>
-      <div class="tpl-section">
-        <div class="tpl-section-label">03 - Investment</div>
-        <div class="tpl-price-row">
-          <span class="tpl-price-label">[Package Name]</span>
-          <span class="tpl-price-value">$XXX/mo</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
 <!-- WHAT'S INCLUDED -->
-<section class="includes-section">
-  <div class="includes-inner">
+<section class="includes-section on-white">
+  <div class="in includes-inner">
     <p class="section-eyebrow">What's Inside</p>
     <h2 class="section-title">Everything in the Template</h2>
     <div class="includes-grid">
       <div class="include-item">
         <div class="include-icon">&#x1F4CB;</div>
-        <div class="include-title">5-Section Structure</div>
-        <div class="include-desc">Their Situation, Scope of Work, Investment, Why You, and Next Steps - the exact sections that close proposals.</div>
+        <div>
+          <div class="include-title">5-Section Structure</div>
+          <div class="include-desc">Their Situation, Scope of Work, Investment, Why You, and Next Steps - the exact sections that close proposals.</div>
+        </div>
       </div>
       <div class="include-item">
         <div class="include-icon">&#x270F;&#xFE0F;</div>
-        <div class="include-title">Editable Placeholder Copy</div>
-        <div class="include-desc">Every section comes pre-filled with guiding copy in [brackets] so you know exactly what to write.</div>
+        <div>
+          <div class="include-title">Editable Placeholder Copy</div>
+          <div class="include-desc">Every section comes pre-filled with guiding copy in [brackets] so you know exactly what to write.</div>
+        </div>
       </div>
       <div class="include-item">
         <div class="include-icon">&#x1F4B0;</div>
-        <div class="include-title">Pricing Block</div>
-        <div class="include-desc">A clean investment section with space for your package name, price, billing terms, and cancellation policy.</div>
+        <div>
+          <div class="include-title">Pricing Block</div>
+          <div class="include-desc">A clean investment section with space for your package name, price, billing terms, and cancellation policy.</div>
+        </div>
       </div>
       <div class="include-item">
         <div class="include-icon">&#x2705;</div>
-        <div class="include-title">Next Steps Section</div>
-        <div class="include-desc">A ready-to-use closing section that gives the client one clear action so they know exactly what to do next.</div>
+        <div>
+          <div class="include-title">Next Steps Section</div>
+          <div class="include-desc">A ready-to-use closing section that gives the client one clear action so they know exactly what to do next.</div>
+        </div>
       </div>
       <div class="include-item">
         <div class="include-icon">&#x1F3A8;</div>
-        <div class="include-title">Clean, Professional Design</div>
-        <div class="include-desc">Print-ready and easy to copy into Google Docs, Notion, or your preferred proposal tool.</div>
+        <div>
+          <div class="include-title">Clean, Professional Design</div>
+          <div class="include-desc">Print-ready and easy to copy into Google Docs, Notion, or your preferred proposal tool.</div>
+        </div>
       </div>
       <div class="include-item">
         <div class="include-icon">&#x26A1;</div>
-        <div class="include-title">Works for Any Niche</div>
-        <div class="include-desc">Built for general VA services but flexible enough for social media, admin, email marketing, and more.</div>
+        <div>
+          <div class="include-title">Works for Any Niche</div>
+          <div class="include-desc">Built for general VA services but flexible enough for social media, admin, email marketing, and more.</div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- HOW TO USE -->
-<section class="how-section" id="how-to-use">
+<section class="how-section on-black" id="how-to-use">
+  <div class="in">
   <p class="section-eyebrow">How It Works</p>
-  <h2 class="section-title" style="text-align:left">Three Steps to Your First Proposal</h2>
+  <h2 class="section-title">Three Steps to Your First Proposal</h2>
   <div class="steps">
     <div class="step">
-      <div class="step-num">01</div>
+      <div class="step-num num">01</div>
       <div>
         <div class="step-title">Open the template</div>
         <div class="step-desc">Click the button above to open the template in your browser. Copy the full content into Google Docs, Notion, Word, or any tool you prefer.</div>
       </div>
     </div>
     <div class="step">
-      <div class="step-num">02</div>
+      <div class="step-num num">02</div>
       <div>
         <div class="step-title">Replace the [brackets]</div>
         <div class="step-desc">Every placeholder is in [brackets]. Fill in your client's name, their specific situation, your exact scope of work, and your rate. Delete anything that doesn't apply.</div>
       </div>
     </div>
     <div class="step">
-      <div class="step-num">03</div>
+      <div class="step-num num">03</div>
       <div>
         <div class="step-title">Send it within 24 hours</div>
         <div class="step-desc">The best proposals land in the client's inbox the same day as the conversation. Send as a PDF, a shared Google Doc link, or paste it into an email - whatever feels right for your relationship.</div>
       </div>
     </div>
   </div>
+  </div>
 </section>
 
 <!-- BOTTOM CTA -->
-<section class="bottom-cta">
+<section class="bottom-cta mail on-white">
+  <div class="in">
   <div class="bottom-cta-label">Free Download</div>
   <h2>Get the Template Now</h2>
-  <p>Open it, copy it, make it yours. Free, no email required.</p>
-  <a href="/va-proposal-template/template" class="btn-dark" target="_blank">Open the Template →</a>
+  <p class="say">Open it, copy it, make it yours. Free, no email required.</p>
+  <a href="/va-proposal-template/template" class="btn dark wide fit" target="_blank">Open the Template →</a>
+  </div>
 </section>
+</main>
 
 <footer class="vfoot">
   <div class="vin">
@@ -419,7 +319,7 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
 </footer>
 
   <script>
-    document.getElementById('footer-year').textContent = new Date().getFullYear();
+    (function(){var fy=document.getElementById('footer-year');if(fy)fy.textContent=new Date().getFullYear();})();
   </script>
 </body>
 </html>

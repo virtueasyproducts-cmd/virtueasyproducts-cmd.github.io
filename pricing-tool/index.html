@@ -32,673 +32,52 @@
   <noscript><img alt="" decoding="async" height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"/></noscript>
 
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --pink: #FF1F7A;
-      --pink-dark: #D91565;
-      --pink-pale: #FFE6F0;
-      --black: #0A0A0A;
-      --off-white: #F8F8F8;
-      --white: #FFFFFF;
-      --gray: #888;
-      --gray-light: #E8E8E8;
-      --muted: rgba(248,248,248,0.5);
-      --font-display: 'Bebas Neue', sans-serif;
-      --font-cond: 'Barlow Condensed', sans-serif;
-      --font-body: 'Barlow', sans-serif;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: var(--font-body);
-      background: var(--black);
-      color: var(--off-white);
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
-
-    a:focus-visible,
-    button:focus-visible {
-      outline: 2px solid var(--pink);
-      outline-offset: 3px;
-      border-radius: 4px;
-    }
-
-    /* ── NAV - uses main.css site-nav ── */
-
-    /* Mobile menu toggle */
-    .nav-toggle {
-      display: none;
-      background: none;
-      border: 1px solid rgba(255,255,255,0.15);
-      border-radius: 6px;
-      padding: 8px 10px;
-      cursor: pointer;
-      color: var(--white);
-    }
-    .nav-toggle svg { display: block; }
-
-    /* ── HERO ── */
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 120px 24px 80px;
-      position: relative;
-      overflow: hidden;
-      text-align: center;
-    }
-
-    .hero-bg {
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(ellipse 60% 50% at 50% 0%, rgba(255,31,122,0.18) 0%, transparent 70%),
-        radial-gradient(ellipse 40% 30% at 80% 60%, rgba(255,31,122,0.07) 0%, transparent 60%);
-      pointer-events: none;
-    }
-
-    .hero-grid {
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
-      background-size: 60px 60px;
-      pointer-events: none;
-      -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
-      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
-    }
-
-    .hero-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 16px;
-      background: rgba(255,31,122,0.12);
-      border: 1px solid rgba(255,31,122,0.3);
-      border-radius: 100px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--pink);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 28px;
-      position: relative;
-      animation: fadeUp 0.6s ease both;
-    }
-
-    .hero-tag::before {
-      content: '';
-      width: 6px; height: 6px;
-      background: var(--pink);
-      border-radius: 50%;
-      animation: pulse 2s ease infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.5; transform: scale(0.7); }
-    }
-
-    .hero-headline {
-      font-family: var(--font-display);
-      font-size: clamp(64px, 10vw, 110px);
-      line-height: 0.92;
-      letter-spacing: 0.01em;
-      color: var(--white);
-      margin-bottom: 8px;
-      position: relative;
-      animation: fadeUp 0.6s 0.1s ease both;
-    }
-
-    .hero-headline .accent {
-      color: var(--pink);
-      display: block;
-    }
-
-    .hero-sub {
-      font-size: clamp(16px, 2.5vw, 20px);
-      font-weight: 400;
-      color: rgba(255,255,255,0.55);
-      max-width: 520px;
-      line-height: 1.6;
-      margin: 24px auto 40px;
-      position: relative;
-      animation: fadeUp 0.6s 0.2s ease both;
-    }
-
-    .hero-sub strong {
-      color: rgba(255,255,255,0.85);
-      font-weight: 600;
-    }
-
-    .hero-cta-group {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-      position: relative;
-      animation: fadeUp 0.6s 0.3s ease both;
-    }
-
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 17px 36px;
-      background: var(--pink);
-      color: var(--white);
-      font-family: var(--font-body);
-      font-size: 16px;
-      font-weight: 700;
-      border-radius: 8px;
-      text-decoration: none;
-      letter-spacing: 0.01em;
-      transition: all 0.2s;
-      box-shadow: 0 4px 24px rgba(255,31,122,0.35);
-      border: none;
-      cursor: pointer;
-    }
-    .btn-primary:hover {
-      background: var(--pink-dark);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 32px rgba(255,31,122,0.45);
-    }
-
-    .btn-primary svg { transition: transform 0.2s; }
-    .btn-primary:hover svg { transform: translateX(3px); }
-
-    .hero-note {
-      font-size: 13px;
-      color: rgba(255,255,255,0.3);
-      font-weight: 500;
-    }
-
-    .hero-stats {
-      display: flex;
-      align-items: center;
-      gap: 40px;
-      margin-top: 72px;
-      position: relative;
-      animation: fadeUp 0.6s 0.4s ease both;
-    }
-
-    .hero-stat { text-align: center; }
-    .hero-stat-num {
-      font-family: var(--font-display);
-      font-size: 42px;
-      color: var(--white);
-      letter-spacing: 0.02em;
-      line-height: 1;
-    }
-    .hero-stat-num span { color: var(--pink); }
-    .hero-stat-label {
-      font-size: 12px;
-      color: rgba(255,255,255,0.4);
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-top: 4px;
-    }
-    .stat-divider {
-      width: 1px;
-      height: 40px;
-      background: rgba(255,255,255,0.1);
-    }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-      }
-    }
-
-    /* ── SECTION BASE ── */
-    section {
-      padding: 100px 24px;
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-
-    .section-tag {
-      font-family: var(--font-cond);
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--pink);
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      margin-bottom: 16px;
-      display: block;
-    }
-
-    .section-title {
-      font-family: var(--font-display);
-      font-size: clamp(40px, 5vw, 64px);
-      line-height: 0.95;
-      letter-spacing: 0.02em;
-      color: var(--white);
-      margin-bottom: 20px;
-    }
-
-    .section-body {
-      font-size: 17px;
-      color: rgba(255,255,255,0.5);
-      line-height: 1.7;
-      max-width: 560px;
-    }
-
-    /* ── PROBLEM SECTION ── */
-    .problem-section {
-      border-top: 1px solid rgba(255,255,255,0.06);
-      padding-top: 100px;
-    }
-
-    .problem-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 2px;
-      margin-top: 60px;
-      border: 1px solid rgba(255,255,255,0.06);
-      border-radius: 16px;
-      overflow: hidden;
-    }
-
-    .problem-card {
-      padding: 36px 32px;
-      background: rgba(255,255,255,0.02);
-      position: relative;
-      transition: background 0.3s;
-    }
-    .problem-card:hover { background: rgba(255,255,255,0.04); }
-    .problem-card + .problem-card {
-      border-left: 1px solid rgba(255,255,255,0.06);
-    }
-
-    .problem-icon {
-      font-size: 28px;
-      margin-bottom: 16px;
-      display: block;
-    }
-    .problem-card h3 {
-      font-family: var(--font-cond);
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--white);
-      margin-bottom: 10px;
-      letter-spacing: 0.02em;
-    }
-    .problem-card p {
-      font-size: 14px;
-      color: rgba(255,255,255,0.45);
-      line-height: 1.65;
-    }
-
-    /* ── HOW IT WORKS ── */
-    .how-section { border-top: 1px solid rgba(255,255,255,0.06); }
-
-    .how-header {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 60px;
-      align-items: end;
-      margin-bottom: 70px;
-    }
-    .how-header > * { min-width: 0; }
-
-    .steps-list { display: flex; flex-direction: column; gap: 0; }
-
-    .step-item {
-      display: grid;
-      grid-template-columns: 64px 1fr;
-      gap: 0;
-      position: relative;
-    }
-
-    .step-item:not(:last-child) .step-line {
-      position: absolute;
-      left: 31px;
-      top: 54px;
-      bottom: -10px;
-      width: 2px;
-      background: linear-gradient(to bottom, rgba(255,31,122,0.3), rgba(255,31,122,0.05));
-    }
-
-    .step-left {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding-top: 6px;
-    }
-
-    .step-num {
-      width: 40px; height: 40px;
-      border-radius: 50%;
-      background: rgba(255,31,122,0.12);
-      border: 1.5px solid rgba(255,31,122,0.4);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-cond);
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--pink);
-      flex-shrink: 0;
-      position: relative;
-      z-index: 1;
-    }
-
-    .step-content { padding: 4px 0 48px 20px; }
-    .step-content h3 {
-      font-family: var(--font-cond);
-      font-size: 21px;
-      font-weight: 700;
-      color: var(--white);
-      letter-spacing: 0.02em;
-      margin-bottom: 8px;
-    }
-    .step-content p {
-      font-size: 15px;
-      color: rgba(255,255,255,0.45);
-      line-height: 1.65;
-    }
-    .step-content .step-detail {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 12px;
-    }
-    .step-chip {
-      padding: 4px 10px;
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 100px;
-      font-size: 12px;
-      color: rgba(255,255,255,0.5);
-      font-weight: 500;
-    }
-
-    /* Output mockup */
-    .output-mockup {
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 20px;
-      padding: 32px;
-      position: sticky;
-      top: 100px;
-    }
-
-    .mockup-label {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--pink);
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin-bottom: 24px;
-    }
-
-    .mockup-rate {
-      display: flex;
-      align-items: baseline;
-      gap: 4px;
-      margin-bottom: 4px;
-    }
-    .mockup-dollar { font-size: 24px; font-weight: 700; color: var(--pink); }
-    .mockup-amount { font-family: var(--font-display); font-size: 72px; color: var(--white); line-height: 1; letter-spacing: -0.02em; }
-    .mockup-per { font-size: 18px; color: rgba(255,255,255,0.3); font-weight: 500; }
-
-    .mockup-subtitle {
-      font-size: 13px;
-      color: rgba(255,255,255,0.3);
-      margin-bottom: 28px;
-    }
-    .mockup-subtitle strong { color: rgba(255,31,122,0.8); }
-
-    .mockup-projections {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 24px;
-    }
-    .mockup-proj {
-      background: rgba(255,255,255,0.04);
-      border-radius: 10px;
-      padding: 12px 10px;
-      text-align: center;
-    }
-    .mockup-proj-label { font-size: 11px; color: rgba(255,255,255,0.35); margin-bottom: 4px; }
-    .mockup-proj-val { font-size: 15px; font-weight: 700; color: var(--white); }
-
-    .mockup-packages { display: flex; flex-direction: column; gap: 8px; }
-    .mockup-pkg {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 16px;
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.06);
-      border-radius: 10px;
-    }
-    .mockup-pkg.featured {
-      border-color: rgba(255,31,122,0.3);
-      background: rgba(255,31,122,0.06);
-    }
-    .mockup-pkg-name { font-size: 14px; font-weight: 600; color: rgba(255,255,255,0.7); }
-    .mockup-pkg-price { font-size: 16px; font-weight: 700; color: var(--pink); }
-
-    /* ── WHAT YOU GET ── */
-    .output-section { border-top: 1px solid rgba(255,255,255,0.06); }
-
-    .output-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2px;
-      margin-top: 60px;
-      border: 1px solid rgba(255,255,255,0.06);
-      border-radius: 16px;
-      overflow: hidden;
-    }
-
-    .output-card {
-      padding: 40px 36px;
-      background: rgba(255,255,255,0.02);
-      transition: background 0.3s;
-    }
-    .output-card:hover { background: rgba(255,255,255,0.04); }
-    .output-card:nth-child(odd) { border-right: 1px solid rgba(255,255,255,0.06); }
-    .output-card:nth-child(1), .output-card:nth-child(2) { border-bottom: 1px solid rgba(255,255,255,0.06); }
-
-    .output-card-num {
-      font-family: var(--font-display);
-      font-size: 48px;
-      color: rgba(255,31,122,0.2);
-      line-height: 1;
-      margin-bottom: 16px;
-    }
-    .output-card h3 {
-      font-family: var(--font-cond);
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--white);
-      margin-bottom: 10px;
-      letter-spacing: 0.02em;
-    }
-    .output-card p {
-      font-size: 15px;
-      color: rgba(255,255,255,0.45);
-      line-height: 1.65;
-    }
-
-    /* ── CTA SECTION ── */
-    .cta-section { padding: 0 24px 120px; }
-
-    .cta-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-      background: linear-gradient(135deg, rgba(255,31,122,0.12) 0%, rgba(255,31,122,0.04) 100%);
-      border: 1px solid rgba(255,31,122,0.2);
-      border-radius: 24px;
-      padding: 80px 60px;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .cta-inner::before {
-      content: '';
-      position: absolute;
-      top: -60px; left: 50%;
-      transform: translateX(-50%);
-      width: 300px; height: 300px;
-      background: radial-gradient(circle, rgba(255,31,122,0.15) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-    .cta-inner .section-title { margin-bottom: 16px; }
-    .cta-inner .section-body {
-      margin: 0 auto 40px;
-      max-width: 460px;
-      font-size: 16px;
-    }
-
-    .cta-sub {
-      margin-top: 16px;
-      font-size: 13px;
-      color: rgba(255,255,255,0.3);
-    }
-
-    /* ── FOOTER (inline fallback so layout works without main.css) ── */
-    .site-footer {
-      border-top: 1px solid rgba(255,255,255,0.06);
-      padding: 64px 24px 32px;
-      margin-top: 40px;
-    }
-    .footer-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-    .footer-top {
-      display: grid;
-      grid-template-columns: 1.2fr 2fr;
-      gap: 60px;
-      padding-bottom: 48px;
-      border-bottom: 1px solid rgba(255,255,255,0.06);
-    }
-    .footer-brand {
-      font-family: var(--font-display);
-      font-size: 28px;
-      letter-spacing: 0.08em;
-      color: var(--white);
-    }
-    .footer-tagline {
-      margin-top: 12px;
-      font-size: 14px;
-      color: rgba(255,255,255,0.45);
-      line-height: 1.6;
-      max-width: 280px;
-    }
-    .footer-socials { padding: 0; margin: 0; }
-    .footer-socials a:hover { color: var(--pink) !important; }
-    .footer-nav {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 32px;
-    }
-    .footer-nav-col h4 {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--white);
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin-bottom: 16px;
-    }
-    .footer-nav-col ul {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .footer-nav-col a {
-      font-size: 14px;
-      color: rgba(255,255,255,0.45);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-    .footer-nav-col a:hover { color: var(--white); }
-    .footer-bottom { padding-top: 24px; }
-    .footer-copy {
-      font-size: 13px;
-      color: rgba(255,255,255,0.3);
-    }
-
-    /* ── RESPONSIVE ── */
-    @media (max-width: 900px) {
-      nav { padding: 14px 20px; }
-      .nav-links {
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0;
-        padding: 12px 20px 20px;
-        background: rgba(10,10,10,0.97);
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
-        border-bottom: 1px solid rgba(255,255,255,0.08);
-        max-height: 0;
-        overflow: hidden;
-        transition: max-height 0.3s ease, padding 0.3s ease;
-      }
-      .nav-links.open {
-        max-height: 500px;
-        padding: 12px 20px 20px;
-      }
-      .nav-links > li {
-        padding: 12px 0;
-        border-bottom: 1px solid rgba(255,255,255,0.05);
-      }
-      .nav-links > li:last-child { border-bottom: none; padding-top: 16px; }
-      .nav-links > li > a { font-size: 14px; }
-      .nav-cta > a { display: inline-block; }
-      .nav-toggle { display: inline-flex; }
-
-      .problem-grid { grid-template-columns: 1fr; }
-      .problem-card + .problem-card { border-left: none; border-top: 1px solid rgba(255,255,255,0.06); }
-      .how-header { grid-template-columns: 1fr; gap: 40px; }
-      .output-mockup { position: static; }
-      .output-grid { grid-template-columns: 1fr; }
-      .output-card:nth-child(odd) { border-right: none; }
-      .output-card { border-bottom: 1px solid rgba(255,255,255,0.06); }
-      .output-card:last-child { border-bottom: none; }
-      .hero-stats { gap: 24px; }
-      .cta-inner { padding: 50px 28px; }
-      .footer-top { grid-template-columns: 1fr; gap: 40px; }
-      .footer-nav { grid-template-columns: repeat(3, 1fr); }
-    }
-
-    @media (max-width: 600px) {
-      section { padding: 70px 20px; }
-      .hero-stats { flex-direction: column; gap: 20px; }
-      .stat-divider { width: 40px; height: 1px; }
-      .footer-nav { grid-template-columns: repeat(2, 1fr); }
-      .cta-inner { padding: 40px 20px; }
-      .btn-primary { padding: 15px 28px; font-size: 15px; }
-      .output-mockup { padding: 24px 20px; }
+    /* Pricing tool landing in the /start system (2026-11-30). Shared parts live in /assets/css/ve-tools.css. */
+    .pt .hero h1 .accent{display:block}
+    .pt .hero-cta-group .note{text-align:center}
+    .pt .hero-stat-num{font-family:var(--display);font-size:2.75rem;line-height:1;letter-spacing:0.02em}
+    .pt .hero-stat-num span{color:var(--pink-ink)}
+    .pt .hero-stat-label{font-size:0.8125rem;font-weight:600;line-height:1.25;margin-top:4px}
+    .pt .section-tag{display:block;margin-bottom:12px;color:var(--pink)}
+    .pt .on-white .section-tag{color:var(--pink-ink)}
+    .pt .pt-photo{display:block}
+    .pt .problem-card{display:flex;gap:14px;align-items:flex-start}
+    .pt .problem-card h3,.pt .step-content h3,.pt .output-card h3{font-family:var(--body);font-weight:700;font-size:1.0625rem;line-height:1.3;letter-spacing:0;margin:2px 0 6px}
+    .pt .problem-card p,.pt .output-card p{font-size:0.9375rem;line-height:1.5;color:var(--mute-d)}
+    .pt .output-mockup{background:var(--ink);color:var(--paper);border-radius:var(--r-l);padding:20px 16px 16px;margin:6px 0 24px;box-shadow:0 22px 44px -24px rgba(255,31,122,0.55)}
+    .pt .mockup-label{font-size:0.75rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--pink);margin-bottom:10px}
+    .pt .mockup-rate{display:flex;align-items:baseline;gap:4px}
+    .pt .mockup-dollar{font-size:1.5rem;font-weight:700;color:var(--pink)}
+    .pt .mockup-amount{font-family:var(--display);font-size:4.5rem;line-height:1;letter-spacing:0.01em}
+    .pt .mockup-per{font-size:1.125rem;font-weight:500;color:var(--mute-d)}
+    .pt .mockup-subtitle{font-size:0.875rem;color:var(--mute-d);margin:4px 0 18px}
+    .pt .mockup-subtitle strong{color:var(--paper)}
+    .pt .mockup-projections{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
+    .pt .mockup-proj{background:#1F1B20;border-radius:var(--r-s);padding:10px 4px;text-align:center}
+    .pt .mockup-proj-label{font-size:0.75rem;color:var(--mute-d)}
+    .pt .mockup-proj-val{font-size:0.9375rem;font-weight:700}
+    .pt .mockup-packages{display:grid;gap:8px}
+    .pt .mockup-pkg{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;background:#1F1B20;border-radius:var(--r-s)}
+    .pt .mockup-pkg.featured{background:var(--paper);color:var(--ink)}
+    .pt .mockup-pkg-name{font-size:0.9375rem;font-weight:600}
+    .pt .mockup-pkg-price{font-weight:700;color:var(--pink);white-space:nowrap}
+    .pt .mockup-pkg.featured .mockup-pkg-price{color:var(--pink-ink)}
+    .pt .steps-list{background:#fff;border:1px solid var(--line);border-radius:var(--r-l);padding:2px 16px}
+    .pt .step-item{display:flex;gap:12px;padding:16px 0;border-top:1px solid var(--line)}
+    .pt .step-item:first-child{border-top:0}
+    .pt .step-content{flex:1;min-width:0}
+    .pt .step-content h3{margin-top:6px}
+    .pt .step-content p{font-size:0.9375rem;line-height:1.5;color:#2A2A2A}
+    .pt .step-detail{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+    .pt .step-chip{font-size:0.875rem;font-weight:600;line-height:1.3;border:1.5px solid var(--ink);border-radius:999px;padding:2px 11px}
+    .pt .output-card-num{font-family:var(--display);font-size:2.5rem;line-height:1;color:var(--pink);margin-bottom:8px}
+    .pt .cta-section .btn{margin-top:4px}
+    @media(min-width:700px){
+      .pt .hero-cta-group .note{text-align:left}
+      .pt .problem-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+      .pt .problem-card{flex-direction:column}
+      .pt .output-grid{grid-template-columns:1fr 1fr}
+      .pt .output-mockup{padding:24px 22px 20px}
     }
   </style>
   <link rel="stylesheet" href="../assets/css/main.css">
@@ -772,6 +151,7 @@
   }
 }
 </script>
+<link rel="stylesheet" href="/assets/css/ve-tools.css">
 <link rel="stylesheet" href="/assets/css/ve-shell.css">
 </head>
 <body>
@@ -789,228 +169,239 @@
   </div>
 </header>
 
+  <main class="vt pt">
+
   <!-- HERO -->
-  <div class="hero">
-    <div class="hero-bg"></div>
-    <div class="hero-grid"></div>
+  <section class="hero on-black">
+    <div class="in">
+      <p class="kick pill hero-tag">Free tool for virtual assistants</p>
 
-    <div class="hero-tag">Free tool for virtual assistants</div>
+      <h1 class="hero-headline">
+        Stop Guessing
+        <span class="accent">What to Charge</span>
+      </h1>
 
-    <h1 class="hero-headline">
-      Stop Guessing
-      <span class="accent">What to Charge</span>
-    </h1>
+      <p class="lede hero-sub">
+        Most VAs undercharge by <strong>30-50%</strong> because they picked a number out of thin air.
+        This tool calculates your actual rate based on your niche, experience, and services
+        in under 2 minutes.
+      </p>
 
-    <p class="hero-sub">
-      Most VAs undercharge by <strong>30-50%</strong> because they picked a number out of thin air.
-      This tool calculates your actual rate based on your niche, experience, and services
-      in under 2 minutes.
-    </p>
-
-    <div class="hero-cta-group">
-      <a href="https://virtueasy.com/pricing-tool/app" class="btn-primary">
-        Try the pricing tool free
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </a>
-      <span class="hero-note">Free to try, no sign-up to start. Full lifetime access is $7.</span>
+      <div class="hero-cta-group">
+        <a href="https://virtueasy.com/pricing-tool/app" class="btn pink wide fit">
+          Try the pricing tool free
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <p class="note hero-note">Free to try, no sign-up to start. Full lifetime access is $7.</p>
+      </div>
     </div>
+  </section>
 
-    <div class="hero-stats">
+  <section class="band on-white hero-stats">
+    <div class="in">
       <div class="hero-stat">
         <div class="hero-stat-num">9<span>+</span></div>
         <div class="hero-stat-label">VA niches covered</div>
       </div>
-      <div class="stat-divider"></div>
       <div class="hero-stat">
         <div class="hero-stat-num">3<span>x</span></div>
         <div class="hero-stat-label">Pricing models built</div>
       </div>
-      <div class="stat-divider"></div>
       <div class="hero-stat">
         <div class="hero-stat-num">2<span>min</span></div>
         <div class="hero-stat-label">To your full rate card</div>
       </div>
     </div>
-  </div>
+  </section>
 
   <!-- PROBLEM -->
-  <div style="width:100%;overflow:hidden;max-height:280px;position:relative;">
+  <div class="pt-photo" style="width:100%;overflow:hidden;max-height:280px;position:relative;">
     <img decoding="async" src="/assets/photos/va-typing.jpg" alt="A virtual assistant typing on her laptop" width="960" height="640" style="width:100%;height:280px;object-fit:cover;object-position:center 45%;display:block">
     <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,0.05) 40%,rgba(10,10,10,0.55) 100%);"></div>
   </div>
 
-  <section class="problem-section">
-    <span class="section-tag">The problem</span>
-    <h2 class="section-title">Pricing yourself wrong<br>is costing you clients</h2>
-    <p class="section-body">Undercharging signals inexperience. Overcharging without a clear structure loses the deal. Both are fixable once you know your actual numbers.</p>
+  <section class="problem-section on-black">
+    <div class="in">
+      <span class="kick section-tag">The problem</span>
+      <h2 class="section-title">Pricing yourself wrong<br>is costing you clients</h2>
+      <p class="say section-body">Undercharging signals inexperience. Overcharging without a clear structure loses the deal. Both are fixable once you know your actual numbers.</p>
 
-    <div class="problem-grid">
-      <div class="problem-card">
-        <span class="problem-icon">💸</span>
-        <h3>Undercharging to stay competitive</h3>
-        <p>You set your rate low thinking it'll help you get hired faster. It doesn't. It just attracts clients who don't value the work.</p>
-      </div>
-      <div class="problem-card">
-        <span class="problem-icon">🤷</span>
-        <h3>Different number every proposal</h3>
-        <p>No consistent structure means you're guessing every time. Clients sense the uncertainty and it costs you the yes.</p>
-      </div>
-      <div class="problem-card">
-        <span class="problem-icon">📉</span>
-        <h3>No idea what packages should cost</h3>
-        <p>Hourly is one thing. But building retainer packages that actually make sense financially? Most VAs skip it entirely.</p>
+      <div class="problem-grid cards">
+        <div class="problem-card card dk">
+          <span class="problem-icon ib">💸</span>
+          <div>
+            <h3>Undercharging to stay competitive</h3>
+            <p>You set your rate low thinking it'll help you get hired faster. It doesn't. It just attracts clients who don't value the work.</p>
+          </div>
+        </div>
+        <div class="problem-card card dk">
+          <span class="problem-icon ib">🤷</span>
+          <div>
+            <h3>Different number every proposal</h3>
+            <p>No consistent structure means you're guessing every time. Clients sense the uncertainty and it costs you the yes.</p>
+          </div>
+        </div>
+        <div class="problem-card card dk">
+          <span class="problem-icon ib">📉</span>
+          <div>
+            <h3>No idea what packages should cost</h3>
+            <p>Hourly is one thing. But building retainer packages that actually make sense financially? Most VAs skip it entirely.</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- HOW IT WORKS -->
-  <section class="how-section">
-    <div class="how-header">
-      <div>
-        <span class="section-tag">How it works</span>
-        <h2 class="section-title">Five steps.<br>Your full rate card.</h2>
-        <p class="section-body">Answer a few questions about your niche and experience. The tool handles the math and gives you numbers you can actually use.</p>
-      </div>
-      <div class="output-mockup">
-        <div class="mockup-label">Your output looks like this</div>
-        <div class="mockup-rate">
-          <span class="mockup-dollar">$</span>
-          <span class="mockup-amount">45</span>
-          <span class="mockup-per">/hr</span>
+  <section class="how-section on-white">
+    <div class="in">
+      <div class="how-header">
+        <div>
+          <span class="kick section-tag">How it works</span>
+          <h2 class="section-title">Five steps.<br>Your full rate card.</h2>
+          <p class="say section-body">Answer a few questions about your niche and experience. The tool handles the math and gives you numbers you can actually use.</p>
         </div>
-        <div class="mockup-subtitle">Suggested for Social Media VAs with <strong>3-5 years experience</strong></div>
-        <div class="mockup-projections">
-          <div class="mockup-proj">
-            <div class="mockup-proj-label">Part-time</div>
-            <div class="mockup-proj-val">$1,800/mo</div>
+        <div class="output-mockup">
+          <div class="mockup-label">Your output looks like this</div>
+          <div class="mockup-rate">
+            <span class="mockup-dollar">$</span>
+            <span class="mockup-amount">45</span>
+            <span class="mockup-per">/hr</span>
           </div>
-          <div class="mockup-proj">
-            <div class="mockup-proj-label">Half-time</div>
-            <div class="mockup-proj-val">$3,600/mo</div>
+          <div class="mockup-subtitle">Suggested for Social Media VAs with <strong>3-5 years experience</strong></div>
+          <div class="mockup-projections">
+            <div class="mockup-proj">
+              <div class="mockup-proj-label">Part-time</div>
+              <div class="mockup-proj-val">$1,800/mo</div>
+            </div>
+            <div class="mockup-proj">
+              <div class="mockup-proj-label">Half-time</div>
+              <div class="mockup-proj-val">$3,600/mo</div>
+            </div>
+            <div class="mockup-proj">
+              <div class="mockup-proj-label">Full-time</div>
+              <div class="mockup-proj-val">$7,200/mo</div>
+            </div>
           </div>
-          <div class="mockup-proj">
-            <div class="mockup-proj-label">Full-time</div>
-            <div class="mockup-proj-val">$7,200/mo</div>
-          </div>
-        </div>
-        <div class="mockup-packages">
-          <div class="mockup-pkg">
-            <span class="mockup-pkg-name">Starter - 10 hrs/mo</span>
-            <span class="mockup-pkg-price">$450/mo</span>
-          </div>
-          <div class="mockup-pkg featured">
-            <span class="mockup-pkg-name">Growth - 20 hrs/mo</span>
-            <span class="mockup-pkg-price">$855/mo</span>
-          </div>
-          <div class="mockup-pkg">
-            <span class="mockup-pkg-name">Premium - 40 hrs/mo</span>
-            <span class="mockup-pkg-price">$1,620/mo</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="steps-list">
-      <div class="step-item">
-        <div class="step-line"></div>
-        <div class="step-left"><div class="step-num">01</div></div>
-        <div class="step-content">
-          <h3>Build your profile</h3>
-          <p>Choose your VA niche and experience level. The tool uses real market rate data for your specific specialty, not a one-size-fits-all average.</p>
-          <div class="step-detail">
-            <span class="step-chip">Executive/Admin</span>
-            <span class="step-chip">Social Media</span>
-            <span class="step-chip">Tech/Dev</span>
-            <span class="step-chip">Bookkeeping</span>
-            <span class="step-chip">+ 5 more</span>
+          <div class="mockup-packages">
+            <div class="mockup-pkg">
+              <span class="mockup-pkg-name">Starter - 10 hrs/mo</span>
+              <span class="mockup-pkg-price">$450/mo</span>
+            </div>
+            <div class="mockup-pkg featured">
+              <span class="mockup-pkg-name">Growth - 20 hrs/mo</span>
+              <span class="mockup-pkg-price">$855/mo</span>
+            </div>
+            <div class="mockup-pkg">
+              <span class="mockup-pkg-name">Premium - 40 hrs/mo</span>
+              <span class="mockup-pkg-price">$1,620/mo</span>
+            </div>
           </div>
         </div>
       </div>
 
-      <div class="step-item">
-        <div class="step-line"></div>
-        <div class="step-left"><div class="step-num">02</div></div>
-        <div class="step-content">
-          <h3>Select your services</h3>
-          <p>Pick from suggested services for your niche or add your own. This builds the foundation for your packages and gives clients a clear picture of what they're paying for.</p>
+      <div class="steps-list">
+        <div class="step-item">
+          <div class="step-num num">01</div>
+          <div class="step-content">
+            <h3>Build your profile</h3>
+            <p>Choose your VA niche and experience level. The tool uses real market rate data for your specific specialty, not a one-size-fits-all average.</p>
+            <div class="step-detail">
+              <span class="step-chip">Executive/Admin</span>
+              <span class="step-chip">Social Media</span>
+              <span class="step-chip">Tech/Dev</span>
+              <span class="step-chip">Bookkeeping</span>
+              <span class="step-chip">+ 5 more</span>
+            </div>
+          </div>
         </div>
-      </div>
 
-      <div class="step-item">
-        <div class="step-line"></div>
-        <div class="step-left"><div class="step-num">03</div></div>
-        <div class="step-content">
-          <h3>Choose your pricing model</h3>
-          <p>Hourly, retainer packages, per-project, or all three. You decide what works for how you want to work. Most VAs end up with a mix.</p>
+        <div class="step-item">
+          <div class="step-num num">02</div>
+          <div class="step-content">
+            <h3>Select your services</h3>
+            <p>Pick from suggested services for your niche or add your own. This builds the foundation for your packages and gives clients a clear picture of what they're paying for.</p>
+          </div>
         </div>
-      </div>
 
-      <div class="step-item">
-        <div class="step-line"></div>
-        <div class="step-left"><div class="step-num">04</div></div>
-        <div class="step-content">
-          <h3>Fine-tune the numbers</h3>
-          <p>See your suggested rate based on your profile. Adjust it with a slider, set package hours and discounts, or add specific project types with complexity pricing built in.</p>
+        <div class="step-item">
+          <div class="step-num num">03</div>
+          <div class="step-content">
+            <h3>Choose your pricing model</h3>
+            <p>Hourly, retainer packages, per-project, or all three. You decide what works for how you want to work. Most VAs end up with a mix.</p>
+          </div>
         </div>
-      </div>
 
-      <div class="step-item">
-        <div class="step-left"><div class="step-num">05</div></div>
-        <div class="step-content">
-          <h3>Get your full pricing summary</h3>
-          <p>A complete rate card with your hourly rate, monthly income projections, all three package tiers with pricing, and a breakdown of exactly how many clients you need to hit your income goal.</p>
+        <div class="step-item">
+          <div class="step-num num">04</div>
+          <div class="step-content">
+            <h3>Fine-tune the numbers</h3>
+            <p>See your suggested rate based on your profile. Adjust it with a slider, set package hours and discounts, or add specific project types with complexity pricing built in.</p>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num num">05</div>
+          <div class="step-content">
+            <h3>Get your full pricing summary</h3>
+            <p>A complete rate card with your hourly rate, monthly income projections, all three package tiers with pricing, and a breakdown of exactly how many clients you need to hit your income goal.</p>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- WHAT YOU GET -->
-  <section class="output-section">
-    <span class="section-tag">What you leave with</span>
-    <h2 class="section-title">Not a ballpark.<br>An actual rate card.</h2>
-    <p class="section-body">Everything the tool outputs is based on your inputs, not generic averages. Save it, screenshot it, use it in your next proposal today.</p>
+  <section class="output-section on-black">
+    <div class="in">
+      <span class="kick section-tag">What you leave with</span>
+      <h2 class="section-title">Not a ballpark.<br>An actual rate card.</h2>
+      <p class="say section-body">Everything the tool outputs is based on your inputs, not generic averages. Save it, screenshot it, use it in your next proposal today.</p>
 
-    <div class="output-grid">
-      <div class="output-card">
-        <div class="output-card-num">01</div>
-        <h3>Your exact hourly rate</h3>
-        <p>Calculated from your niche's market baseline, adjusted for your experience level. You'll also see the suggested rate so you know where you land relative to the market.</p>
-      </div>
-      <div class="output-card">
-        <div class="output-card-num">02</div>
-        <h3>Monthly income projections</h3>
-        <p>Part-time, half-time, and full-time estimates based on your rate. Gives you a realistic picture of what this business can actually pay you.</p>
-      </div>
-      <div class="output-card">
-        <div class="output-card-num">03</div>
-        <h3>Three retainer packages</h3>
-        <p>Starter, Growth, and Premium tiers with auto-calculated prices, hours per month, and your selected services listed in each. Ready to drop into a proposal.</p>
-      </div>
-      <div class="output-card">
-        <div class="output-card-num">04</div>
-        <h3>Per-project pricing</h3>
-        <p>Add specific project types with simple, standard, or complex pricing built in. No more quoting a number and hoping it was right.</p>
+      <div class="output-grid cards">
+        <div class="output-card card dk">
+          <div class="output-card-num">01</div>
+          <h3>Your exact hourly rate</h3>
+          <p>Calculated from your niche's market baseline, adjusted for your experience level. You'll also see the suggested rate so you know where you land relative to the market.</p>
+        </div>
+        <div class="output-card card dk">
+          <div class="output-card-num">02</div>
+          <h3>Monthly income projections</h3>
+          <p>Part-time, half-time, and full-time estimates based on your rate. Gives you a realistic picture of what this business can actually pay you.</p>
+        </div>
+        <div class="output-card card dk">
+          <div class="output-card-num">03</div>
+          <h3>Three retainer packages</h3>
+          <p>Starter, Growth, and Premium tiers with auto-calculated prices, hours per month, and your selected services listed in each. Ready to drop into a proposal.</p>
+        </div>
+        <div class="output-card card dk">
+          <div class="output-card-num">04</div>
+          <h3>Per-project pricing</h3>
+          <p>Add specific project types with simple, standard, or complex pricing built in. No more quoting a number and hoping it was right.</p>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- CTA -->
-  <div class="cta-section">
-    <div class="cta-inner">
-      <span class="section-tag">Free preview. $7 lifetime upgrade.</span>
+  <section class="cta-section on-white">
+    <div class="in">
+      <span class="kick section-tag">Free preview. $7 lifetime upgrade.</span>
       <h2 class="section-title">Know your number<br>before your next call</h2>
-      <p class="section-body">Try the calculator free in about 2 minutes. Upgrade once for $7 to keep lifetime access to your complete saved rate card.</p>
-      <a href="https://virtueasy.com/pricing-tool/app" class="btn-primary">
+      <p class="say section-body">Try the calculator free in about 2 minutes. Upgrade once for $7 to keep lifetime access to your complete saved rate card.</p>
+      <a href="https://virtueasy.com/pricing-tool/app" class="btn dark wide fit">
         Try my rate card free
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
           <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </a>
-      <p class="cta-sub">Free to try, no sign-up to start. Lifetime access is a one-time $7 upgrade.</p>
+      <p class="note cta-sub">Free to try, no sign-up to start. Lifetime access is a one-time $7 upgrade.</p>
     </div>
-  </div>
+  </section>
+
+  </main>
 
   <!-- FOOTER -->
   <footer class="vfoot">
@@ -1038,7 +429,7 @@
 
   <script>
     // Year
-    document.getElementById('footer-year').textContent = new Date().getFullYear();
+    (function(){var fy=document.getElementById('footer-year');if(fy)fy.textContent=new Date().getFullYear();})();
 
     // Mobile menu toggle
     (function() {

@@ -34,263 +34,75 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
   <style>
-    /* ── BUILDER LAYOUT ── */
-    .builder-main {
-      padding: 3.5rem 2rem 6rem;
-    }
-    .builder-inner {
-      max-width: 640px;
-      margin: 0 auto;
-    }
-    .builder-header {
-      text-align: center;
-      margin-bottom: 2.5rem;
-    }
-    .builder-header h1 {
-      font-size: clamp(2.5rem, 7vw, 4.5rem);
-      line-height: 0.95;
-      margin: 0.5rem 0 1rem;
-    }
-    .builder-sub {
-      font-size: 0.95rem;
-      color: var(--muted);
-    }
+    /* Portfolio builder in the /start system (2026-11-30). Shared parts live in /assets/css/ve-tools.css.
+       The portfolio card itself (the downloaded PNG) keeps its original look, below. */
+    .pb .builder-header{text-align:left}
+    .pb .builder-header .label{margin:0 0 16px}
+    .pb .builder-sub{font-size:1.0625rem;line-height:1.45;color:rgba(248,248,248,0.86);margin:0;max-width:34em}
+    .pb .builder-tool{padding-top:28px}
 
-    /* ── PROGRESS INDICATOR ── */
-    .progress-wrapper {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 3rem;
-    }
-    .progress-step {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.45rem;
-    }
-    .step-circle {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1rem;
-      border: 2px solid;
-      transition: all 0.25s ease;
-      user-select: none;
-    }
-    .step-circle.completed {
-      background: var(--pink);
-      border-color: var(--pink);
-      color: #fff;
-      cursor: pointer;
-    }
-    .step-circle.completed:hover {
-      background: var(--pink-dark);
-      border-color: var(--pink-dark);
-    }
-    .step-circle.current {
-      background: var(--pink);
-      border-color: var(--pink);
-      color: #fff;
-      box-shadow: 0 0 0 4px rgba(255,31,122,0.2);
-      cursor: default;
-    }
-    .step-circle.upcoming {
-      background: transparent;
-      border-color: rgba(255,255,255,0.18);
-      color: var(--muted);
-      cursor: default;
-    }
-    .step-label {
-      font-size: 0.62rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--muted);
-      transition: color 0.2s;
-    }
-    .step-label.active { color: var(--white); }
-    .progress-connector {
-      width: 72px;
-      height: 2px;
-      background: rgba(255,255,255,0.1);
-      margin-bottom: 1.3rem;
-      flex-shrink: 0;
-      transition: background 0.3s;
-    }
-    .progress-connector.done { background: var(--pink); }
+    /* progress */
+    .pb .progress-wrapper{display:flex;align-items:center;justify-content:center;margin:0 0 26px}
+    .pb .progress-step{display:flex;flex-direction:column;align-items:center;gap:6px}
+    .pb .step-circle{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:1.15rem;line-height:1;padding-top:2px;border:2px solid;transition:all .25s ease;user-select:none}
+    .pb .step-circle.completed{background:var(--ink);border-color:var(--ink);color:var(--paper);cursor:pointer}
+    .pb .step-circle.current{background:var(--pink);border-color:var(--pink);color:var(--ink);box-shadow:0 0 0 4px rgba(255,31,122,0.2);cursor:default}
+    .pb .step-circle.upcoming{background:#fff;border-color:#CFCFCF;color:var(--mute);cursor:default}
+    @media(hover:hover){.pb .step-circle.completed:hover{background:var(--pink);border-color:var(--pink);color:var(--ink)}}
+    .pb .step-label{font-size:0.75rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--mute)}
+    .pb .step-label.active{color:var(--ink)}
+    .pb .progress-connector{width:64px;height:2px;background:#D6D6D6;margin-bottom:22px;flex-shrink:0;transition:background .3s}
+    .pb .progress-connector.done{background:var(--ink)}
 
-    /* ── STEP CONTAINER ── */
-    #step-container {
-      transition: opacity 0.2s ease, transform 0.2s ease;
-    }
-    .step-eyebrow {
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--pink);
-      margin-bottom: 0.35rem;
-    }
-    .step-title {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.9rem;
-      letter-spacing: 0.03em;
-      margin-bottom: 1.75rem;
-    }
+    /* step panel */
+    .pb #step-container{transition:opacity .2s ease,transform .2s ease}
+    .pb .step-panel{background:#fff;border:1px solid var(--line);border-radius:var(--r-l);padding:20px 16px}
+    .pb .step-eyebrow{font-size:0.75rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--pink-ink);margin-bottom:6px}
+    .pb .step-title{font-family:var(--display);font-weight:400;font-size:2.25rem;line-height:1;letter-spacing:0.02em;color:var(--ink);margin-bottom:20px}
 
-    /* ── FORM ELEMENTS ── */
-    .field-group { margin-bottom: 1.5rem; }
-    .field-label {
-      display: block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: var(--white);
-      margin-bottom: 0.5rem;
-    }
-    .field-hint {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-bottom: 0.5rem;
-      line-height: 1.5;
-    }
-    .field-input,
-    .field-select,
-    .field-textarea {
-      width: 100%;
-      background: #1a1a1a;
-      border: 1px solid rgba(255,255,255,0.1);
-      color: var(--white);
-      font-family: 'Barlow', sans-serif;
-      font-size: 0.95rem;
-      padding: 0.75rem 1rem;
-      border-radius: 4px;
-      outline: none;
-      transition: border-color 0.2s;
-      appearance: none;
-      -webkit-appearance: none;
-    }
-    .field-input:focus,
-    .field-select:focus,
-    .field-textarea:focus {
-      border-color: rgba(255,31,122,0.45);
-    }
-    .field-textarea {
-      resize: vertical;
-      line-height: 1.65;
-    }
-    .field-select {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23999' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 12px center;
-      background-color: #1a1a1a;
-      padding-right: 2.5rem;
-      cursor: pointer;
-    }
-    .field-select option { background: #1a1a1a; color: var(--white); }
-    .field-error {
-      display: none;
-      font-size: 0.74rem;
-      color: var(--pink);
-      font-weight: 600;
-      margin-top: 0.4rem;
-    }
-    .field-error.visible { display: block; }
+    /* fields */
+    .pb .field-group{margin-bottom:18px}
+    .pb .field-label{display:block;font-size:0.8125rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink);margin-bottom:8px}
+    .pb .field-hint{font-size:0.875rem;line-height:1.45;color:var(--mute);margin-bottom:8px}
+    .pb .field-input,.pb .field-select,.pb .field-textarea{appearance:none;-webkit-appearance:none}
+    .pb .field-textarea{resize:vertical;line-height:1.55}
+    .pb .field-select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%230A0A0A' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center;padding-right:40px;cursor:pointer}
+    .pb .field-select option{background:#fff;color:var(--ink)}
+    .pb .field-error{display:none;font-size:0.875rem;font-weight:600;color:var(--pink-ink);margin-top:6px}
+    .pb .field-error.visible{display:block}
+    .pb .dropdown-row{display:grid;grid-template-columns:1fr;gap:0;margin-bottom:0}
 
-    /* ── DROPDOWN ROW ── */
-    .dropdown-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.5rem;
-      margin-bottom: 0.25rem;
-    }
+    /* spec client brief */
+    .pb .brief-zone{min-height:0}
+    .pb .brief-card{background:var(--ink);color:var(--paper);border-radius:var(--r-l);padding:18px 16px;margin-top:6px;opacity:0;transform:translateY(14px);transition:opacity .4s ease,transform .4s ease;box-shadow:0 22px 44px -24px rgba(255,31,122,0.55)}
+    .pb .brief-card.visible{opacity:1;transform:translateY(0)}
+    .pb .brief-card-label{font-size:0.75rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--pink);margin-bottom:10px}
+    .pb .brief-text{font-size:1rem;line-height:1.6;color:var(--paper);margin-bottom:10px}
+    .pb .brief-note{font-size:0.875rem;color:var(--mute-d);font-style:italic}
 
-    /* ── BRIEF CARD ── */
-    .brief-zone { min-height: 0; }
-    .brief-card {
-      background: #141214;
-      border-left: 3px solid var(--pink);
-      border-radius: 0 4px 4px 0;
-      padding: 1.5rem 1.75rem;
-      margin-top: 1.75rem;
-      opacity: 0;
-      transform: translateY(14px);
-      transition: opacity 0.4s ease, transform 0.4s ease;
-    }
-    .brief-card.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    .brief-card-label {
-      font-size: 0.6rem;
-      font-weight: 700;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--pink);
-      margin-bottom: 0.75rem;
-    }
-    .brief-text {
-      font-size: 0.93rem;
-      color: var(--white);
-      line-height: 1.75;
-      margin-bottom: 1rem;
-    }
-    .brief-note {
-      font-size: 0.78rem;
-      color: var(--muted);
-      font-style: italic;
-    }
+    /* upload */
+    .pb .file-upload-area{position:relative;border:2px dashed #BDBDBD;border-radius:var(--r-m);padding:18px 16px;text-align:center;cursor:pointer;background:var(--paper);transition:border-color .2s}
+    @media(hover:hover){.pb .file-upload-area:hover{border-color:var(--ink)}}
+    .pb .file-upload-area input[type="file"]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+    .pb .file-upload-icon{font-size:1.4rem;margin-bottom:4px}
+    .pb .file-upload-text{font-size:0.9375rem;font-weight:600;color:var(--ink)}
+    .pb .img-preview{margin-top:12px}
+    .pb .img-preview img{max-width:100%;max-height:200px;border-radius:var(--r-s);border:1px solid var(--line);display:block;margin:0 auto}
+    .pb .file-name-display{font-size:0.875rem;color:var(--ok);margin-top:6px;font-weight:700}
 
-    /* ── FILE UPLOAD ── */
-    .file-upload-area {
-      border: 1px dashed rgba(255,255,255,0.18);
-      border-radius: 4px;
-      padding: 1.25rem 1.5rem;
-      text-align: center;
-      cursor: pointer;
-      transition: border-color 0.2s;
-      position: relative;
-    }
-    .file-upload-area:hover { border-color: rgba(255,31,122,0.4); }
-    .file-upload-area input[type="file"] {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      cursor: pointer;
-      width: 100%;
-      height: 100%;
-    }
-    .file-upload-icon { font-size: 1.25rem; margin-bottom: 0.3rem; }
-    .file-upload-text { font-size: 0.8rem; color: var(--muted); }
-    .img-preview { margin-top: 1rem; }
-    .img-preview img {
-      max-width: 100%;
-      max-height: 200px;
-      border-radius: 4px;
-      border: 1px solid rgba(255,255,255,0.1);
-      display: block;
-      margin: 0 auto;
-    }
-    .file-name-display {
-      font-size: 0.75rem;
-      color: var(--pink);
-      margin-top: 0.5rem;
-      font-weight: 600;
-    }
+    /* actions */
+    .pb .step-actions{display:flex;gap:10px;margin-top:24px;align-items:center;flex-wrap:wrap}
+    .pb .step-actions .btn-ghost{min-height:44px;padding:0 4px;color:var(--ink);font-size:0.9375rem;text-decoration:underline;text-underline-offset:4px}
+    .pb .step3-intro{margin-bottom:18px;padding:14px 16px;background:var(--ok-bg);border-radius:var(--r-m);font-size:0.9375rem;line-height:1.5;color:var(--ink)}
 
-    /* ── STEP ACTIONS ── */
-    .step-actions {
-      display: flex;
-      gap: 1rem;
-      margin-top: 2.5rem;
-      align-items: center;
-      flex-wrap: wrap;
+    @media(max-width:600px){
+      .pb .progress-connector{width:40px}
+      .pb .step-actions{flex-direction:column-reverse;align-items:stretch}
+      .pb .step-actions .btn{text-align:center;justify-content:center;width:100%;margin-left:0!important}
+    }
+    @media(min-width:600px){
+      .pb .dropdown-row{grid-template-columns:1fr 1fr;gap:16px}
+      .pb .step-panel{padding:26px 24px}
     }
 
     /* ── PORTFOLIO CARD ── */
@@ -397,17 +209,6 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
     }
     .card-watermark span { color: #FF1F7A; }
 
-    /* ── STEP 3 HEADER ── */
-    .step3-intro {
-      margin-bottom: 2rem;
-      padding: 1.25rem 1.5rem;
-      background: rgba(255,31,122,0.06);
-      border: 1px solid rgba(255,31,122,0.15);
-      border-radius: 4px;
-      font-size: 0.85rem;
-      color: rgba(248,248,248,0.75);
-      line-height: 1.6;
-    }
 
     /* ── PRINT STYLES ── */
     @media print {
@@ -430,16 +231,6 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
         background: #eee !important;
         border-color: #ccc !important;
       }
-    }
-
-    /* ── RESPONSIVE ── */
-    @media (max-width: 600px) {
-      .dropdown-row { grid-template-columns: 1fr; }
-      .progress-connector { width: 40px; }
-      .step-label { font-size: 0.56rem; }
-      .builder-main { padding: 2.5rem 1.25rem 5rem; }
-      .step-actions { flex-direction: column-reverse; align-items: stretch; }
-      .step-actions .btn { text-align: center; justify-content: center; }
     }
   </style>
 <script>(function(w,r){w._rwq=r;w[r]=w[r]||function(){(w[r].q=w[r].q||[]).push(arguments)}})(window,'rewardful');</script>
@@ -513,6 +304,7 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
   }
 }
 </script>
+<link rel="stylesheet" href="/assets/css/ve-tools.css">
 <link rel="stylesheet" href="/assets/css/ve-shell.css">
 </head>
 <body>
@@ -529,19 +321,21 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
   </div>
 </header>
 
-<main class="builder-main">
-  <div class="builder-inner">
-
-    <div class="builder-header">
-      <span class="label">Free Tool</span>
+<main class="builder-main vt pb">
+  <section class="hero on-black">
+    <div class="in builder-header">
+      <span class="label kick pill">Free Tool</span>
       <h1>The VA Portfolio Builder</h1>
       <p class="builder-sub">Pick a pretend client. Do the work. Download the proof.</p>
     </div>
+  </section>
 
-    <div id="progress-zone"></div>
-    <div id="step-container" style="opacity:0"></div>
-
-  </div>
+  <section class="builder-tool on-white">
+    <div class="in builder-inner">
+      <div id="progress-zone"></div>
+      <div id="step-container" style="opacity:0"></div>
+    </div>
+  </section>
 </main>
 
 <footer class="vfoot">
@@ -1266,7 +1060,7 @@ function render(animate) {
 //  INIT
 // ─────────────────────────────────────────────
 
-document.getElementById('footer-year').textContent = new Date().getFullYear();
+(function(){var fy=document.getElementById('footer-year');if(fy)fy.textContent=new Date().getFullYear();})();
 
 // Initial render with fade-in
 render(false);
