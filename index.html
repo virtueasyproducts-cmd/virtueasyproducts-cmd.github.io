@@ -404,6 +404,16 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
     .vera img{width:92px;height:92px;border-radius:50%;flex-shrink:0;display:block}
     .vera .say{position:relative;background:var(--paper);color:var(--ink);border-radius:16px 16px 16px 4px;padding:10px 13px;font-size:0.9375rem;font-weight:600;line-height:1.35;margin-bottom:14px;max-width:16em}
     @media(min-width:700px){.vera img{width:120px;height:120px}}
+    /* Vera moves: a slow float and a blink every few seconds */
+    .vera .face{position:relative;display:block;flex-shrink:0;border-radius:50%;overflow:hidden;animation:vfloat 3.2s ease-in-out infinite}
+    .vera .face img{margin:0}
+    .vera .lid{position:absolute;background:#FA286E;border-bottom:2px solid #0A0A0A;border-radius:0 0 50% 50%;transform-origin:50% 0;transform:scaleY(0);animation:vblink 4.6s infinite}
+    .vera .lid.l{left:31.5%;top:44%;width:14.2%;height:15.4%}
+    .vera .lid.r{left:50.8%;top:45%;width:15.2%;height:14.4%}
+    @keyframes vfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+    @keyframes vblink{0%,90%,100%{transform:scaleY(0)}93%,95%{transform:scaleY(1)}}
+    @media(prefers-reduced-motion:reduce){.vera .face,.vera .lid{animation:none}}
+    .vera.shut .lid{animation:none;transform:scaleY(1)}
   </style>
 </head>
 <body>
@@ -443,7 +453,7 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
       <p class="kick"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>For virtual assistants</p>
       <h1><span>Land your</span> <span><em class="mark">first<svg class="mk" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8C20 3 38 10 55 6S88 4 98 7" pathLength="1" vector-effect="non-scaling-stroke"/></svg></em> VA client,</span> <span>faster.</span></h1>
       <p class="lede">Four free tools, a live VA job board and two small kits. Start with the free tools, all four in one email.</p>
-      <div class="vera"><img src="/assets/vera.jpg" alt="Vera, the Virtueasy guide" width="120" height="120"><p class="say">Drop your email. I'll send you all four.</p></div>
+      <div class="vera"><span class="face"><img src="/assets/vera.jpg" alt="Vera, the Virtueasy guide" width="120" height="120"><i class="lid l" aria-hidden="true"></i><i class="lid r" aria-hidden="true"></i></span><p class="say">Drop your email. I'll send you all four.</p></div>
       <div class="mail mail-hero">
       <div id="mail-wrap">
         <div class="f">
