@@ -569,6 +569,7 @@
   <script>
   (function(){
     function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+    function ic(n){return '<svg class="ic" aria-hidden="true"><use href="#i-'+n+'"/></svg>'}
     /* Email box: the same MailerLite form and the same signup events the Start Here page has always used. */
     var ML_START_URL="https://assets.mailerlite.com/jsonp/2199748/forms/185198994698273934/subscribe";
     var mIn=document.getElementById("mail-in"), mGo=document.getElementById("mail-go"), mErr=document.getElementById("mail-err"),
