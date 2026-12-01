@@ -1,0 +1,45 @@
+/* Virtueasy shell: the header and footer from /start, shared by every public page (2026-11-30).
+   Namespaced (.vbar, .vfoot) and reset hard, because older pages style bare nav, footer and a. */
+:root{
+  --ve-pink:#FF1F7A;--ve-ink:#0A0A0A;--ve-paper:#F8F8F8;
+  --ve-line-d:rgba(248,248,248,0.16);--ve-mute-d:#B4B4B4;
+  --ve-display:'Bebas Neue',Impact,sans-serif;--ve-body:'Barlow',system-ui,sans-serif;
+}
+
+/* header */
+header.vbar{position:sticky;top:0;z-index:1000;display:block;height:auto;margin:0;
+  background:rgba(10,10,10,0.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border:0;border-bottom:1px solid var(--ve-line-d);padding:0 12px 0 16px;font-family:var(--ve-body)}
+header.vbar .vin{max-width:720px;height:56px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:4px}
+header.vbar a{text-decoration:none}
+header.vbar .vlogo{display:flex;align-items:center;min-height:44px;font-family:var(--ve-display);font-size:1.4rem;letter-spacing:0.05em;line-height:1;color:var(--ve-paper);background:none;padding:0}
+header.vbar .vlogo span{color:var(--ve-pink)}
+header.vbar nav{position:static;display:flex;align-items:center;justify-content:flex-end;gap:0;height:auto;margin:0;padding:0;background:none;border:0;
+  -webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;width:auto;z-index:auto}
+header.vbar nav a{display:flex;align-items:center;justify-content:center;min-width:44px;height:56px;padding:0 7px;margin:0;
+  font-family:var(--ve-body);font-size:0.9rem;font-weight:600;letter-spacing:0;text-transform:none;color:rgba(248,248,248,0.86);
+  background:none;border:0;white-space:nowrap;transition:color .15s}
+header.vbar nav a.vgo{position:relative;height:36px;margin:0 0 0 5px;padding:0 10px;border:1.5px solid var(--ve-pink);border-radius:999px;
+  color:var(--ve-paper);font-size:0.75rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase}
+header.vbar nav a.vgo::after{content:"";position:absolute;inset:-10px -4px}
+header.vbar nav a[aria-current="page"]:not(.vgo){color:#fff;box-shadow:inset 0 -2px 0 var(--ve-pink)}
+@media(hover:hover){header.vbar nav a:hover{color:#fff}header.vbar nav a.vgo:hover{background:rgba(255,31,122,0.16)}}
+@media(max-width:374px){header.vbar{padding:0 10px 0 12px}header.vbar .vlogo{font-size:1.2rem}
+  header.vbar nav a{font-size:0.84rem;padding:0 5px}header.vbar nav a.vgo{padding:0 8px;margin:0 0 0 3px;letter-spacing:0.04em}}
+@media(max-width:339px){header.vbar nav a.vgo{display:none}}
+
+/* footer */
+footer.vfoot{display:block;margin:0;padding:30px 20px 34px;background:var(--ve-ink);color:var(--ve-paper);border:0;border-top:1px solid var(--ve-line-d);
+  font-family:var(--ve-body);text-align:left}
+footer.vfoot .vin{max-width:720px;margin:0 auto}
+footer.vfoot a{text-decoration:none;color:inherit;background:none}
+footer.vfoot .vlogo{display:inline-flex;align-items:center;min-height:44px;margin-bottom:6px;font-family:var(--ve-display);font-size:1.4rem;letter-spacing:0.05em;line-height:1}
+footer.vfoot .vlogo span{color:var(--ve-pink)}
+footer.vfoot .vsocial{display:flex;flex-wrap:wrap;gap:0 18px;margin:6px 0 4px;padding:0}
+footer.vfoot .vsocial a,footer.vfoot ul a{display:flex;align-items:center;min-height:44px;font-size:0.9375rem;color:rgba(248,248,248,0.86)}
+footer.vfoot ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 16px;margin:0 0 4px;padding:0}
+footer.vfoot li{margin:0;padding:0;border:0}
+footer.vfoot p{margin:0;font-size:0.8125rem;line-height:1.5;color:var(--ve-mute-d)}
+footer.vfoot p a{display:inline-block;padding:14px 0;text-decoration:underline;text-underline-offset:3px}
+@media(hover:hover){footer.vfoot ul a:hover,footer.vfoot .vsocial a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}}
+@media(min-width:700px){footer.vfoot ul{display:flex;flex-wrap:wrap;gap:0 22px}}

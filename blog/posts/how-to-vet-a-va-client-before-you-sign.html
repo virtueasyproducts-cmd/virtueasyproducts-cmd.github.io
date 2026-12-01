@@ -211,26 +211,21 @@ article a:hover { text-decoration: underline; }
   </script>
 
 <script src="/assets/js/track.js" defer></script>
+<link rel="stylesheet" href="/assets/css/ve-shell.css">
 </head>
 <body>
 
-  <nav class="site-nav" role="navigation" aria-label="Main navigation">
-    <a class="nav-logo" href="/">
-      <img src="/assets/virtueasy-logo.png" alt="Virtueasy" width="140" height="32" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
-      <span class="nav-logo-text">VIRTUEASY</span>
-    </a>
-    <button class="nav-toggle" aria-label="Toggle menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">
-      <span></span><span></span><span></span>
-    </button>
-    <ul class="nav-links">
-      <li><a href="/">Home</a></li>
-      <li><a href="/resources/">Resources</a></li>
-      <li><a href="/blog/" class="active">Blog</a></li>
-      <li><a href="/va-job-board">Job Board</a></li>
-      <li><a href="https://www.facebook.com/groups/974455928445420" target="_blank" rel="noopener" class="nav-community"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="vertical-align:-2px;margin-right:4px"><path d="M24 12.073C24 5.404 18.627 0 12 0S0 5.404 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.313 0 2.686.235 2.686.235v2.97h-1.513c-1.491 0-1.956.93-1.956 1.885v2.27h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg>Community</a></li>
-      <li class="nav-cta"><a href="/start/">Start Here</a></li>
-    </ul>
-  </nav>
+  <header class="vbar">
+  <div class="vin">
+    <a class="vlogo" href="/" aria-label="Virtueasy home">VIRTU<span>EASY</span></a>
+    <nav aria-label="Main">
+      <a href="/va-job-board">Jobs</a>
+      <a href="/resources/">Free tools</a>
+      <a href="/blog/" aria-current="page">Blog</a>
+      <a class="vgo" href="/start/">Start here</a>
+    </nav>
+  </div>
+</header>
 
 <div class="post-hero">
   <span class="post-tag">Discovery Calls</span>
@@ -391,45 +386,26 @@ article a:hover { text-decoration: underline; }
 </script>
 <script defer src="https://groot.mailerlite.com/js/w/webforms.min.js?v95037e5bac78f29ed026832ca21a7c7b" type="text/javascript"></script>
 <script>fetch("https://assets.mailerlite.com/jsonp/2199748/forms/185198994698273934/takel").catch(function(){});</script>
-<footer class="site-footer" role="contentinfo">
-  <div class="footer-inner">
-    <div class="footer-top">
-      <div class="footer-brand-wrap">
-        <div class="footer-brand">VIRTUEASY</div>
-        <p class="footer-tagline">Everything you need to build your VA business.</p>
-      </div>
-      <nav class="footer-nav">
-        <div class="footer-nav-col">
-          <h4>Hub</h4>
-          <ul>
-            <li><a href="/">Home</a></li>
-            <li><a href="/resources/">Resources</a></li>
-            <li><a href="/blog/">Blog</a></li>
-          </ul>
-        </div>
-        <div class="footer-nav-col">
-          <h4>Tools</h4>
-          <ul>
-            <li><a href="/starterkit/">VA Starter Kit &#x2197;</a></li>
-            <li><a href="/pricing-tool/">Pricing Tool</a></li>
-            <li><a href="/get-hired-kit/">Get Hired Kit</a></li>
-          </ul>
-        </div>
-        <div class="footer-nav-col">
-          <h4>Legal</h4>
-          <ul>
-            <li><a href="/privacy-policy">Privacy Policy</a></li>
-            <li><a href="/affiliate-terms">Affiliate Terms</a></li>
-          </ul>
-        </div>
-      </nav>
+<footer class="vfoot">
+  <div class="vin">
+    <a class="vlogo" href="/" aria-label="Virtueasy home">VIRTU<span>EASY</span></a>
+    <div class="vsocial">
+      <a href="https://www.instagram.com/itsvirtueasy" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/virtueasy/" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.tiktok.com/@itsvirtueasy" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://www.youtube.com/@itsvirtueasy" target="_blank" rel="noopener">YouTube</a>
     </div>
-    <div class="footer-bottom">
-      <p class="footer-copy">
-        &copy; <span id="footer-year"></span> Virtueasy.
-        Owned and operated by <a href="https://messickmarketing.com" target="_blank" rel="noopener" style="color: var(--white); text-decoration: underline;">Messick Marketing</a>.
-      </p>
-    </div>
+    <ul>
+      <li><a href="/start/">Start here</a></li>
+      <li><a href="/va-job-board">Job board</a></li>
+      <li><a href="/blog/">Blog</a></li>
+      <li><a href="/resources/">Resources</a></li>
+      <li><a href="https://www.facebook.com/groups/974455928445420" target="_blank" rel="noopener">Community</a></li>
+      <li><a href="/privacy-policy">Privacy Policy</a></li>
+      <li><a href="/terms-of-sale">Terms of Sale</a></li>
+      <li><a href="/affiliate-terms">Affiliate Terms</a></li>
+    </ul>
+    <p>&copy; 2026 Virtueasy. Owned and operated by <a href="https://messickmarketing.com" target="_blank" rel="noopener">Messick Marketing</a>.</p>
   </div>
 </footer>
 

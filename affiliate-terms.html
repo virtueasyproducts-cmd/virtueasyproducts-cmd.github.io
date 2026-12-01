@@ -85,13 +85,21 @@ footer a { color: var(--white); text-decoration: none; }
   }
 }
 </script>
+<link rel="stylesheet" href="/assets/css/ve-shell.css">
 </head>
 <body>
 
-<nav role="navigation">
-  <a class="nav-logo" href="/">VIRTUEASY</a>
-  <a class="nav-back" href="/affiliate/">← Affiliate Program</a>
-</nav>
+<header class="vbar">
+  <div class="vin">
+    <a class="vlogo" href="/" aria-label="Virtueasy home">VIRTU<span>EASY</span></a>
+    <nav aria-label="Main">
+      <a href="/va-job-board">Jobs</a>
+      <a href="/resources/">Free tools</a>
+      <a href="/blog/">Blog</a>
+      <a class="vgo" href="/start/">Start here</a>
+    </nav>
+  </div>
+</header>
 
 <div class="doc">
   <span class="doc-tag">Legal</span>
@@ -162,8 +170,27 @@ footer a { color: var(--white); text-decoration: none; }
   <p>Questions about the affiliate program or these Terms? Email <a href="mailto:virtueasyproducts@gmail.com">virtueasyproducts@gmail.com</a>.</p>
 </div>
 
-<footer>
-  <p>&copy; <span id="yr"></span> Virtueasy - operated by <a href="https://messickmarketing.com" target="_blank" rel="noopener">Messick Marketing</a> &nbsp;·&nbsp; <a href="/privacy-policy">Privacy Policy</a> &nbsp;·&nbsp; <a href="/affiliate/">Affiliate Program</a></p>
+<footer class="vfoot">
+  <div class="vin">
+    <a class="vlogo" href="/" aria-label="Virtueasy home">VIRTU<span>EASY</span></a>
+    <div class="vsocial">
+      <a href="https://www.instagram.com/itsvirtueasy" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/virtueasy/" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.tiktok.com/@itsvirtueasy" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://www.youtube.com/@itsvirtueasy" target="_blank" rel="noopener">YouTube</a>
+    </div>
+    <ul>
+      <li><a href="/start/">Start here</a></li>
+      <li><a href="/va-job-board">Job board</a></li>
+      <li><a href="/blog/">Blog</a></li>
+      <li><a href="/resources/">Resources</a></li>
+      <li><a href="https://www.facebook.com/groups/974455928445420" target="_blank" rel="noopener">Community</a></li>
+      <li><a href="/privacy-policy">Privacy Policy</a></li>
+      <li><a href="/terms-of-sale">Terms of Sale</a></li>
+      <li><a href="/affiliate-terms">Affiliate Terms</a></li>
+    </ul>
+    <p>&copy; 2026 Virtueasy. Owned and operated by <a href="https://messickmarketing.com" target="_blank" rel="noopener">Messick Marketing</a>.</p>
+  </div>
 </footer>
 <script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
 </body>
