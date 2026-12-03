@@ -69,6 +69,15 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
 .dec-lock-cta a{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;padding:8px 18px;border-radius:var(--r-m);background:var(--pink);color:var(--ink);font-weight:700;font-size:1rem;line-height:1.15;letter-spacing:0.06em;text-transform:uppercase;transition:background-color .15s,box-shadow .15s}
 .dec-lock-cta small{display:block;margin-top:10px;font-size:0.875rem;line-height:1.4;color:var(--mute-d)}
 @media(hover:hover){.dec-lock-cta a:hover{background:var(--pink-hi);box-shadow:0 8px 22px -10px rgba(255,31,122,0.8)}}
+.dec-share .row{display:grid;gap:10px;margin-top:12px}
+.dec-share button{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;padding:8px 16px;border-radius:var(--r-m);border:1.5px solid var(--paper);background:transparent;color:var(--paper);font-family:var(--body);font-weight:700;font-size:0.9375rem;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer}
+.dec-share button.solid{background:var(--paper);color:var(--ink)}
+.dec-share .ok{margin-top:10px;font-size:0.9375rem;font-weight:600;color:var(--pink)}
+.dec-share .ok:empty{display:none}
+.dec-share .mail{display:grid;gap:10px;margin-top:12px}
+.dec-share input{width:100%;min-height:52px;padding:0 14px;border:0;border-radius:var(--r-m);background:var(--paper);color:var(--ink);font-family:var(--body);font-size:1rem}
+.dec-share hr{border:0;border-top:1px solid var(--line-d);margin:18px 0 14px}
+@media(min-width:560px){.dec-share .row{grid-template-columns:1fr 1fr}.dec-share .mail{grid-template-columns:1fr auto}}
 
 /* why nobody replies */
 .problem .card.ink{margin-top:18px;font-size:1.0625rem;line-height:1.55}
@@ -191,7 +200,7 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
   <div class="in">
     <p class="kick">Try it free</p>
     <h2>Paste a job post.<br>See what it is really asking for.</h2>
-    <p class="sub">Copy any VA job post from the job board, Upwork, LinkedIn or a Facebook group. The decoder pulls out the hidden test, the tools, the hours, the pay and any scam warning signs. Free, no sign-up, nothing leaves your browser.</p>
+    <p class="sub">Copy any VA job post from the job board, Upwork, LinkedIn or a Facebook group. The decoder pulls out the hidden test, the tools, the hours, the pay and any scam warning signs. Free, no sign-up, and the post never leaves your browser.</p>
     <div class="dec-box">
       <label for="dec-in"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg>The job post</label>
       <textarea id="dec-in" placeholder="Paste the whole post here, including the part at the bottom about how to apply."></textarea>
@@ -253,13 +262,42 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
     var t=(input.value||"").trim();
     if(t.length<120){err.textContent="Paste the whole job post, at least a few lines, so there is something to decode.";input.focus();return;}
     err.textContent="";
-    out.innerHTML=render(decode(t));out.classList.add("show");
+    out.innerHTML=render(decode(t))+SHARE;out.classList.add("show");
     try{localStorage.setItem("ghk-last-post",t.slice(0,8000))}catch(e){}
     try{if(window.clarity)clarity("event","ghk_decoder_run")}catch(e){}
     try{if(window.fbq)fbq("trackCustom","DecoderRun")}catch(e){}
     out.scrollIntoView({behavior:"smooth",block:"start"});
   });
   out.addEventListener("click",function(e){if(e.target&&e.target.id==="dec-unlock"){try{if(window.clarity)clarity("event","ghk_decoder_unlock_click")}catch(x){}}});
+  /* Share and save row under every result. Only an email the VA types is sent, never the job post. */
+  var LINK="https://virtueasy.com/get-hired-kit/#decode", MSG="Free tool: paste a VA job post and it shows the hidden test and any scam warning signs.";
+  var SHARE='<div class="dec-card dec-share"><h3>Know a VA who is applying this week?</h3><p>Send them this free decoder. It takes two minutes and no sign-up.</p><div class="row"><button type="button" class="solid" id="dec-share">Share it</button><button type="button" id="dec-copy">Copy the link</button></div><p class="ok" id="dec-share-ok" role="status"></p><hr><h3>Want the free starter pack too?</h3><p class="dim">One email with links to all four free tools, then job tips now and then. Optional. Unsubscribe anytime.</p><div class="mail"><input type="email" id="dec-mail" placeholder="you@email.com" autocomplete="email" aria-label="Your email"><button type="button" class="solid" id="dec-mail-go">Send it</button></div><p class="ok" id="dec-mail-ok" role="status"></p></div>';
+  function said(id,txt){var el=document.getElementById(id);if(el)el.textContent=txt}
+  function copyLink(){
+    var txt=MSG+" "+LINK;
+    function done(){said("dec-share-ok","Link copied. Paste it in a chat or group.");try{if(window.clarity)clarity("event","ghk_decoder_copy")}catch(x){}}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){said("dec-share-ok",txt)})}else{said("dec-share-ok",txt)}
+  }
+  function share(){
+    try{if(window.clarity)clarity("event","ghk_decoder_share")}catch(x){}
+    if(navigator.share){navigator.share({title:"Free VA job post decoder",text:MSG,url:LINK}).catch(function(){});return}
+    window.open("https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(LINK),"_blank","noopener,width=600,height=520");
+  }
+  function save(){
+    var mIn=document.getElementById("dec-mail"), mGo=document.getElementById("dec-mail-go"), email=(mIn.value||"").trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){said("dec-mail-ok","Enter a valid email address.");mIn.focus();return}
+    mGo.disabled=true;said("dec-mail-ok","");
+    var fd=new FormData();fd.append("fields[email]",email);fd.append("ml-submit","1");
+    fetch("https://assets.mailerlite.com/jsonp/2199748/forms/185198994698273934/subscribe",{method:"POST",body:fd}).then(function(r){
+      if(!r.ok)throw new Error("bad status");return r.json().catch(function(){return{success:true}});
+    }).then(function(j){
+      if(j&&j.success===false)throw new Error("rejected");
+      said("dec-mail-ok","Done. Check your inbox for the starter pack.");mIn.disabled=true;
+      try{if(window.fbq)fbq("track","Lead",{content_name:"decoder"})}catch(x){}
+      try{if(window.clarity)clarity("event","ghk_decoder_signup")}catch(x){}
+    }).catch(function(){said("dec-mail-ok","That did not go through. Try again in a moment.");mGo.disabled=false});
+  }
+  out.addEventListener("click",function(e){var id=e.target&&e.target.id;if(id==="dec-share")share();else if(id==="dec-copy")copyLink();else if(id==="dec-mail-go")save()});
 })();
 </script>
 
