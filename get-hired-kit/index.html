@@ -345,7 +345,9 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
   /* "Write my post for me" (Morgan, 2026-12-05): a ready post with the sharer's own link, written in
      the browser from what the decoder just found, so they never leave the page to compose one. */
   function writePost(){
-    var r=LAST||{tests:[],tools:[],flags:[]},link=myLink(),found=[];
+    var r=LAST||{tests:[],tools:[],flags:[]},found=[];
+    /* Morgan, 2026-12-05: "Keep the job board link too". The decoder link (with the share code) first, then the board. */
+    var link="Decode a job post free: "+myLink()+"\nFind new VA jobs: https://virtueasy.com/va-job-board";
     if(r.tests.length)found.push("the hidden test most people miss");
     if(r.tools.length)found.push("the tools they want ("+r.tools.slice(0,2).join(", ")+")");
     if(r.flags.length)found.push(r.flags.length===1?"a scam warning sign":r.flags.length+" scam warning signs");
