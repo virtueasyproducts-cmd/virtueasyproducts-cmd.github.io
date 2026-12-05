@@ -71,6 +71,7 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
     .jb .job-date{font-size:0.8125rem;color:var(--mute);white-space:nowrap}
     .jb .job-apply{display:inline-flex;align-items:center;gap:5px;font-size:0.8125rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--pink-ink)}
     .jb .job-apply::after{content:'→'}
+    .jb .jobs-list>.job-decode{display:block;border-top:0;padding:0 16px 14px;background:#fff;font-size:0.8125rem;font-weight:600;color:var(--pink-ink);text-decoration:underline;text-underline-offset:3px}
     .jb .state-msg{text-align:center;padding:40px 20px;color:var(--mute);font-size:0.9375rem}
     .jb .state-msg .label{display:block;font-family:var(--display);font-size:2rem;font-weight:400;line-height:1;letter-spacing:0.02em;color:var(--ink);margin-bottom:8px}
 
@@ -496,12 +497,20 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
               <span class="job-date">${timeAgo(job.postedAt)}</span>
               <span class="job-apply">Apply</span>
             </div>
-          </a>`;
+          </a>
+          <a class="job-decode" href="/get-hired-kit/#decode">Not sure what they want? Decode this post free</a>`;
       }).join('');
 
       placeEarlyBanner();
       placeRateBanner(jobs);
       placeGhkBanner();
+    }
+
+    // Added 2026-12-05 (Vera): each card is followed by its own decoder link,
+    // so a banner goes after that link, never between a job and its link.
+    function afterCard(card) {
+      const next = card.nextElementSibling;
+      return (next && next.classList.contains('job-decode')) ? next : card;
     }
 
     // The email ask earns its place once the visitor has seen real listings.
@@ -511,7 +520,7 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
       if (!earlyBannerNode || !list) return;
       const cards = list.querySelectorAll('.job-card');
       if (cards.length > 3) {
-        cards[2].insertAdjacentElement('afterend', earlyBannerNode);
+        afterCard(cards[2]).insertAdjacentElement('afterend', earlyBannerNode);
       } else {
         list.insertAdjacentElement('afterend', earlyBannerNode);
       }
@@ -534,7 +543,7 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
 
       const cards = list.querySelectorAll('.job-card');
       if (cards.length > 10) {
-        cards[8].insertAdjacentElement('afterend', rateBannerNode);
+        afterCard(cards[8]).insertAdjacentElement('afterend', rateBannerNode);
       } else {
         list.insertAdjacentElement('afterend', rateBannerNode);
       }
@@ -547,7 +556,7 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
       if (!ghkBannerNode || !list) return;
       const cards = list.querySelectorAll('.job-card');
       if (cards.length > 6) {
-        cards[5].insertAdjacentElement('afterend', ghkBannerNode);
+        afterCard(cards[5]).insertAdjacentElement('afterend', ghkBannerNode);
       } else {
         list.insertAdjacentElement('afterend', ghkBannerNode);
       }
