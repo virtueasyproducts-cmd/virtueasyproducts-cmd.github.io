@@ -79,6 +79,10 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
 .dec-share hr{border:0;border-top:1px solid var(--line-d);margin:18px 0 14px}
 @media(min-width:560px){.dec-share .row{grid-template-columns:1fr 1fr}.dec-share .mail{grid-template-columns:1fr auto}}
 .dec-share .gift{margin-top:6px;font-weight:700;color:var(--pink)}
+.dec-share .post{display:none;margin-top:12px}
+.dec-share .post.show{display:block}
+.dec-share .post textarea{width:100%;min-height:150px;padding:12px 14px;border:0;border-radius:var(--r-m);background:var(--paper);color:var(--ink);font-family:var(--body);font-size:1rem;line-height:1.45;resize:vertical}
+.dec-share .write{margin-top:12px}
 .ref-won{max-width:640px;margin:0 auto 22px;padding:18px;border:2px solid var(--pink);border-radius:var(--r-m)}
 .ref-won h3{margin:0 0 6px}
 .ref-won p{margin:0 0 12px}
@@ -267,12 +271,13 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
     h+='<div class="dec-card dec-lock"><h3>Your application draft</h3><p class="first">'+esc(first)+'</p><p class="blur">In my last role I took a client from a backlog of unanswered requests to a clean daily routine, using the same setup you described. For your first week I would map every recurring task, set up a simple tracker you can check in two minutes, and send you an end-of-day summary so nothing slips. I am available during your working hours and can start with a paid test task so you can see the work before committing.</p><p class="blur">Interview answers for this post, a test task plan and three follow-up messages for day 3, day 7 and day 14.</p><div class="dec-lock-cta"><a href="https://buy.stripe.com/bJeeVdgv01nW5Z9c2OdAk03" data-rewardful id="dec-unlock">Unlock the full application, $9</a><small>Plus interview answers, the test task plan and follow-ups for this post. One time, use it on every job.</small></div></div>';
     return h;
   }
+  var LAST=null,POSTN=0;
   var input=document.getElementById("dec-in"), out=document.getElementById("dec-out"), err=document.getElementById("dec-err");
   document.getElementById("dec-go").addEventListener("click",function(){
     var t=(input.value||"").trim();
     if(t.length<120){err.textContent="Paste the whole job post, at least a few lines, so there is something to decode.";input.focus();return;}
     err.textContent="";
-    out.innerHTML=render(decode(t))+SHARE;out.classList.add("show");
+    LAST=decode(t);POSTN=0;out.innerHTML=render(LAST)+SHARE;out.classList.add("show");
     try{localStorage.setItem("ghk-last-post",t.slice(0,8000))}catch(e){}
     try{if(window.clarity)clarity("event","ghk_decoder_run")}catch(e){}
     try{if(window.fbq)fbq("trackCustom","DecoderRun")}catch(e){}
@@ -323,7 +328,7 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
     friendEvent("checkout_click");
     if(!/[?&]client_reference_id=/.test(a.href))a.href+=(a.href.indexOf("?")<0?"?":"&")+"client_reference_id=ref_"+c;
   },true);
-  var SHARE='<div class="dec-card dec-share"><h3>Know a VA who is applying this week?</h3><p>Send them this free decoder. It takes two minutes and no sign-up.</p><p class="gift">Share it. When one friend opens your link, your full kit unlocks free.</p><div class="row"><button type="button" class="solid" id="dec-share">Share it</button><button type="button" id="dec-copy">Copy the link</button></div><p class="ok" id="dec-share-ok" role="status"></p><hr><h3>Want the free starter pack too?</h3><p class="dim">One email with links to all four free tools, then job tips now and then. Optional. Unsubscribe anytime.</p><div class="mail"><input type="email" id="dec-mail" placeholder="you@email.com" autocomplete="email" aria-label="Your email"><button type="button" class="solid" id="dec-mail-go">Send it</button></div><p class="ok" id="dec-mail-ok" role="status"></p></div>';
+  var SHARE='<div class="dec-card dec-share"><h3>Know a VA who is applying this week?</h3><p>Send them this free decoder. It takes two minutes and no sign-up.</p><p class="gift">Share it. When one friend opens your link, your full kit unlocks free.</p><button type="button" class="solid write" id="dec-write">Write my post for me</button><div class="post" id="dec-post-box"><textarea id="dec-post" aria-label="Your post, ready to paste"></textarea><div class="row"><button type="button" class="solid" id="dec-post-copy">Copy my post</button><button type="button" id="dec-write-2">Another version</button></div></div><div class="row"><button type="button" id="dec-share">Share it</button><button type="button" id="dec-copy">Copy the link</button></div><p class="ok" id="dec-share-ok" role="status"></p><hr><h3>Want the free starter pack too?</h3><p class="dim">One email with links to all four free tools, then job tips now and then. Optional. Unsubscribe anytime.</p><div class="mail"><input type="email" id="dec-mail" placeholder="you@email.com" autocomplete="email" aria-label="Your email"><button type="button" class="solid" id="dec-mail-go">Send it</button></div><p class="ok" id="dec-mail-ok" role="status"></p></div>';
   function said(id,txt){var el=document.getElementById(id);if(el)el.textContent=txt}
   function copyLink(){
     shared();
@@ -336,6 +341,31 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
     shared();var link=myLink();
     if(navigator.share){navigator.share({title:"Free VA job post decoder",text:MSG,url:link}).catch(function(){});return}
     window.open("https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(link),"_blank","noopener,width=600,height=520");
+  }
+  /* "Write my post for me" (Morgan, 2026-12-05): a ready post with the sharer's own link, written in
+     the browser from what the decoder just found, so they never leave the page to compose one. */
+  function writePost(){
+    var r=LAST||{tests:[],tools:[],flags:[]},link=myLink(),found=[];
+    if(r.tests.length)found.push("the hidden test most people miss");
+    if(r.tools.length)found.push("the tools they want ("+r.tools.slice(0,2).join(", ")+")");
+    if(r.flags.length)found.push(r.flags.length===1?"a scam warning sign":r.flags.length+" scam warning signs");
+    var got=found.length?found.length===1?found[0]:found.slice(0,-1).join(", ")+" and "+found[found.length-1]:"what the client is really asking for";
+    var v=[
+      "VA friends applying this week: I just pasted a job post into this free decoder and it showed me "+got+" in about a minute. No sign-up needed.\n\n"+link,
+      "Before you send your next VA application, try this. Paste the job post in and it tells you what the client is really testing for, the tools they expect and any scam red flags. It is free.\n\n"+link,
+      "Job hunting tip for virtual assistants: this free tool turns any job post into what to put in your first two lines. It caught "+got+" on the one I tried.\n\n"+link
+    ];
+    var box=document.getElementById("dec-post");if(!box)return;
+    box.value=v[POSTN++%v.length];document.getElementById("dec-post-box").classList.add("show");
+    var w=document.getElementById("dec-write");if(w)w.style.display="none";
+    said("dec-share-ok","Your post is ready. Edit it if you like, then copy and paste it in a group or chat.");
+    try{if(window.clarity)clarity("event","ghk_decoder_post_write")}catch(x){}
+  }
+  function copyPost(){
+    var box=document.getElementById("dec-post");if(!box)return;shared();
+    var txt=box.value;
+    function done(){said("dec-share-ok","Post copied. Paste it in a Facebook group, a chat or your feed.");try{if(window.clarity)clarity("event","ghk_decoder_post_copy")}catch(x){}}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){box.select();said("dec-share-ok","Select the text above and copy it.")})}else{box.select();said("dec-share-ok","Select the text above and copy it.")}
   }
   function save(){
     var mIn=document.getElementById("dec-mail"), mGo=document.getElementById("dec-mail-go"), email=(mIn.value||"").trim();
@@ -351,7 +381,7 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
       try{if(window.clarity)clarity("event","ghk_decoder_signup")}catch(x){}
     }).catch(function(){said("dec-mail-ok","That did not go through. Try again in a moment.");mGo.disabled=false});
   }
-  out.addEventListener("click",function(e){var id=e.target&&e.target.id;if(id==="dec-share")share();else if(id==="dec-copy")copyLink();else if(id==="dec-mail-go")save()});
+  out.addEventListener("click",function(e){var id=e.target&&e.target.id;if(id==="dec-share")share();else if(id==="dec-copy")copyLink();else if(id==="dec-write"||id==="dec-write-2")writePost();else if(id==="dec-post-copy")copyPost();else if(id==="dec-mail-go")save()});
 })();
 </script>
 
