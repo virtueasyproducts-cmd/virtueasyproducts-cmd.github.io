@@ -285,7 +285,7 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
      friend opens it, the sharer's $9 kit unlocks free. Counted on the verification worker. */
   var REF_API="https://virtueasy-pricing-tool-verification.morgan-2bf.workers.dev";
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
-  function refPost(o){return fetch(REF_API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(o)}).then(function(r){return r.json()})}
+  function refPost(o){return fetch(REF_API,{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify(o)}).then(function(r){return r.json()})}
   function myCode(){var c=ls("ve_ref_code");if(!/^[a-z0-9]{8}$/.test(c||"")){var a="abcdefghjkmnpqrstuvwxyz23456789",b=new Uint8Array(8);crypto.getRandomValues(b);c="";for(var i=0;i<8;i++)c+=a[b[i]%a.length];ls("ve_ref_code",c)}return c}
   function myLink(){return "https://virtueasy.com/get-hired-kit/?r="+myCode()+"#decode"}
   function shared(){var c=myCode();if(ls("ve_ref_shared")===c)return Promise.resolve();ls("ve_ref_shared",c);return refPost({action:"ref-share",code:c}).catch(function(){ls("ve_ref_shared","")})}
