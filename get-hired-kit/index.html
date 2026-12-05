@@ -78,6 +78,16 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
 .dec-share input{width:100%;min-height:52px;padding:0 14px;border:0;border-radius:var(--r-m);background:var(--paper);color:var(--ink);font-family:var(--body);font-size:1rem}
 .dec-share hr{border:0;border-top:1px solid var(--line-d);margin:18px 0 14px}
 @media(min-width:560px){.dec-share .row{grid-template-columns:1fr 1fr}.dec-share .mail{grid-template-columns:1fr auto}}
+.dec-share .gift{margin-top:6px;font-weight:700;color:var(--pink)}
+.ref-won{max-width:640px;margin:0 auto 22px;padding:18px;border:2px solid var(--pink);border-radius:var(--r-m)}
+.ref-won h3{margin:0 0 6px}
+.ref-won p{margin:0 0 12px}
+.ref-won .mail{display:grid;gap:10px}
+.ref-won input{width:100%;min-height:52px;padding:0 14px;border:0;border-radius:var(--r-m);background:var(--paper);color:var(--ink);font-family:var(--body);font-size:1rem}
+.ref-won button{min-height:52px;padding:8px 16px;border-radius:var(--r-m);border:0;background:var(--pink);color:var(--paper);font-family:var(--body);font-weight:700;font-size:0.9375rem;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer}
+.ref-won .ok{margin:10px 0 0;font-weight:600;color:var(--pink)}
+.ref-won .ok:empty{display:none}
+@media(min-width:560px){.ref-won .mail{grid-template-columns:1fr auto}}
 
 /* why nobody replies */
 .problem .card.ink{margin-top:18px;font-size:1.0625rem;line-height:1.55}
@@ -271,17 +281,61 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
   out.addEventListener("click",function(e){if(e.target&&e.target.id==="dec-unlock"){try{if(window.clarity)clarity("event","ghk_decoder_unlock_click")}catch(x){}}});
   /* Share and save row under every result. Only an email the VA types is sent, never the job post. */
   var LINK="https://virtueasy.com/get-hired-kit/#decode", MSG="Free tool: paste a VA job post and it shows the hidden test and any scam warning signs.";
-  var SHARE='<div class="dec-card dec-share"><h3>Know a VA who is applying this week?</h3><p>Send them this free decoder. It takes two minutes and no sign-up.</p><div class="row"><button type="button" class="solid" id="dec-share">Share it</button><button type="button" id="dec-copy">Copy the link</button></div><p class="ok" id="dec-share-ok" role="status"></p><hr><h3>Want the free starter pack too?</h3><p class="dim">One email with links to all four free tools, then job tips now and then. Optional. Unsubscribe anytime.</p><div class="mail"><input type="email" id="dec-mail" placeholder="you@email.com" autocomplete="email" aria-label="Your email"><button type="button" class="solid" id="dec-mail-go">Send it</button></div><p class="ok" id="dec-mail-ok" role="status"></p></div>';
+  /* Share-to-unlock test (one week from 2026-12-05). Each sharer gets a personal link; when one
+     friend opens it, the sharer's $9 kit unlocks free. Counted on the verification worker. */
+  var REF_API="https://virtueasy-pricing-tool-verification.morgan-2bf.workers.dev";
+  function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+  function refPost(o){return fetch(REF_API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(o)}).then(function(r){return r.json()})}
+  function myCode(){var c=ls("ve_ref_code");if(!/^[a-z0-9]{8}$/.test(c||"")){var a="abcdefghjkmnpqrstuvwxyz23456789",b=new Uint8Array(8);crypto.getRandomValues(b);c="";for(var i=0;i<8;i++)c+=a[b[i]%a.length];ls("ve_ref_code",c)}return c}
+  function myLink(){return "https://virtueasy.com/get-hired-kit/?r="+myCode()+"#decode"}
+  function shared(){var c=myCode();if(ls("ve_ref_shared")===c)return Promise.resolve();ls("ve_ref_shared",c);return refPost({action:"ref-share",code:c}).catch(function(){ls("ve_ref_shared","")})}
+  function fromCode(){var c=ls("ve_ref_from");return /^[a-z0-9]{8}$/.test(c||"")?c:null}
+  function friendEvent(kind){var c=fromCode();if(c)refPost({action:"ref-event",code:c,kind:kind}).catch(function(){})}
+  (function arrived(){
+    var m=/[?&]r=([a-z0-9]{8})(?:&|$)/i.exec(location.search);if(!m)return;var c=m[1].toLowerCase();
+    if(c===ls("ve_ref_code"))return;
+    ls("ve_ref_from",c);if(ls("ve_ref_seen_"+c))return;
+    refPost({action:"ref-visit",code:c,own:ls("ve_ref_code")||""}).then(function(){ls("ve_ref_seen_"+c,"1")}).catch(function(){});
+  })();
+  (function checkWon(){
+    var c=ls("ve_ref_code");if(!c||ls("ve_ref_shared")!==c||ls("ghk-access-token"))return;
+    refPost({action:"ref-status",code:c}).then(function(d){
+      if(!d||!d.ok||(d.friends||0)<1)return;
+      var sec=document.querySelector(".hero .in")||document.querySelector("#decode .in");if(!sec||document.getElementById("ref-won"))return;
+      var box=document.createElement("div");box.className="ref-won";box.id="ref-won";
+      box.innerHTML=d.unlocked?'<h3>Your kit is unlocked.</h3><p>Sign in with the email you used to open it.</p><a class="btn pink wide" href="login">Sign in to the kit</a>':'<h3>Your friend came. Your kit is unlocked.</h3><p>Type your email so you can sign in to it from any device later.</p><div class="mail"><input type="email" id="ref-mail" placeholder="you@email.com" autocomplete="email" aria-label="Your email"><button type="button" id="ref-go">Open my kit</button></div><p class="ok" id="ref-ok" role="status"></p>';
+      sec.insertBefore(box,sec.firstChild);
+      try{if(window.clarity)clarity("event","ghk_ref_unlock_shown")}catch(x){}
+      var go=document.getElementById("ref-go");if(!go)return;
+      go.addEventListener("click",function(){
+        var mIn=document.getElementById("ref-mail"),email=(mIn.value||"").trim();
+        if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){said("ref-ok","Enter a valid email address.");mIn.focus();return}
+        go.disabled=true;said("ref-ok","Opening your kit...");
+        refPost({action:"ref-claim",code:c,email:email}).then(function(j){
+          if(j&&j.ok&&j.token){ls("ghk-access-token",j.token);try{if(window.clarity)clarity("event","ghk_ref_unlock_claimed")}catch(x){}location.href="ghk-2026-access";return}
+          said("ref-ok",j&&j.reason==="already_claimed"?"This link was already used to unlock a kit with another email. Sign in with that one.":"That did not go through. Try again in a moment.");go.disabled=false;
+        }).catch(function(){said("ref-ok","That did not go through. Try again in a moment.");go.disabled=false});
+      });
+    }).catch(function(){});
+  })();
+  document.addEventListener("click",function(e){
+    var a=e.target&&e.target.closest&&e.target.closest('a[href^="https://buy.stripe.com/"]');var c=fromCode();if(!a||!c)return;
+    friendEvent("checkout_click");
+    if(!/[?&]client_reference_id=/.test(a.href))a.href+=(a.href.indexOf("?")<0?"?":"&")+"client_reference_id=ref_"+c;
+  },true);
+  var SHARE='<div class="dec-card dec-share"><h3>Know a VA who is applying this week?</h3><p>Send them this free decoder. It takes two minutes and no sign-up.</p><p class="gift">Share it. When one friend opens your link, your full kit unlocks free.</p><div class="row"><button type="button" class="solid" id="dec-share">Share it</button><button type="button" id="dec-copy">Copy the link</button></div><p class="ok" id="dec-share-ok" role="status"></p><hr><h3>Want the free starter pack too?</h3><p class="dim">One email with links to all four free tools, then job tips now and then. Optional. Unsubscribe anytime.</p><div class="mail"><input type="email" id="dec-mail" placeholder="you@email.com" autocomplete="email" aria-label="Your email"><button type="button" class="solid" id="dec-mail-go">Send it</button></div><p class="ok" id="dec-mail-ok" role="status"></p></div>';
   function said(id,txt){var el=document.getElementById(id);if(el)el.textContent=txt}
   function copyLink(){
-    var txt=MSG+" "+LINK;
+    shared();
+    var txt=MSG+" "+myLink();
     function done(){said("dec-share-ok","Link copied. Paste it in a chat or group.");try{if(window.clarity)clarity("event","ghk_decoder_copy")}catch(x){}}
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){said("dec-share-ok",txt)})}else{said("dec-share-ok",txt)}
   }
   function share(){
     try{if(window.clarity)clarity("event","ghk_decoder_share")}catch(x){}
-    if(navigator.share){navigator.share({title:"Free VA job post decoder",text:MSG,url:LINK}).catch(function(){});return}
-    window.open("https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(LINK),"_blank","noopener,width=600,height=520");
+    shared();var link=myLink();
+    if(navigator.share){navigator.share({title:"Free VA job post decoder",text:MSG,url:link}).catch(function(){});return}
+    window.open("https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(link),"_blank","noopener,width=600,height=520");
   }
   function save(){
     var mIn=document.getElementById("dec-mail"), mGo=document.getElementById("dec-mail-go"), email=(mIn.value||"").trim();
@@ -292,7 +346,7 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
       if(!r.ok)throw new Error("bad status");return r.json().catch(function(){return{success:true}});
     }).then(function(j){
       if(j&&j.success===false)throw new Error("rejected");
-      said("dec-mail-ok","Done. Check your inbox for the starter pack.");mIn.disabled=true;
+      said("dec-mail-ok","Done. Check your inbox for the starter pack.");mIn.disabled=true;friendEvent("signup");
       try{if(window.fbq)fbq("track","Lead",{content_name:"decoder"})}catch(x){}
       try{if(window.clarity)clarity("event","ghk_decoder_signup")}catch(x){}
     }).catch(function(){said("dec-mail-ok","That did not go through. Try again in a moment.");mGo.disabled=false});
