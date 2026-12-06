@@ -635,8 +635,6 @@
       }).join("");
       box.removeAttribute("aria-busy");
       document.getElementById("n-jobs").textContent=jobs.length;
-      document.getElementById("t-job").textContent=tidy(jobs[0].title)||plain(jobs[0].title);
-      document.getElementById("t-when").textContent="Newest on the board, "+when(jobs[0]).toLowerCase();
     }).catch(function(){
       box.removeAttribute("aria-busy");
       box.innerHTML='<a class="job msg" href="/va-job-board">'+ic('info')+'<span class="jt">The job list did not load. The job board has every post.</span>'+ic('chev')+'</a>';
