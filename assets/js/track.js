@@ -37,11 +37,11 @@
   }
 
   var PRODUCTS = {
-    starterkit:     { name: "VA Starter Kit",           value: 27 },
+    starterkit:     { name: "VA Starter Kit",           value: 9 },
     onboarding:     { name: "VA Client Onboarding Kit", value: 7  },
-    "pricing-tool": { name: "Pricing Tool Lifetime",    value: 7  },
-    gethired:       { name: "VA Get Hired Kit",         value: 9  },
-    audit:          { name: "VA First-Win Client Audit", value: 7  }
+    "pricing-tool": { name: "Pricing Tool Lifetime",    value: 3  },
+    gethired:       { name: "VA Get Hired Kit",         value: 5  },
+    audit:          { name: "VA First-Win Client Audit", value: 3  }
   };
 
   // Full Stripe payment link id -> product key. These are the WHOLE ids on
@@ -49,11 +49,11 @@
   // then fires with no product and no value. Keep them full so any
   // find-and-replace over the repo updates this map too.
   var CHECKOUT_LINKS = {
-    "bJe14ngv08Qo87h5EqdAk00": "starterkit",
+    "aFafZhbaG2s0drBc2OdAk05": "starterkit",
     "cNiaEXfqW0jS73d4AmdAk01": "onboarding",
-    "00wdR91A62s0fzJ3widAk02": "pricing-tool",
-    "bJeeVdgv01nW5Z9c2OdAk03": "gethired",
-    "3cI28r5Qm6IggDN1oadAk04": "audit"
+    "9B614na6C1nW2MX3widAk08": "pricing-tool",
+    "7sYdR9diO8Qoafpc2OdAk06": "gethired",
+    "8x2bJ14Mi5Eccnx4AmdAk07": "audit"
   };
 
   // Page path (prefix match) -> product key, for ViewContent.

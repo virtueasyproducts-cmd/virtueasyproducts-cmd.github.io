@@ -6,10 +6,10 @@ const rootUrl = new URL('../', import.meta.url);
 const root = fileURLToPath(rootUrl);
 const allowedPaymentLinks = new Set([
   'cNiaEXfqW0jS73d4AmdAk01',
-  'bJe14ngv08Qo87h5EqdAk00',
-  '00wdR91A62s0fzJ3widAk02',
-  'bJeeVdgv01nW5Z9c2OdAk03',
-  '3cI28r5Qm6IggDN1oadAk04',
+  'aFafZhbaG2s0drBc2OdAk05',
+  '9B614na6C1nW2MX3widAk08',
+  '7sYdR9diO8Qoafpc2OdAk06',
+  '8x2bJ14Mi5Eccnx4AmdAk07',
 ]);
 const textExtensions = new Set(['.html', '.js', '.mjs', '.toml', '.md', '.yml', '.yaml']);
 const ignoredDirectories = new Set(['.git', '.wrangler', 'node_modules']);

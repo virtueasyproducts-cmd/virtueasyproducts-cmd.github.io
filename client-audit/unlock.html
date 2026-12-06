@@ -96,7 +96,7 @@ p{font-size:0.95rem;color:var(--muted);line-height:1.6;max-width:340px;margin:0 
           { eventID: "freeclaim_audit_" + sessionId });
       } else if (sessionId && typeof window.fbq === "function") {
         fbq("track", "Purchase", {
-          value: 9.00, currency: "USD",
+          value: 3.00, currency: "USD",
           content_name: "VA First-Win Client Audit",
           content_ids: ["audit"], content_type: "product", num_items: 1
         }, { eventID: "purchase_audit_" + sessionId });

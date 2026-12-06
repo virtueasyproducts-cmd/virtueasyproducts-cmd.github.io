@@ -170,7 +170,7 @@ export function renderEmail(jobs) {
 <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="max-width:600px;background:#ffffff;padding:32px;font-family:Helvetica,Arial,sans-serif;">
 
   <tr><td style="font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:${PINK};">
-    Subscriber early access
+    Your Monday job list
   </td></tr>
 
   <tr><td style="padding-top:8px;">
@@ -178,14 +178,14 @@ export function renderEmail(jobs) {
   </td></tr>
 
   <tr><td style="padding-top:12px;color:${MUTED};font-size:15px;line-height:1.6;">
-    These are not on the public board yet. They go up in a week, after you have
-    had first crack at them. Apply early. That is the whole advantage.
+    Every VA job we found this week, in one list. Early applications tend to get read
+    first, so the first few days after a post goes up are your best shot. Apply early.
   </td></tr>
 
   <tr><td style="padding-top:16px;color:${INK};font-size:15px;line-height:1.6;">
     Before you apply, paste the post into the
     <a href="https://virtueasy.com/get-hired-kit/" style="color:${PINK};font-weight:700;">VA Get Hired Kit</a>.
-    It builds your application, interview answers and follow-ups from the listing itself. $9, one time.
+    It builds your application, interview answers and follow-ups from the listing itself. $5, one time.
   </td></tr>
 
   ${sections}
@@ -197,7 +197,7 @@ export function renderEmail(jobs) {
   </td></tr>
 
   <tr><td style="padding-top:32px;border-top:1px solid #ececec;color:${MUTED};font-size:12px;line-height:1.6;">
-    You are getting this because you signed up for early access on the
+    You are getting this because you signed up for the weekly job list on the
     <a href="https://virtueasy.com/va-job-board" style="color:${MUTED};">Virtueasy job board</a>.<br>
     <a href="{$unsubscribe}" style="color:${MUTED};">Unsubscribe</a> &nbsp;&middot;&nbsp; {$account.company}
   </td></tr>
@@ -476,7 +476,7 @@ export async function createDigestDraft(apiKey, jobsService = null) {
     };
   }
 
-  const subject = `${jobs.length} new VA jobs (before they go public)`;
+  const subject = `${jobs.length} new VA jobs this week`;
   const html = renderEmail(jobs);
 
   const res = await ml(apiKey, '/campaigns', {

@@ -19,7 +19,7 @@
   var CODE = "FREEKIT";
   var END_LABEL = "Oct 20";
   var KIT_LINKS = {
-    "bJe14ngv08Qo87h5EqdAk00": { price: "$27", path: "/starterkit/" },
+    "aFafZhbaG2s0drBc2OdAk05": { price: "$9", path: "/starterkit/" },
     "cNiaEXfqW0jS73d4AmdAk01": { price: "$7", path: "/onboarding-kit/" }
   };
   // Pages that sit behind the purchase. No banner, nothing to sell.
@@ -27,7 +27,7 @@
 
   if (Date.now() >= END) return;
   // The kit sales pages load this file directly as well as through track.js, so the
-  // free price is in place before a slow phone can tap a $27 button. Run once.
+  // free price is in place before a slow phone can tap a $9 button. Run once.
   if (window.__vePromoLoaded) return;
   window.__vePromoLoaded = true;
 
@@ -72,10 +72,10 @@
   }
 
   // Standalone price blocks on the two sales pages. The price stays visible, struck
-  // through, so the offer reads as a $27 product that is free right now.
+  // through, so the offer reads as a $9 product that is free right now.
   function rewritePriceBlocks() {
     var path = window.location.pathname;
-    var price = path.indexOf("/starterkit") === 0 ? "$27" : path.indexOf("/onboarding-kit") === 0 ? "$7" : null;
+    var price = path.indexOf("/starterkit") === 0 ? "$9" : path.indexOf("/onboarding-kit") === 0 ? "$7" : null;
     if (!price) return;
     var nodes = document.querySelectorAll(".hero-price-num, .pricing-amount, .price-num");
     for (var i = 0; i < nodes.length; i++) {
@@ -130,7 +130,7 @@
       ? 'The <a style="' + linkStyle + '" href="/starterkit/">VA Starter Kit</a> and ' +
         '<a style="' + linkStyle + '" href="/onboarding-kit/">Onboarding Kit</a> are free through ' + END_LABEL + ". No card needed."
       : "Everything costs more right now, so this one is on us. The " +
-        '<a style="' + linkStyle + '" href="/starterkit/">VA Starter Kit ($27)</a> and ' +
+        '<a style="' + linkStyle + '" href="/starterkit/">VA Starter Kit ($9)</a> and ' +
         '<a style="' + linkStyle + '" href="/onboarding-kit/">Client Onboarding Kit ($7)</a> ' +
         "are free through " + END_LABEL + ". No card needed." +
         (onKitPage ? "" : ' <a style="' + linkStyle + '" href="/starterkit/">Get yours &rarr;</a>');
