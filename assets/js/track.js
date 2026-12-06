@@ -38,7 +38,7 @@
 
   var PRODUCTS = {
     starterkit:     { name: "VA Starter Kit",           value: 9 },
-    onboarding:     { name: "VA Client Onboarding Kit", value: 7  },
+    onboarding:     { name: "VA Client Onboarding Kit", value: 5  },
     "pricing-tool": { name: "Pricing Tool Lifetime",    value: 3  },
     gethired:       { name: "VA Get Hired Kit",         value: 5  },
     audit:          { name: "VA First-Win Client Audit", value: 3  }
@@ -50,7 +50,7 @@
   // find-and-replace over the repo updates this map too.
   var CHECKOUT_LINKS = {
     "aFafZhbaG2s0drBc2OdAk05": "starterkit",
-    "cNiaEXfqW0jS73d4AmdAk01": "onboarding",
+    "14AaEXemS3w4afpgj4dAk09": "onboarding",
     "9B614na6C1nW2MX3widAk08": "pricing-tool",
     "7sYdR9diO8Qoafpc2OdAk06": "gethired",
     "8x2bJ14Mi5Eccnx4AmdAk07": "audit"
@@ -73,7 +73,7 @@
   ];
 
   // Free lead magnets that live under a product path. They are a Lead, not a
-  // $7 product view, so they must not be counted as ViewContent.
+  // paid product view, so they must not be counted as ViewContent.
   var NOT_A_PRODUCT_VIEW = /\/(get-access|dashboard|login|unlock|app|ok-2026-access|ghk-2026-access)(\.html)?$/;
 
   // Clarity mirror of the pixel events, so sessions can be filtered by the

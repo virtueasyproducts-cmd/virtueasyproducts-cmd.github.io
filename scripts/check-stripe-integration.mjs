@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 const rootUrl = new URL('../', import.meta.url);
 const root = fileURLToPath(rootUrl);
 const allowedPaymentLinks = new Set([
-  'cNiaEXfqW0jS73d4AmdAk01',
+  '14AaEXemS3w4afpgj4dAk09',
   'aFafZhbaG2s0drBc2OdAk05',
   '9B614na6C1nW2MX3widAk08',
   '7sYdR9diO8Qoafpc2OdAk06',

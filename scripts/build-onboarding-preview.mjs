@@ -14,7 +14,7 @@ import fs from 'fs';
 
 const SRC = 'onboarding-kit/ok-2026-access.html';
 const OUT = 'onboarding-kit/preview.html';
-const BUY = 'https://buy.stripe.com/cNiaEXfqW0jS73d4AmdAk01';
+const BUY = 'https://buy.stripe.com/14AaEXemS3w4afpgj4dAk09';
 
 let s = fs.readFileSync(SRC, 'utf8');
 const startedAt = s.length;
@@ -172,7 +172,7 @@ const PREVIEW_JS = `
       bar.target = '_blank';
       bar.rel = 'noopener';
       bar.setAttribute('data-rewardful', '');
-      bar.innerHTML = '<span>Unlock the full document</span><b>Get the kit, $7</b>';
+      bar.innerHTML = '<span>Unlock the full document</span><b>Get the kit, $5</b>';
       el.parentNode.insertBefore(bar, el.nextSibling);
     });
   }

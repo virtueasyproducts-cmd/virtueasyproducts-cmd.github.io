@@ -20,7 +20,7 @@
   var END_LABEL = "Oct 20";
   var KIT_LINKS = {
     "aFafZhbaG2s0drBc2OdAk05": { price: "$9", path: "/starterkit/" },
-    "cNiaEXfqW0jS73d4AmdAk01": { price: "$7", path: "/onboarding-kit/" }
+    "14AaEXemS3w4afpgj4dAk09": { price: "$5", path: "/onboarding-kit/" }
   };
   // Pages that sit behind the purchase. No banner, nothing to sell.
   var QUIET_PAGES = /\/(unlock|dashboard|login|ok-2026-access|app)(\.html)?$/;
@@ -75,7 +75,7 @@
   // through, so the offer reads as a $9 product that is free right now.
   function rewritePriceBlocks() {
     var path = window.location.pathname;
-    var price = path.indexOf("/starterkit") === 0 ? "$9" : path.indexOf("/onboarding-kit") === 0 ? "$7" : null;
+    var price = path.indexOf("/starterkit") === 0 ? "$9" : path.indexOf("/onboarding-kit") === 0 ? "$5" : null;
     if (!price) return;
     var nodes = document.querySelectorAll(".hero-price-num, .pricing-amount, .price-num");
     for (var i = 0; i < nodes.length; i++) {
@@ -131,7 +131,7 @@
         '<a style="' + linkStyle + '" href="/onboarding-kit/">Onboarding Kit</a> are free through ' + END_LABEL + ". No card needed."
       : "Everything costs more right now, so this one is on us. The " +
         '<a style="' + linkStyle + '" href="/starterkit/">VA Starter Kit ($9)</a> and ' +
-        '<a style="' + linkStyle + '" href="/onboarding-kit/">Client Onboarding Kit ($7)</a> ' +
+        '<a style="' + linkStyle + '" href="/onboarding-kit/">Client Onboarding Kit ($5)</a> ' +
         "are free through " + END_LABEL + ". No card needed." +
         (onKitPage ? "" : ' <a style="' + linkStyle + '" href="/starterkit/">Get yours &rarr;</a>');
     document.body.insertBefore(bar, document.body.firstChild);
