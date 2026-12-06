@@ -414,6 +414,87 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
     @keyframes vblink{0%,90%,100%{transform:scaleY(0)}93%,95%{transform:scaleY(1)}}
     @media(prefers-reduced-motion:reduce){.vera .face,.vera .lid{animation:none}}
     .vera.shut .lid{animation:none;transform:scaleY(1)}
+
+    /* home 2026-12-06: fewer words, more pictures */
+    .hero.ph{padding-top:0}
+    .hero .shot{position:relative;margin:0 -20px 18px;height:210px;overflow:hidden}
+    .hero .shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+    .hero .shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,0) 45%,#0A0A0A 100%)}
+    .hero .shot .kick{position:absolute;z-index:1;left:20px;bottom:10px;margin:0}
+    .hero h1{margin-bottom:16px}
+    /* tool tiles: drawn, not photographed (2026-12-06) */
+    .vtiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .vt{position:relative;display:flex;flex-direction:column;border-radius:20px;padding:12px 12px 13px;overflow:hidden;isolation:isolate;transition:transform .25s var(--ease),box-shadow .25s}
+    .vt:active{transform:scale(.975)}
+    .vt .art{display:block;width:100%;aspect-ratio:160/104}
+    .vt .art svg{display:block;width:100%;height:100%;overflow:visible}
+    .vt .vn{display:flex;align-items:flex-end;min-height:2.8rem;margin-top:8px;padding-right:36px;font-family:var(--display);font-size:1.5rem;line-height:.94;letter-spacing:.03em}
+    .vt .go{position:absolute;right:11px;bottom:12px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;transition:transform .25s var(--ease)}
+    .vt .go .ic{width:16px;height:16px;stroke-width:2.6}
+    .v-dec{background:radial-gradient(115% 85% at 88% 0%,rgba(255,31,122,.38),rgba(255,31,122,0) 62%),#19161A;color:var(--paper);box-shadow:inset 0 0 0 1px var(--line-d)}
+    .v-dec .go{background:var(--pink);color:var(--ink)}
+    .v-rate{background:radial-gradient(rgba(10,10,10,.11) 1px,rgba(10,10,10,0) 1.6px) 0 0/11px 11px,linear-gradient(155deg,#FF61A2,#FF1F7A 52%,#EC1670);color:var(--ink)}
+    .v-rate .go{background:var(--ink);color:var(--paper)}
+    .v-aud{background:radial-gradient(rgba(10,10,10,.075) 1px,rgba(10,10,10,0) 1.6px) 0 0/11px 11px,var(--paper);color:var(--ink)}
+    .v-aud .go{background:var(--ink);color:var(--paper)}
+    .v-job{background:radial-gradient(rgba(248,248,248,.075) 1px,rgba(248,248,248,0) 1.6px) 0 0/11px 11px,radial-gradient(105% 85% at 8% 100%,rgba(255,31,122,.34),rgba(255,31,122,0) 60%),#19161A;color:var(--paper);box-shadow:inset 0 0 0 1px var(--line-d)}
+    .v-job .go{background:var(--paper);color:var(--ink)}
+    .vt .num{font-family:var(--display)}
+    .vt .hl{transform-box:fill-box;transform-origin:0 50%}
+    .vt .sp,.vt .ck,.vt .jping{transform-box:fill-box;transform-origin:50% 50%}
+    .vtiles.pre :is(.hl,.lens-in,.sp,.coin,.arc,.ck,.jc){opacity:0}
+    .vtiles.go .hl{animation:v-wipe .6s .45s var(--ease) both}
+    .vtiles.go .lens-in{animation:v-lens .8s .1s var(--ease) both}
+    .vtiles.go .lens-loop{animation:v-scan 4.2s 1s ease-in-out infinite alternate}
+    .vtiles.go .sp{animation:v-twinkle 2.6s ease-in-out infinite}
+    .vtiles.go .sp.s2{animation-delay:.9s}
+    .vtiles.go .sp.s3{animation-delay:1.7s}
+    .vtiles.go .coin{animation:v-drop .5s var(--ease) both}
+    .vtiles.go .coin.c2{animation-delay:.12s}
+    .vtiles.go .coin.c3{animation-delay:.24s}
+    .vtiles.go .coin.c4{animation-delay:.36s}
+    .vtiles.go .arc{animation:v-arc 1.15s .25s var(--ease) both}
+    .vtiles.go .ck{animation:v-pop .45s var(--ease) both}
+    .vtiles.go .ck.k1{animation-delay:.55s}
+    .vtiles.go .ck.k2{animation-delay:.75s}
+    .vtiles.go .ck.k3{animation-delay:.95s}
+    .vtiles.go .jc{animation:v-rise .55s var(--ease) both}
+    .vtiles.go .jc.j2{animation-delay:.1s}
+    .vtiles.go .jc.j1{animation-delay:.2s}
+    .vtiles.go .jfloat{animation:v-float 3.4s 1s ease-in-out infinite alternate}
+    .vtiles .jping{animation:v-ping 2.4s ease-out infinite}
+    @keyframes v-wipe{from{transform:scaleX(0)}}
+    @keyframes v-lens{from{opacity:0;transform:translate(-36px,-24px)}}
+    @keyframes v-scan{to{transform:translate(-14px,2px)}}
+    @keyframes v-twinkle{0%,100%{transform:scale(.5);opacity:.3}50%{transform:scale(1);opacity:1}}
+    @keyframes v-drop{from{opacity:0;transform:translateY(-18px)}}
+    @keyframes v-arc{from{stroke-dashoffset:80}}
+    @keyframes v-pop{from{opacity:0;transform:scale(.3)}60%{opacity:1;transform:scale(1.18)}}
+    @keyframes v-rise{from{opacity:0;transform:translateY(14px)}}
+    @keyframes v-float{to{transform:translateY(-3.5px)}}
+    @keyframes v-ping{0%{transform:scale(1);opacity:.85}70%,100%{transform:scale(2.7);opacity:0}}
+    @media(hover:hover){
+      .vt:hover{transform:translateY(-4px)}
+      .v-dec:hover,.v-job:hover{box-shadow:inset 0 0 0 1px rgba(255,31,122,.7),0 18px 30px -20px rgba(255,31,122,.8)}
+      .v-rate:hover{box-shadow:0 18px 30px -18px rgba(255,31,122,.95)}
+      .v-aud:hover{box-shadow:0 18px 30px -20px rgba(248,248,248,.6)}
+      .vt:hover .go{transform:translateX(3px)}
+    }
+    @media(max-width:359px){.vt .vn{font-size:1.3rem}}
+    @media(min-width:700px){.vtiles{grid-template-columns:repeat(4,1fr);gap:12px}}
+    .kitcard{padding:0;overflow:hidden}
+    .kitcard .kimg{display:block;width:100%;height:150px;object-fit:cover;object-position:top}
+    .kitcard .kb{padding:16px 18px 18px}
+    .kitcard .head{margin-bottom:6px}
+    .kits .kitcard p.sub{margin:0 0 14px}
+    .posts{list-style:none;background:#fff;border:1px solid var(--line);border-radius:var(--r-l);overflow:hidden}
+    .posts a{display:flex;align-items:center;gap:10px;padding:14px 12px 14px 16px;min-height:64px}
+    .posts li+li a{border-top:1px solid var(--line)}
+    .posts .pt{flex:1;min-width:0}
+    .posts small{display:block;font-size:.6875rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--pink-ink);margin-bottom:3px}
+    .posts b{display:block;font-size:1.0625rem;font-weight:600;line-height:1.3;color:var(--ink)}
+    .posts .ic{color:#8A8A8A}
+    .blogsec.on-white .top a{color:var(--pink-ink)}
   </style>
 </head>
 <body>
@@ -448,12 +529,11 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
 
   <main>
 
-  <section class="hero on-black" id="top" aria-label="Virtueasy for virtual assistants">
+  <section class="hero ph on-black" id="top" aria-label="Virtueasy for virtual assistants">
     <div class="in">
-      <p class="kick"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>For virtual assistants</p>
+      <div class="shot"><img src="/assets/photos/va-home-desk.jpg" alt="A virtual assistant smiling at her laptop" width="600" height="400" fetchpriority="high"><p class="kick"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>For virtual assistants</p></div>
       <h1><span>Land your</span> <span><em class="mark">first<svg class="mk" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8C20 3 38 10 55 6S88 4 98 7" pathLength="1" vector-effect="non-scaling-stroke"/></svg></em> VA client,</span> <span>faster.</span></h1>
-      <p class="lede">Four free tools, a live VA job board and two small kits. Start with the free tools, all four in one email.</p>
-      <div class="vera"><span class="face"><img src="/assets/vera.jpg" alt="Vera, the Virtueasy guide" width="120" height="120"><i class="lid l" aria-hidden="true"></i><i class="lid r" aria-hidden="true"></i></span><p class="say">Drop your email. I'll send you all four.</p></div>
+      <div class="vera"><span class="face"><img src="/assets/vera.jpg" alt="Vera, the Virtueasy guide" width="120" height="120"><i class="lid l" aria-hidden="true"></i><i class="lid r" aria-hidden="true"></i></span><p class="say">Get all four free tools by email.</p></div>
       <div class="mail mail-hero">
       <div id="mail-wrap">
         <div class="f">
@@ -480,24 +560,96 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
 
   <section class="on-black" id="tools" aria-label="The four free tools">
     <div class="in">
-      <h2>The four free tools</h2>
-      <div class="tiles four">
-        <a class="tile t-dec" href="/start/#decode">
-          <span class="name"><svg class="ic" aria-hidden="true"><use href="#i-find"/></svg>Job Post Decoder<span class="go"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
-          <span class="line">Paste any job post. See the hidden test, the tools, the hours and any scam red flags.</span>
+      <h2>Free tools</h2>
+      <div class="vtiles" id="vtiles">
+        <a class="vt v-dec" href="/start/#decode">
+          <span class="art"><svg viewBox="0 0 160 104" aria-hidden="true" focusable="false">
+            <defs><clipPath id="vt-lens"><circle cx="103" cy="56" r="19.5"/></clipPath></defs>
+            <g transform="rotate(-6 66 54)">
+              <rect x="23" y="11" width="94" height="94" rx="9" fill="#000" opacity=".4"/>
+              <rect x="20" y="6" width="94" height="94" rx="9" fill="#F8F8F8"/>
+              <circle cx="34" cy="20" r="6" fill="#FF1F7A"/>
+              <rect x="45" y="14.5" width="46" height="5" rx="2.5" fill="#0A0A0A"/>
+              <rect x="45" y="22.5" width="30" height="3.5" rx="1.75" fill="#B4B4B4"/>
+              <rect x="29" y="36" width="74" height="4" rx="2" fill="#D2D2D2"/>
+              <rect x="29" y="45" width="66" height="4" rx="2" fill="#D2D2D2"/>
+              <rect class="hl" x="26" y="51.5" width="70" height="11" rx="3.5" fill="#FF1F7A" opacity=".3"/>
+              <rect x="29" y="55" width="62" height="4" rx="2" fill="#0A0A0A"/>
+              <rect x="29" y="65" width="72" height="4" rx="2" fill="#D2D2D2"/>
+              <rect x="29" y="74" width="52" height="4" rx="2" fill="#D2D2D2"/>
+              <rect x="29" y="83" width="62" height="4" rx="2" fill="#D2D2D2"/>
+            </g>
+            <g class="lens-in"><g class="lens-loop">
+              <line x1="120" y1="75" x2="139" y2="94" stroke="#000" stroke-opacity=".4" stroke-width="9" stroke-linecap="round"/>
+              <line x1="118" y1="71" x2="137" y2="90" stroke="#FF1F7A" stroke-width="8" stroke-linecap="round"/>
+              <circle cx="103" cy="56" r="21.5" fill="#FFFFFF" stroke="#FF1F7A" stroke-width="5"/>
+              <g clip-path="url(#vt-lens)">
+                <rect x="80" y="39" width="50" height="5.5" rx="2.75" fill="#D2D2D2"/>
+                <rect x="80" y="48.5" width="50" height="15" fill="#FF1F7A" opacity=".3"/>
+                <rect x="87" y="52.5" width="40" height="7" rx="3.5" fill="#0A0A0A"/>
+                <rect x="80" y="68" width="50" height="5.5" rx="2.75" fill="#D2D2D2"/>
+              </g>
+              <path d="M89.5 48a15.5 15.5 0 0 1 8.5-8" fill="none" stroke="#0A0A0A" stroke-opacity=".16" stroke-width="3" stroke-linecap="round"/>
+            </g></g>
+            <path class="sp s1" d="M142 8l2.6 7 7 2.6-7 2.6-2.6 7-2.6-7-7-2.6 7-2.6z" fill="#F8F8F8"/>
+            <path class="sp s2" d="M128 30l1.5 3.9 3.9 1.5-3.9 1.5-1.5 3.9-1.5-3.9-3.9-1.5 3.9-1.5z" fill="#FF1F7A"/>
+            <path class="sp s3" d="M9 82l1.5 3.9 3.9 1.5-3.9 1.5L9 92.800l-1.5-3.9-3.9-1.500 3.9-1.500z" fill="#F8F8F8"/>
+          </svg></span>
+          <span class="vn">Job Post Decoder</span>
+          <span class="go"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </a>
-        <a class="tile t-rate" href="/pricing-tool/">
-          <span class="name"><svg class="ic" aria-hidden="true"><use href="#i-coin"/></svg>Rate Calculator</span>
-          <span class="line">Your niche and experience in, a rate out.<span class="go"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+        <a class="vt v-rate" href="/pricing-tool/">
+          <span class="art"><svg viewBox="0 0 160 104" aria-hidden="true" focusable="false">
+            <text class="num" x="7" y="62" font-size="60" fill="#0A0A0A">$<tspan id="rt-n">15</tspan><tspan font-size="21" dx="3">/HR</tspan></text>
+            <g class="coin c1"><path d="M126 62v5.500a13 5 0 0 0 26 0V62" fill="#F8F8F8" stroke="#0A0A0A" stroke-width="2.200" stroke-linejoin="round"/><ellipse cx="139" cy="62" rx="13" ry="5" fill="#F8F8F8" stroke="#0A0A0A" stroke-width="2.200"/></g>
+            <g class="coin c2"><path d="M126 54v5.500a13 5 0 0 0 26 0V54" fill="#F8F8F8" stroke="#0A0A0A" stroke-width="2.200" stroke-linejoin="round"/><ellipse cx="139" cy="54" rx="13" ry="5" fill="#F8F8F8" stroke="#0A0A0A" stroke-width="2.200"/></g>
+            <g class="coin c3"><path d="M126 46v5.500a13 5 0 0 0 26 0V46" fill="#F8F8F8" stroke="#0A0A0A" stroke-width="2.200" stroke-linejoin="round"/><ellipse cx="139" cy="46" rx="13" ry="5" fill="#F8F8F8" stroke="#0A0A0A" stroke-width="2.200"/></g>
+            <g class="coin c4"><path d="M126 38v5.500a13 5 0 0 0 26 0V38" fill="#F8F8F8" stroke="#0A0A0A" stroke-width="2.200" stroke-linejoin="round"/><ellipse cx="139" cy="38" rx="13" ry="5" fill="#F8F8F8" stroke="#0A0A0A" stroke-width="2.200"/><path d="M134.500 38h9" stroke="#FF1F7A" stroke-width="2.400" stroke-linecap="round"/></g>
+            <path class="sp s2" d="M139 12l2 5.200 5.200 2-5.200 2-2 5.200-2-5.200-5.200-2 5.200-2z" fill="#F8F8F8"/>
+            <rect x="8" y="80" width="144" height="8" rx="4" fill="#0A0A0A" opacity=".22"/>
+            <rect id="rt-f" x="8" y="80" width="112" height="8" rx="4" fill="#0A0A0A"/>
+            <g fill="#0A0A0A" opacity=".4"><rect x="11" y="94" width="2" height="5" rx="1"/><rect x="34" y="94" width="2" height="5" rx="1"/><rect x="57" y="94" width="2" height="5" rx="1"/><rect x="80" y="94" width="2" height="5" rx="1"/><rect x="103" y="94" width="2" height="5" rx="1"/><rect x="126" y="94" width="2" height="5" rx="1"/><rect x="147" y="94" width="2" height="5" rx="1"/></g>
+            <g id="rt-k" transform="translate(120 84)"><circle cy="2.500" r="11" fill="#000" opacity=".28"/><circle r="10" fill="#F8F8F8" stroke="#0A0A0A" stroke-width="4"/></g>
+          </svg></span>
+          <span class="vn">Rate Calculator</span>
+          <span class="go"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </a>
-        <a class="tile t-client" href="/client-audit/">
-          <span class="name"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg>Client Audit</span>
-          <span class="line">Ten taps about a prospect. See what to fix first.<span class="go"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+        <a class="vt v-aud" href="/client-audit/">
+          <span class="art"><svg viewBox="0 0 160 104" aria-hidden="true" focusable="false">
+            <circle cx="46" cy="52" r="33" fill="#FFFFFF"/>
+            <circle cx="46" cy="52" r="33" fill="none" stroke="#DEDEDE" stroke-width="10"/>
+            <circle class="arc" cx="46" cy="52" r="33" fill="none" stroke="#FF1F7A" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="80 100" transform="rotate(-90 46 52)"/>
+            <text class="num" x="46" y="63.500" text-anchor="middle" font-size="33" fill="#0A0A0A"><tspan id="au-n">8</tspan><tspan font-size="15" fill="#5A5A5A">/10</tspan></text>
+            <g class="ck k1"><circle cx="99" cy="28" r="8.500" fill="#0A0A0A"/><path d="M95 28.300l2.800 2.800 5.400-5.800" fill="none" stroke="#F8F8F8" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></g>
+            <rect x="113" y="25" width="38" height="6" rx="3" fill="#0A0A0A" opacity=".2"/>
+            <g class="ck k2"><circle cx="99" cy="52" r="8.500" fill="#0A0A0A"/><path d="M95 52.300l2.800 2.800 5.400-5.800" fill="none" stroke="#F8F8F8" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></g>
+            <rect x="113" y="49" width="29" height="6" rx="3" fill="#0A0A0A" opacity=".2"/>
+            <rect x="87" y="64" width="68" height="24" rx="12" fill="#FF1F7A" opacity=".16"/>
+            <g class="ck k3"><circle cx="99" cy="76" r="8.500" fill="#FF1F7A"/><path d="M99 71.500v5.300M99 80.300v.1" fill="none" stroke="#0A0A0A" stroke-width="2.600" stroke-linecap="round"/></g>
+            <rect x="113" y="73" width="34" height="6" rx="3" fill="#0A0A0A"/>
+          </svg></span>
+          <span class="vn">Client Audit</span>
+          <span class="go"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </a>
-        <a class="tile t-job" href="/va-job-board">
-          <span class="name"><svg class="ic" aria-hidden="true"><use href="#i-case"/></svg>Job Board<span class="go"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
-          <span class="newest"><small><i class="live" aria-hidden="true"></i><span id="t-when">Newest on the board</span></small><b id="t-job">Open the job board</b></span>
-          <span class="line">Real remote VA posts, updated every day.</span>
+        <a class="vt v-job" href="/va-job-board">
+          <span class="art"><svg viewBox="0 0 160 104" aria-hidden="true" focusable="false">
+            <g class="jc j3"><rect x="30" y="5" width="100" height="50" rx="10" fill="#F8F8F8" opacity=".2"/></g>
+            <g class="jc j2"><rect x="20" y="16" width="120" height="56" rx="11" fill="#F8F8F8" opacity=".45"/></g>
+            <g class="jc j1"><g class="jfloat">
+              <rect x="12" y="35" width="136" height="68" rx="12" fill="#000" opacity=".45"/>
+              <rect x="10" y="30" width="140" height="68" rx="12" fill="#F8F8F8"/>
+              <circle class="jping" cx="24" cy="45" r="4.500" fill="none" stroke="#13A05B" stroke-width="2"/>
+              <circle cx="24" cy="45" r="4.500" fill="#13A05B"/>
+              <rect x="34" y="42.500" width="30" height="5" rx="2.500" fill="#13A05B" opacity=".4"/>
+              <rect x="20" y="56" width="104" height="7" rx="3.500" fill="#0A0A0A"/>
+              <rect x="20" y="67" width="66" height="7" rx="3.500" fill="#0A0A0A"/>
+              <rect x="20.900" y="80.900" width="40" height="11" rx="5.500" fill="none" stroke="#0A0A0A" stroke-width="1.800"/>
+              <rect x="98" y="79" width="44" height="15" rx="7.500" fill="#FF1F7A"/>
+              <path d="M113.500 86.500h13M122 82.500l4.500 4-4.500 4" fill="none" stroke="#0A0A0A" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/>
+            </g></g>
+          </svg></span>
+          <span class="vn">VA Job Board</span>
+          <span class="go"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </a>
       </div>
     </div>
@@ -505,7 +657,7 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
 
   <section class="jobsec on-white" aria-label="Newest jobs">
     <div class="in">
-      <h2>Three newest jobs</h2>
+      <h2>Newest jobs</h2>
       <div class="jobs" id="jobs" aria-busy="true">
         <div class="job wait"><span class="sr">Loading the newest jobs</span><span class="sk a"></span><span class="sk b"></span></div>
         <div class="job wait"><span class="sk a"></span><span class="sk b"></span></div>
@@ -517,63 +669,35 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
 
   <section class="kit on-black" aria-label="The kits">
     <div class="in">
-      <h2>The kits. Pay once, yours to keep.</h2>
+      <h2>The kits</h2>
       <div class="kits">
-        <div class="kitcard">
+        <div class="kitcard"><img class="kimg" src="/assets/photos/va-hired.jpg" alt="" loading="lazy"><div class="kb">
           <div class="head"><h2>Get Hired Kit</h2><span class="price">$5 one time</span></div>
           <p class="sub">Job post in. Application out.</p>
-          <ul class="ticks"><li><span class="tk"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>Paste any job post</li><li><span class="tk"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>20 interview answers</li><li><span class="tk"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>6 test tasks walked through</li></ul>
           <a class="btn pink wide" href="/get-hired-kit/">See the kit<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </div>
-        <div class="kitcard">
+        </div></div>
+        <div class="kitcard"><img class="kimg" src="/assets/kit-dashboard.webp" alt="Inside the VA Starter Kit" loading="lazy"><div class="kb">
           <div class="head"><h2>VA Starter Kit</h2><span class="price">$9 one time</span></div>
           <p class="sub">Your first client, step by step.</p>
-          <ul class="ticks"><li><span class="tk"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>6 modules, lifetime access</li><li><span class="tk"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>Targeting, outreach and closing</li><li><span class="tk"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>Days 1 and 2 free to read</li></ul>
           <a class="btn pink wide" href="/starterkit/">See the kit<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </div>
+        </div></div>
       </div>
     </div>
   </section>
 
-  <section class="blogsec on-black" aria-label="From the blog">
+  <section class="blogsec on-white" aria-label="From the blog">
     <div class="in">
       <div class="top"><h2>New on the blog</h2><a href="/blog/">All posts</a></div>
-        <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr)); gap:1.5rem;">
-          <!-- BLOG-CARDS:START (auto-generated from /blog/index.html by .github/scripts/sync_blog_home.py — do not edit by hand) -->
-
-          <a href="/blog/posts/how-to-set-working-hours-and-response-times-va-clients" style="display:block; background:#141414; border:1px solid rgba(255,31,122,0.12); padding:1.8rem; text-decoration:none; transition:border-color 0.2s;" onmouseover="this.style.borderColor='rgba(255,31,122,0.4)'" onmouseout="this.style.borderColor='rgba(255,31,122,0.12)'">
-            <span style="display:inline-block; background:#FF1F7A; color:#fff; font-size:0.58rem; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; padding:0.2rem 0.55rem; margin-bottom:1rem;">Onboarding</span>
-            <h3 style="font-family:'Bebas Neue',sans-serif; font-size:1.35rem; letter-spacing:0.03em; color:#F8F8F8; line-height:1.15; margin-bottom:0.75rem;">How to Set Working Hours and Response Times With Your VA Clients (So a 9 PM Message Is Not an Emergency)</h3>
-            <p style="font-size:0.88rem; color:rgba(248,248,248,0.55); line-height:1.6; margin-bottom:1.2rem;">The four answers every client needs from you, where each one lives, and copy-ready wording for new and existing clients.</p>
-            <span style="font-size:0.75rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#FF1F7A;">7 min read &rarr;</span>
-          </a>
-
-          <a href="/blog/posts/what-to-do-when-you-make-a-mistake-on-client-work" style="display:block; background:#141414; border:1px solid rgba(255,31,122,0.12); padding:1.8rem; text-decoration:none; transition:border-color 0.2s;" onmouseover="this.style.borderColor='rgba(255,31,122,0.4)'" onmouseout="this.style.borderColor='rgba(255,31,122,0.12)'">
-            <span style="display:inline-block; background:#FF1F7A; color:#fff; font-size:0.58rem; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; padding:0.2rem 0.55rem; margin-bottom:1rem;">Onboarding</span>
-            <h3 style="font-family:'Bebas Neue',sans-serif; font-size:1.35rem; letter-spacing:0.03em; color:#F8F8F8; line-height:1.15; margin-bottom:0.75rem;">What to Do When You Make a Mistake on Client Work</h3>
-            <p style="font-size:0.88rem; color:rgba(248,248,248,0.55); line-height:1.6; margin-bottom:1.2rem;">Stop the damage, tell the client first, fix it on your own time and name the one change you're making. Plus two copy-ready messages.</p>
-            <span style="font-size:0.75rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#FF1F7A;">6 min read &rarr;</span>
-          </a>
-
-          <a href="/blog/posts/va-agency-vs-independent-virtual-assistant" style="display:block; background:#141414; border:1px solid rgba(255,31,122,0.12); padding:1.8rem; text-decoration:none; transition:border-color 0.2s;" onmouseover="this.style.borderColor='rgba(255,31,122,0.4)'" onmouseout="this.style.borderColor='rgba(255,31,122,0.12)'">
-            <span style="display:inline-block; background:#FF1F7A; color:#fff; font-size:0.58rem; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; padding:0.2rem 0.55rem; margin-bottom:1rem;">Finding Clients</span>
-            <h3 style="font-family:'Bebas Neue',sans-serif; font-size:1.35rem; letter-spacing:0.03em; color:#F8F8F8; line-height:1.15; margin-bottom:0.75rem;">Should You Work for a VA Agency or Go Independent?</h3>
-            <p style="font-size:0.88rem; color:rgba(248,248,248,0.55); line-height:1.6; margin-bottom:1.2rem;">Pay, steady work, control, contracts and taxes compared from the VA's side, plus the hybrid path and five questions to ask an agency before you say yes.</p>
-            <span style="font-size:0.75rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#FF1F7A;">7 min read &rarr;</span>
-          </a>
-
-          <!-- BLOG-CARDS:END -->
-        </div>
+      <ul class="posts">
+        <!-- BLOG-CARDS:START (auto-generated from /blog/index.html by .github/scripts/sync_blog_home.py — do not edit by hand) -->
+        <li><a href="/blog/posts/how-to-set-working-hours-and-response-times-va-clients"><span class="pt"><small>Onboarding</small><b>How to Set Working Hours and Response Times With Your VA Clients (So a 9 PM Message Is Not an Emergency)</b></span><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></a></li>
+        <li><a href="/blog/posts/what-to-do-when-you-make-a-mistake-on-client-work"><span class="pt"><small>Onboarding</small><b>What to Do When You Make a Mistake on Client Work</b></span><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></a></li>
+        <li><a href="/blog/posts/va-agency-vs-independent-virtual-assistant"><span class="pt"><small>Finding Clients</small><b>Should You Work for a VA Agency or Go Independent?</b></span><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></a></li>
+        <!-- BLOG-CARDS:END -->
+      </ul>
     </div>
   </section>
 
-  <section class="mail mail-end on-white" aria-label="Free tools by email">
-    <div class="in">
-      <h2>Get all four in one email</h2>
-      <p class="say">One email with the links to all four free tools. Job tips now and then after that. Free, unsubscribe anytime.</p>
-      <a class="btn dark wide" href="#top">Send me the tools<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-    </div>
-  </section>
 
   </main>
 
@@ -672,12 +796,39 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
       }).join("");
       box.removeAttribute("aria-busy");
       document.getElementById("n-jobs").textContent=jobs.length;
-      document.getElementById("t-job").textContent=tidy(jobs[0].title)||plain(jobs[0].title);
-      document.getElementById("t-when").textContent="Newest on the board, "+when(jobs[0]).toLowerCase();
     }).catch(function(){
       box.removeAttribute("aria-busy");
       box.innerHTML='<a class="job msg" href="/va-job-board">'+ic('info')+'<span class="jt">The job list did not load. The job board has every post.</span>'+ic('chev')+'</a>';
     });
+  })();
+  </script>
+  <script>
+  /* Tool tiles: play once when they scroll into view; the rate slider keeps moving while on screen. */
+  (function(){
+    var grid=document.getElementById("vtiles"); if(!grid)return;
+    var rn=document.getElementById("rt-n"), rf=document.getElementById("rt-f"), rk=document.getElementById("rt-k"), an=document.getElementById("au-n");
+    var calm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+    if(calm||!("IntersectionObserver" in window)||!window.requestAnimationFrame)return;
+    function rate(v){var x=30+v*90;rk.setAttribute("transform","translate("+x.toFixed(1)+" 84)");rf.setAttribute("width",(x-8).toFixed(1));rn.textContent=8+Math.round(v*7)}
+    function ease(p){return p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2}
+    grid.classList.add("pre");rate(0);an.textContent="0";
+    var on=false,t0=0,raf=0;
+    function frame(t){
+      if(!on)return;
+      var s=(t-t0)/1000;
+      an.textContent=Math.round(8*Math.min(1,Math.max(0,(s-.3)/1)));
+      var u=(s-1.8)%6, v;
+      if(s<.4)v=0;else if(s<1.8)v=ease((s-.4)/1.4);
+      else v=u<2.2?1:u<3.6?1-ease((u-2.2)/1.4):u<4.6?0:ease((u-4.6)/1.4);
+      rate(v);
+      raf=requestAnimationFrame(frame);
+    }
+    new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting){
+        if(!grid.classList.contains("go")){grid.classList.remove("pre");grid.classList.add("go");t0=performance.now()}
+        if(!on){on=true;raf=requestAnimationFrame(frame)}
+      }else{on=false;cancelAnimationFrame(raf)}
+    })},{threshold:.2}).observe(grid);
   })();
   </script>
 </body>

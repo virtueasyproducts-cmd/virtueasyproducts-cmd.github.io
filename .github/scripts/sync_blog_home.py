@@ -4,7 +4,7 @@ Sync the "From the Blog" section on the home page (index.html) with the newest
 posts listed at the top of blog/index.html.
 
 Source of truth: blog/index.html card order (newest post first).
-The top N cards are re-rendered into the home page card style, between the
+The top N cards are re-rendered as title rows (label and title), between the
 <!-- BLOG-CARDS:START --> / <!-- BLOG-CARDS:END --> markers.
 
 Run manually (`python .github/scripts/sync_blog_home.py`) or via the
@@ -52,13 +52,10 @@ GRID_RE = re.compile(
 
 
 def render_card(post):
+    # One title row: label and title only (home page, 2026-12-06). No excerpt, no read time.
     return (
-        f'          <a href="/blog/{post["href"]}" style="display:block; background:#141414; border:1px solid rgba(255,31,122,0.12); padding:1.8rem; text-decoration:none; transition:border-color 0.2s;" onmouseover="this.style.borderColor=\'rgba(255,31,122,0.4)\'" onmouseout="this.style.borderColor=\'rgba(255,31,122,0.12)\'">\n'
-        f'            <span style="display:inline-block; background:#FF1F7A; color:#fff; font-size:0.58rem; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; padding:0.2rem 0.55rem; margin-bottom:1rem;">{post["tag"]}</span>\n'
-        f'            <h3 style="font-family:\'Bebas Neue\',sans-serif; font-size:1.35rem; letter-spacing:0.03em; color:#F8F8F8; line-height:1.15; margin-bottom:0.75rem;">{post["title"]}</h3>\n'
-        f'            <p style="font-size:0.88rem; color:rgba(248,248,248,0.55); line-height:1.6; margin-bottom:1.2rem;">{post["excerpt"]}</p>\n'
-        f'            <span style="font-size:0.75rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#FF1F7A;">{post["read"]} &rarr;</span>\n'
-        f'          </a>'
+        f'        <li><a href="/blog/{post["href"]}"><span class="pt"><small>{post["tag"]}</small><b>{post["title"]}</b></span>'
+        f'<svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></a></li>'
     )
 
 
@@ -76,8 +73,8 @@ def main():
         print(f"ERROR: found only {len(posts)} cards in blog/index.html (need {N}).", file=sys.stderr)
         return 1
 
-    cards = "\n\n".join(render_card(p) for p in posts)
-    block = f"{START}\n\n{cards}\n\n          {END}"
+    cards = "\n".join(render_card(p) for p in posts)
+    block = f"{START}\n{cards}\n        {END}"
 
     with open(HOME, "r", encoding="utf-8") as f:
         home = f.read()
