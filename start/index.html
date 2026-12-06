@@ -183,6 +183,8 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
     .unlock .btn{display:flex;width:100%;min-height:56px;letter-spacing:0.06em}
     .unlock .once{display:block;margin-top:10px;font-size:0.9375rem;font-weight:700}
     .unlock+.dim{text-align:center;margin-top:4px}
+    .rc .free-way{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);text-align:center;font-size:0.9375rem;line-height:1.45}
+    .rc .free-way a{display:inline-flex;align-items:center;gap:4px;margin-top:6px}
     .result.pop .in>*{animation:rise .5s var(--ease) both}
     .result.pop .in>:nth-child(2){animation-delay:.05s}
     .result.pop .in>:nth-child(3){animation-delay:.1s}
@@ -577,7 +579,8 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
       var first=(task?"You need someone to "+task:"You need someone who can take this off your plate")+(work.length?", using "+work[0]:"")+(zone?", during "+zone.replace(/\s+hours$/i,"")+" hours":"")+". I have done exactly that, and here is how I would handle your first week.";
       h+='<div class="rc draft"><h3>'+ic('pen')+'Your application draft</h3><p>'+esc(first)+'</p><div class="locked"><span class="lockb">'+ic('lock')+'</span><p aria-hidden="true">In my last role I took a client from a backlog of unanswered requests to a clean daily routine, using the same setup you described. For your first week I would map every recurring task, set up a simple tracker you can check in two minutes, and send you an end-of-day summary so nothing slips.</p><p aria-hidden="true">Interview answers for this post, a test task plan and three follow-up messages for day 3, day 7 and day 14.</p></div>';
       h+='<div class="unlock"><a class="btn pink" href="/get-hired-kit/">Unlock the full application, $9</a><span class="once">One time. No subscription.</span></div>';
-      h+='<p class="dim">Plus interview answers, the test task plan and follow-ups for this post. Your post never left your browser.</p></div>';
+      h+='<p class="dim">Plus interview answers, the test task plan and follow-ups for this post. Your post never left your browser.</p>';
+      h+='<p class="free-way"><b>Or get it free.</b> Share this decoder with one VA friend. When they open your link, your kit unlocks. <a href="/get-hired-kit/?from=start#decode">Get my share link'+ic('arrow')+'</a></p></div>';
       return h;
     }
 
@@ -617,6 +620,7 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
       var t=(input.value||"").trim();
       if(t.length<120){err.textContent="Paste the whole job post, at least a few lines, so there is something to decode.";pad.classList.add("bad");input.setAttribute("aria-invalid","true");input.focus();return;}
       calm();
+      try{localStorage.setItem("ghk-last-post",t.slice(0,8000))}catch(e){}
       if(!scroll||still){show(scroll,false);return;}
       /* A short busy state so the tap is felt before the page moves. */
       go.classList.add("busy");go.setAttribute("aria-busy","true");lbl.textContent="Reading the post";

@@ -384,6 +384,8 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
     }).catch(function(){said("dec-mail-ok","That did not go through. Try again in a moment.");mGo.disabled=false});
   }
   out.addEventListener("click",function(e){var id=e.target&&e.target.id;if(id==="dec-share")share();else if(id==="dec-copy")copyLink();else if(id==="dec-write"||id==="dec-write-2")writePost();else if(id==="dec-post-copy")copyPost();else if(id==="dec-mail-go")save()});
+  /* Arrived from the /start decoder (2026-12-06): reload the post decoded there and show the result with the share card, so the VA does not paste twice. */
+  (function fromStart(){if(!/[?&]from=start(?:&|$)/.test(location.search))return;var t="";try{t=localStorage.getItem("ghk-last-post")||""}catch(e){}if(t.length<120)return;input.value=t;document.getElementById("dec-go").click();try{if(window.clarity)clarity("event","ghk_from_start")}catch(e){}})();
 })();
 </script>
 
