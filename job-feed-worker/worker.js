@@ -109,7 +109,19 @@ const WORLD_DESC_RE = /\b(open to (candidates|applicants) (from )?(anywhere|worl
 
 // ── FETCH FUNCTIONS ──────────────────────────────────────────────
 
-let jsearchDateFields = null;
+let jsearchDateFields = null, jsearchReturned = null, jsearchSample = null, jsearchPageDated = null;
+
+async function pageDatePosted(link) {
+  try {
+    const res = await fetch(link, { headers: { "User-Agent": "Mozilla/5.0 (compatible; Virtueasy/1.0)" }, signal: AbortSignal.timeout(8000) });
+    if (!res.ok) return null;
+    const html = await res.text();
+    const m = html.match(/"datePosted"\s*:\s*"([^"]+)"/);
+    if (!m) return null;
+    const d = new Date(m[1]);
+    return isNaN(d.getTime()) || d.getTime() > Date.now() + 864e5 ? null : d.toISOString();
+  } catch (_) { return null; }
+}
 
 async function fetchJSearch(query, env) {
   if (!env || !env.RAPIDAPI_KEY) return [];
@@ -118,8 +130,10 @@ async function fetchJSearch(query, env) {
     query: query,
     page: '1',
     num_pages: '1',
-    date_posted: 'month', 
-    work_from_home: 'true' 
+    date_posted: 'week',
+    work_from_home: 'true',
+    // Philippines since 2026-12-07: the US default returned only US-only listings with null dates.
+    country: 'ph'
   });
 
   const url = `https://jsearch.p.rapidapi.com/search?${params}`;
@@ -137,11 +151,13 @@ async function fetchJSearch(query, env) {
     const data = await res.json();
     // Shown in /refresh: the date-like fields JSearch actually sent, so a renamed field is visible.
     const first = (data.data || [])[0] || {};
+    jsearchReturned = (data.data || []).length;
+    jsearchSample = (data.data || []).map(j => [j.job_title, j.job_publisher, j.job_country, j.job_apply_link]);
     jsearchDateFields = Object.fromEntries(Object.entries(first).filter(([k]) => /post|date|time|ago/i.test(k)));
 
     // JSearch searches one country (default US) and tags each job with it. A US listing is US only
     // unless its own text says worldwide, and then it still needs a look, so it stays null.
-    return (data.data || []).map(job => {
+    const mapped = (data.data || []).map(job => {
       const loc = [job.job_city, job.job_state, job.job_country].filter(Boolean).join(", ");
       const open = job.job_country === "PH" ? true : WORLD_DESC_RE.test(job.job_description || "") ? null : job.job_country ? false : null;
       return withAccess({
@@ -155,6 +171,14 @@ async function fetchJSearch(query, env) {
         source: job.job_publisher || "JSearch",
       }, loc, open);
     });
+    // JSearch sends null dates (2026-12-07), and its date_posted filter is loose: "today" returned
+    // listings 2 and 8 days old. So read the listing page's own schema.org datePosted. Pages that
+    // block us (Indeed 401, JobLeads 403) stay undated and get dropped. Max 10 subrequests a run.
+    await Promise.all(mapped.filter(j => !j.postedAt && j.url).slice(0, 10).map(async j => {
+      j.postedAt = await pageDatePosted(j.url);
+    }));
+    jsearchPageDated = mapped.filter(j => j.postedAt).length;
+    return mapped;
   } catch (err) {
     console.error("JSearch error:", err.message);
     return [];
@@ -332,7 +356,7 @@ export default {
       const res = await runFetch(env);
       const bySource = {};
       for (const j of res.jobs) bySource[j.source] = (bySource[j.source] || 0) + 1;
-      return new Response(JSON.stringify({ ok: true, count: res.count, openToPH: res.openToPH, droppedUndated: res.droppedUndated, bySource, jsearchDateFields, updatedAt: res.updatedAt }), { headers: cors });
+      return new Response(JSON.stringify({ ok: true, count: res.count, openToPH: res.openToPH, droppedUndated: res.droppedUndated, bySource, jsearchReturned, jsearchPageDated, jsearchDateFields, jsearchSample, updatedAt: res.updatedAt }), { headers: cors });
     }
     
     // Endpoint your front-end website will hit to pull the jobs list

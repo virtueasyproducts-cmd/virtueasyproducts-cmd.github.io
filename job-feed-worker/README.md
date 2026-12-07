@@ -31,7 +31,12 @@ to PH, jobs dropped for no date, jobs per source, and the date fields JSearch se
 `~/.secrets/va-job-feed-check-secret.txt` on Morgan's PC. Each refresh spends one RapidAPI call.
 
 On 2026-12-07 JSearch sent `job_posted_at`, `job_posted_at_timestamp` and
-`job_posted_at_datetime_utc` all null, so all 10 of its jobs are dropped. It adds nothing until it
-sends dates again; the parser already reads all three.
+`job_posted_at_datetime_utc` all null. Same day it was switched to a Philippines search
+(`country: 'ph'`, `date_posted: 'week'`), and an undated JSearch job now gets its date from the
+listing page's own schema.org `datePosted` (up to 10 page fetches a run). Its `date_posted` filter
+cannot stand in for a date: "today" returned listings 2 and 8 days old. Indeed (401) and JobLeads
+(403) block the page read, so those stay undated and are dropped. First run: 10 returned, 4 dated
+and kept (FindTalent, Remote Rocketship, Up2staff), all with no country, so `openToPH: null`.
+`/refresh` also shows `jsearchReturned`, `jsearchPageDated` and `jsearchSample`.
 
 Undo the 2026-12-07 change: roll back to version `5d7832e7-50e2-4257-8206-61aaf75b66a9`.
