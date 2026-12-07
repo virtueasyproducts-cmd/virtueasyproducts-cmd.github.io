@@ -8,33 +8,9 @@
   "use strict";
 
   /* ---- First-party visitor id for advanced matching ------------------- */
-  /* Automatic advanced matching only sees what a visitor types into a form,
-     and almost nobody does, so nearly every event reached Meta carrying just
-     a cookie, an IP and a user agent. That is what holds event match quality
-     at 6.1. A stable first-party id gives every event a durable key to match
-     on. It is random and derived from nothing personal. */
-  var PIXEL_ID = "1552355892525925";
-
-  function visitorId() {
-    var KEY = "ve-visitor-id";
-    try {
-      var v = localStorage.getItem(KEY);
-      if (!v) {
-        v = (window.crypto && window.crypto.randomUUID)
-          ? window.crypto.randomUUID()
-          : "ve-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
-        localStorage.setItem(KEY, v);
-      }
-      return v;
-    } catch (e) { return null; }   // private mode, blocked storage
-  }
-
-  var VISITOR_ID = visitorId();
-  if (VISITOR_ID && typeof window.fbq === "function") {
-    // Re-init with the same pixel id is how Meta takes advanced matching data.
-    // It does not fire a second PageView; only fbq("track", ...) does that.
-    window.fbq("init", PIXEL_ID, { external_id: VISITOR_ID });
-  }
+  /* The inline pixel base code in <head> already inits with external_id read
+     from localStorage "ve-visitor-id". A second fbq("init") here made Meta log
+     "Duplicate Pixel ID" on every page (removed 2026-12-06). */
 
   var PRODUCTS = {
     starterkit:     { name: "VA Starter Kit",           value: 9 },
