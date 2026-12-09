@@ -475,11 +475,27 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
 
   <main>
 
-  <section class="hero ph on-black" id="top" aria-label="Four free tools for virtual assistants">
+  <section class="hero dec on-black" id="top" aria-label="Free job post decoder">
     <div class="in">
-      <div class="shot"><img src="/assets/photos/va-office.jpg" alt="A virtual assistant working at her desk" width="600" height="400" fetchpriority="high"><p class="kick"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Free. No card.</p></div>
-      <h1><span>Four free tools</span> <span>to land your</span> <span><em class="mark">first<svg class="mk" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8C20 3 38 10 55 6S88 4 98 7" pathLength="1" vector-effect="non-scaling-stroke"/></svg></em> VA client.</span></h1>
-      <div class="vera"><span class="face"><img src="/assets/vera.jpg" alt="Vera, the Virtueasy guide" width="120" height="120"><i class="lid l" aria-hidden="true"></i><i class="lid r" aria-hidden="true"></i></span><p class="say">Get all four by email.</p></div>
+      <p class="kick"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Free. No sign-up.</p>
+      <h1><span>Paste a job post.</span> <span>See what the client</span> <span>is <em class="mark">really<svg class="mk" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8C20 3 38 10 55 6S88 4 98 7" pathLength="1" vector-effect="non-scaling-stroke"/></svg></em> asking for.</span></h1>
+      <div id="decode">
+      <div class="pad" id="pad">
+        <div class="pad-top">
+          <label class="kick" for="post"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg>The job post</label>
+          <button class="pad-act" type="button" id="sample">Try a sample post</button>
+          <button class="pad-act" type="button" id="clear" hidden>Clear</button>
+        </div>
+        <textarea id="post" placeholder="Paste the whole post here, including the part about how to apply." aria-describedby="err"></textarea>
+        <p class="err" id="err" role="alert"></p>
+        <div class="pad-foot"><span><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>Stays in your browser. Nothing is sent.</span><b id="count" aria-hidden="true"></b></div>
+      </div>
+      <button class="btn pink wide" id="go" type="button"><span class="lbl">Decode this post</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg><span class="spin" aria-hidden="true"></span></button>
+      <p class="quiet">
+        <a href="/va-job-board">Grab one from the job board<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </p>
+      </div>
+      <div class="vera" style="margin-top:20px"><span class="face"><img src="/assets/vera.jpg" alt="Vera, the Virtueasy guide" width="120" height="120"><i class="lid l" aria-hidden="true"></i><i class="lid r" aria-hidden="true"></i></span><p class="say">Want the 4 free tools in your inbox?</p></div>
       <div class="mail mail-hero">
       <div id="mail-wrap">
         <div class="f">
@@ -492,11 +508,12 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
       </div>
       <p class="ok" id="mail-ok" role="status" hidden><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>You're in! Check your inbox.</p>
       </div>
-      <p class="quiet"><a href="#decode">Or paste a job post and decode it now<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
     </div>
   </section>
 
-  
+  <section class="result on-white" id="result" aria-live="polite" hidden>
+    <div class="in" id="result-in"></div>
+  </section>
 
   <section class="band on-white" aria-label="Virtueasy in numbers">
     <div class="in">
@@ -601,30 +618,6 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
         </a>
       </div>
     </div>
-  </section>
-
-  <section class="hero dec on-black" id="decode" aria-label="Free job post decoder">
-    <div class="in">
-      <h2>Try the decoder now</h2>
-      <div class="pad" id="pad">
-        <div class="pad-top">
-          <label class="kick" for="post"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg>The job post</label>
-          <button class="pad-act" type="button" id="sample">Try a sample post</button>
-          <button class="pad-act" type="button" id="clear" hidden>Clear</button>
-        </div>
-        <textarea id="post" placeholder="Paste the whole post here, including the part about how to apply." aria-describedby="err"></textarea>
-        <p class="err" id="err" role="alert"></p>
-        <div class="pad-foot"><span><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>Stays in your browser. Nothing is sent.</span><b id="count" aria-hidden="true"></b></div>
-      </div>
-      <button class="btn pink wide" id="go" type="button"><span class="lbl">Decode this post</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg><span class="spin" aria-hidden="true"></span></button>
-      <p class="quiet">
-        <a href="/va-job-board">Grab one from the job board<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      </p>
-    </div>
-  </section>
-
-  <section class="result on-white" id="result" aria-live="polite" hidden>
-    <div class="in" id="result-in"></div>
   </section>
 
   <section class="jobsec on-white" aria-label="Newest jobs">
