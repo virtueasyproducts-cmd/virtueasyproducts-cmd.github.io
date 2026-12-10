@@ -185,6 +185,8 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
     .unlock+.dim{text-align:center;margin-top:4px}
     .rc .free-way{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);text-align:center;font-size:0.9375rem;line-height:1.45}
     .rc .free-way a{display:inline-flex;align-items:center;gap:4px;margin-top:6px}
+    .rc .mail-res{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+    .rc .mail-res p.say{font-size:0.9375rem;line-height:1.45;margin-bottom:10px}
     .result.pop .in>*{animation:rise .5s var(--ease) both}
     .result.pop .in>:nth-child(2){animation-delay:.05s}
     .result.pop .in>:nth-child(3){animation-delay:.1s}
@@ -723,7 +725,9 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
       h+='<div class="rc draft"><h3>'+ic('pen')+'Your application draft</h3><p>'+esc(first)+'</p><div class="locked"><span class="lockb">'+ic('lock')+'</span><p aria-hidden="true">In my last role I took a client from a backlog of unanswered requests to a clean daily routine, using the same setup you described. For your first week I would map every recurring task, set up a simple tracker you can check in two minutes, and send you an end-of-day summary so nothing slips.</p><p aria-hidden="true">Interview answers for this post, a test task plan and three follow-up messages for day 3, day 7 and day 14.</p></div>';
       h+='<div class="unlock"><a class="btn pink" href="/get-hired-kit/">Unlock the full application, $5</a><span class="once">One time. No subscription.</span></div>';
       h+='<p class="dim">Plus interview answers, the test task plan and follow-ups for this post. Your post never left your browser.</p>';
-      h+='<p class="free-way"><b>Or get it free.</b> Share this decoder with one VA friend. When they open your link, your kit unlocks. <a href="/get-hired-kit/?from=start#decode">Get my share link'+ic('arrow')+'</a></p></div>';
+      h+='<p class="free-way"><b>Or get it free.</b> Share this decoder with one VA friend. When they open your link, your kit unlocks. <a href="/get-hired-kit/?from=start#decode">Get my share link'+ic('arrow')+'</a></p>';
+      /* Added 2026-12-10 (Vera): the hero email box sits below the first phone screen, and the box gained 0 people in the day after the decoder moved to the top. A decoded visitor who does not pay now can still join, so welcome email 2 reaches them. */
+      h+='<div class="mail mail-res" id="mail-res"><div class="mr-wrap"><p class="say"><b>Not applying today?</b> Get the 4 free tools in your inbox, plus the two-line fix that gets applications read.</p><div class="f"><label class="sr" for="mail-in2">Email address</label><input id="mail-in2" type="email" placeholder="you@email.com" autocomplete="email" inputmode="email"><button class="btn pink" id="mail-go2" type="button">Send them</button></div><p class="err" id="mail-err2" role="alert"></p><p class="note">Free. Unsubscribe anytime.</p></div><p class="ok" id="mail-ok2" role="status" hidden>You\'re in! Check your inbox.</p></div></div>';
       return h;
     }
 
@@ -778,9 +782,7 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
 
     /* Email box: the same MailerLite form and the same signup events the Start Here page has always used. */
     var ML_START_URL="https://assets.mailerlite.com/jsonp/2199748/forms/185198994698273934/subscribe";
-    var mIn=document.getElementById("mail-in"), mGo=document.getElementById("mail-go"), mErr=document.getElementById("mail-err"),
-        mWrap=document.getElementById("mail-wrap"), mOk=document.getElementById("mail-ok");
-    function join(){
+    function joinFrom(mIn,mGo,mErr,mWrap,mOk,where){
       var email=(mIn.value||"").trim();
       if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){mErr.textContent="Enter a valid email address.";mIn.focus();return;}
       mErr.textContent="";mGo.disabled=true;mGo.textContent="Sending";
@@ -793,13 +795,20 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
         mWrap.hidden=true;mOk.hidden=false;
         try{if(window.fbq)fbq("track","Lead",{content_name:"start-hub"})}catch(e){}
         try{if(window.clarity)clarity("event","start_hub_signup")}catch(e){}
+        try{if(window.clarity&&where)clarity("event",where)}catch(e){}
       }).catch(function(){
         mErr.textContent="That did not go through. Try again in a moment.";
         mGo.disabled=false;mGo.textContent="Send it";
       });
     }
+    var mIn=document.getElementById("mail-in"), mGo=document.getElementById("mail-go");
+    function join(){joinFrom(mIn,mGo,document.getElementById("mail-err"),document.getElementById("mail-wrap"),document.getElementById("mail-ok"),"")}
     mGo.addEventListener("click",join);
     mIn.addEventListener("keydown",function(e){if(e.key==="Enter")join()});
+    /* The result box is rebuilt on every decode, so listen on the result section. */
+    function joinRes(){joinFrom(document.getElementById("mail-in2"),document.getElementById("mail-go2"),document.getElementById("mail-err2"),out.querySelector(".mr-wrap"),document.getElementById("mail-ok2"),"start_result_signup")}
+    out.addEventListener("click",function(e){if(e.target&&e.target.closest&&e.target.closest("#mail-go2"))joinRes()});
+    out.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target&&e.target.id==="mail-in2")joinRes()});
     document.getElementById("go").addEventListener("click",function(){try{if(window.clarity)clarity("event","start_decode")}catch(e){}});
 
     /* Live jobs: the same public feed and the same title filter the live Start Here page uses. */
