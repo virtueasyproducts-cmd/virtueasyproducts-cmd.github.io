@@ -370,6 +370,7 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
     const earlyBannerNode = document.getElementById('early-banner');
     const rateBannerNode = document.getElementById('rate-banner');
     const ghkBannerNode = document.getElementById('ghk-banner');
+    const deelBannerNode = document.getElementById('deel-banner');
 
     // ── FETCH JOBS ──────────────────────────────────────────────
     const RELEVANT_TITLE = /\b(virtual assistant|executive assistant|administrative|admin|personal assistant|assistant|social media|online business manager|OBM|operations coordinator|data entry|appointment setter|bookkeep(?:er|ing)?|community manager|content coordinator|chief of staff)\b/i;
@@ -466,6 +467,7 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
       if (earlyBannerNode && earlyBannerNode.parentElement) earlyBannerNode.remove();
       if (rateBannerNode && rateBannerNode.parentElement) rateBannerNode.remove();
       if (ghkBannerNode && ghkBannerNode.parentElement) ghkBannerNode.remove();
+      if (deelBannerNode && deelBannerNode.parentElement) deelBannerNode.remove();
 
       if (!jobs.length) {
         list.innerHTML = `
@@ -506,6 +508,7 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
       placeEarlyBanner();
       placeRateBanner(jobs);
       placeGhkBanner();
+      placeDeelBanner();
     }
 
     // Added 2026-12-05 (Vera): each card is followed by its own decoder link,
@@ -561,6 +564,20 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
         afterCard(cards[5]).insertAdjacentElement('afterend', ghkBannerNode);
       } else {
         list.insertAdjacentElement('afterend', ghkBannerNode);
+      }
+    }
+
+    // Added 2026-12-11 (Vera): the Deel banner sat after the whole list (130+ cards) while
+    // the average visit scrolls under a third of the page, so almost nobody reached it.
+    // After card 15 it comes well past the $5 kit ask (card 6) and the rate ask (card 9).
+    function placeDeelBanner() {
+      const list = document.getElementById('jobs-list');
+      if (!deelBannerNode || !list) return;
+      const cards = list.querySelectorAll('.job-card');
+      if (cards.length > 16) {
+        afterCard(cards[14]).insertAdjacentElement('afterend', deelBannerNode);
+      } else {
+        list.insertAdjacentElement('afterend', deelBannerNode);
       }
     }
 
