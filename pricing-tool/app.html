@@ -292,7 +292,6 @@ select.form-input{appearance:none;background-image:url("data:image/svg+xml,%3Csv
 
     let isLifetime       = accessResult.type === "lifetime";
     let isAnon           = accessResult.type === "anon";
-    const ML_URL         = "https://assets.mailerlite.com/jsonp/2199748/forms/184021092538517454/subscribe";
     const ML_NURTURE_URL = "https://assets.mailerlite.com/jsonp/2199748/forms/185198994698273934/subscribe";
     let storedEmail = "";
     try { storedEmail = localStorage.getItem("ve-pricing-email") || ""; } catch(e) {}
@@ -637,7 +636,7 @@ select.form-input{appearance:none;background-image:url("data:image/svg+xml,%3Csv
       const email=(input&&input.value||"").trim();
       if(!/^[^s@]+@[^s@]+.[^s@]+$/.test(email)){if(err)err.textContent="Enter a valid email address.";if(input)input.focus();return;}
       if(btn){btn.disabled=true;btn.textContent="One moment...";}
-      [ML_URL,ML_NURTURE_URL].forEach(url=>{const fd=new FormData();fd.append("fields[email]",email);fd.append("ml-submit","1");fetch(url,{method:"POST",body:fd,keepalive:true}).catch(()=>{});});
+      [ML_NURTURE_URL].forEach(url=>{const fd=new FormData();fd.append("fields[email]",email);fd.append("ml-submit","1");fetch(url,{method:"POST",body:fd,keepalive:true}).catch(()=>{});});
       try{
         const res=await fetch(ACCESS_API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"grant",email})});
         const data=await res.json();

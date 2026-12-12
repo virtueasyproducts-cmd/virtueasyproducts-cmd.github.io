@@ -147,7 +147,7 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
                 <p>Enter your email to access the calculator. <strong>Try free - only $3 to upgrade for lifetime access!</strong></p>
               </div>
 
-              <form class="ml-block-form" action="https://assets.mailerlite.com/jsonp/2199748/forms/184021092538517454/subscribe" method="post">
+              <form class="ml-block-form" action="https://assets.mailerlite.com/jsonp/2199748/forms/185198994698273934/subscribe" method="post">
                 <div class="ml-form-formContent">
                   <div class="ml-form-fieldRow ml-last-item">
                     <div class="ml-field-group ml-field-email ml-validate-email ml-validate-required">
@@ -195,13 +195,9 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
 <script>
 const ACCESS_API = 'https://virtueasy-pricing-tool-verification.morgan-2bf.workers.dev';
 const APP_URL    = 'https://virtueasy.com/pricing-tool/app';
-const ML_URL     = 'https://assets.mailerlite.com/jsonp/2199748/forms/184021092538517454/subscribe';
-// Second capture, deliberate. The form above files the signup under
-// 'Source: Pricing Tool', which no automation triggers on, so until now a VA who
-// handed over an email for the calculator got one access email and then silence
-// forever. This one files the same address under 'Source: Virtueasy Home Page',
-// the trigger group of the General Subscriber Nurture sequence. Attribution is
-// preserved because the first group is still set.
+// Files the signup under 'Source: Virtueasy Home Page', the trigger group of the
+// General Subscriber Nurture sequence. The separate 'Source: Pricing Tool' group
+// was merged into it on 2026-12-12.
 const ML_NURTURE_URL = 'https://assets.mailerlite.com/jsonp/2199748/forms/185198994698273934/subscribe';
 
 let redirecting = false; // guard against double-fire
@@ -228,11 +224,11 @@ async function grantAndRedirect(email) {
   // Save email immediately (used as an optimistic display key inside the app)
   if (email) { try { localStorage.setItem('ve-pricing-email', email); } catch(e) {} }
 
-  // Fire both ML subscriptions in background - don't wait for either.
+  // Fire the ML subscription in background - don't wait for it.
   // keepalive so the request survives the redirect to app, which fires
   // moments later and would otherwise cancel an in-flight fetch.
   if (email) {
-    [ML_URL, ML_NURTURE_URL].forEach(function (url) {
+    [ML_NURTURE_URL].forEach(function (url) {
       const fd = new FormData();
       fd.append('fields[email]', email);
       fd.append('ml-submit', '1');
