@@ -287,7 +287,7 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
     if(t.length<120){err.textContent="Paste the whole job post, at least a few lines, so there is something to decode.";input.focus();return;}
     err.textContent="";
     LAST=decode(t);POSTN=0;out.innerHTML=render(LAST)+SHARE;out.classList.add("show");
-    try{localStorage.setItem("ghk-last-post",t.slice(0,8000))}catch(e){}
+    try{localStorage.setItem("ghk-last-post",t.slice(0,8000));localStorage.removeItem("ve-apply")}catch(e){}
     try{if(window.clarity)clarity("event","ghk_decoder_run")}catch(e){}
     try{if(window.fbq)fbq("trackCustom","DecoderRun")}catch(e){}
     out.scrollIntoView({behavior:"smooth",block:"start"});

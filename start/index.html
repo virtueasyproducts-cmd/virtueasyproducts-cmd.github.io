@@ -774,7 +774,7 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
       var t=(input.value||"").trim();
       if(t.length<120){err.textContent="Paste the whole job post, at least a few lines, so there is something to decode.";pad.classList.add("bad");input.setAttribute("aria-invalid","true");input.focus();return;}
       calm();
-      try{localStorage.setItem("ghk-last-post",t.slice(0,8000))}catch(e){}
+      try{localStorage.setItem("ghk-last-post",t.slice(0,8000));localStorage.removeItem("ve-apply")}catch(e){}
       if(!scroll||still){show(scroll,false);return;}
       /* A short busy state so the tap is felt before the page moves. */
       go.classList.add("busy");go.setAttribute("aria-busy","true");lbl.textContent="Reading the post";

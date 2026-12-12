@@ -74,6 +74,9 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
     .jb .job-apply{display:inline-flex;align-items:center;gap:5px;font-size:0.8125rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--pink-ink)}
     .jb .job-apply::after{content:'→'}
     .jb .jobs-list>.job-decode{display:block;border-top:0;padding:0 16px 14px;background:#fff;font-size:0.8125rem;font-weight:600;color:var(--pink-ink);text-decoration:underline;text-underline-offset:3px}
+    .jb .jobs-list>.job-write{text-decoration:none}
+    .jb .job-write span{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:var(--r-m);background:var(--pink);color:var(--ink);font-size:0.9375rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase}
+    @media(hover:hover){.jb .job-write:hover span{background:var(--pink-hi)}}
     .jb .state-msg{text-align:center;padding:40px 20px;color:var(--mute);font-size:0.9375rem}
     .jb .state-msg .label{display:block;font-family:var(--display);font-size:2rem;font-weight:400;line-height:1;letter-spacing:0.02em;color:var(--ink);margin-bottom:8px}
 
@@ -407,6 +410,10 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
       }
     }
 
+    // If this file does not load, the board works exactly as before.
+    const writtenJobs = fetch('/apply/jobs.json').then(r => r.ok ? r.json() : []).catch(() => [])
+      .then(a => Object.fromEntries(a.map(j => [j.u, j.id])));
+
     async function loadJobs() {
   try {
     // 1. Added cache-busting timestamp
@@ -415,7 +422,9 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
     
     // 2. Extract and SORT jobs newest first
     const jobs = (data.jobs || []).filter(isRelevantVAJob);
-    jobs.sort((a, b) => new Date(b.postedAt) - new Date(a.postedAt));
+    written = await writtenJobs;
+    const first = j => (inPhilippines() && written[String(j.url || '').split('?')[0]]) ? 1 : 0;
+    jobs.sort((a, b) => first(b) - first(a) || new Date(b.postedAt) - new Date(a.postedAt));
 
     const cutoff = Date.now() - NEW_WINDOW_DAYS * 86400000;
     allJobs = jobs;
@@ -457,6 +466,21 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
       if (days < 7) return `${days}d ago`;
       if (days < 30) return `${Math.floor(days / 7)}w ago`;
       return `${Math.floor(days / 30)}mo ago`;
+    }
+
+    // Added 2026-12-12: jobs we have written an application for. The list is /apply/jobs.json,
+    // built by claude-memory/tools/virtueasy-apply. Every card still ends with a .job-decode link,
+    // because the banner placement below counts on it.
+    let written = {};
+    function writeLink(job) {
+      const id = written[String(job.url || '').split('?')[0]];
+      return id
+        ? `<a class="job-decode job-write" href="/apply/?job=${id}&go=1"><span>Write my application</span></a>`
+        : `<a class="job-decode" href="/get-hired-kit/#decode">Not sure what they want? Decode this post free</a>`;
+    }
+    // These jobs are open to the Philippines, so visitors there see them first. Everyone else keeps newest first.
+    function inPhilippines() {
+      try { return Intl.DateTimeFormat().resolvedOptions().timeZone === 'Asia/Manila'; } catch (_) { return false; }
     }
 
     function renderJobs(jobs) {
@@ -502,7 +526,7 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
               <span class="job-apply">Apply</span>
             </div>
           </a>
-          <a class="job-decode" href="/get-hired-kit/#decode">Not sure what they want? Decode this post free</a>`;
+          ${writeLink(job)}`;
       }).join('');
 
       placeEarlyBanner();
