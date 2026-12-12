@@ -63,10 +63,8 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
 .dec-card.flag .dim{color:#4A3A10}
 .dec-card.flag li{position:relative;padding-left:18px;font-weight:600}
 .dec-card.flag li::before{content:"";position:absolute;left:2px;top:0.55em;width:8px;height:8px;border-radius:2px;background:var(--ink)}
-.dec-lock{position:relative;overflow:hidden;min-height:330px}
 .dec-lock .first{font-size:1.0625rem;line-height:1.5;margin-bottom:8px}
-.dec-lock .blur{filter:blur(5px);user-select:none;pointer-events:none;color:rgba(248,248,248,0.8);line-height:1.6;margin-bottom:8px}
-.dec-lock-cta{position:absolute;left:0;right:0;bottom:0;padding:48px 16px 16px;background:linear-gradient(180deg,rgba(25,22,26,0),var(--surface) 42%);text-align:center}
+.dec-lock-cta{margin-top:18px;text-align:center}
 .dec-lock-cta a{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;padding:8px 18px;border-radius:var(--r-m);background:var(--pink);color:var(--ink);font-weight:700;font-size:1rem;line-height:1.15;letter-spacing:0.06em;text-transform:uppercase;transition:background-color .15s,box-shadow .15s}
 .dec-lock-cta small{display:block;margin-top:10px;font-size:0.875rem;line-height:1.4;color:var(--mute-d)}
 @media(hover:hover){.dec-lock-cta a:hover{background:var(--pink-hi);box-shadow:0 8px 22px -10px rgba(255,31,122,0.8)}}
@@ -278,8 +276,8 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
     var task=r.duties[0]?r.duties[0].replace(/[.;:]$/,""):"";
     task=task?task.charAt(0).toLowerCase()+task.slice(1):"";
     var zone=null;r.hours.forEach(function(x){if(!zone&&!/^\d/.test(x)&&/EST|ET|PST|PT|CST|CT|GMT|UTC|AEST|Eastern|Pacific|Central|Mountain|business hours/i.test(x))zone=x});
-    var first=(task?"You need someone to "+task:"You need someone who can take this off your plate")+(work.length?", using "+work[0]:"")+(zone?", during "+zone.replace(/\s+hours$/i,"")+" hours":"")+". I have done exactly that, and here is how I would handle your first week.";
-    h+='<div class="dec-card dec-lock"><h3>Your application draft</h3><p class="first">'+esc(first)+'</p><p class="blur">In my last role I took a client from a backlog of unanswered requests to a clean daily routine, using the same setup you described. For your first week I would map every recurring task, set up a simple tracker you can check in two minutes, and send you an end-of-day summary so nothing slips. I am available during your working hours and can start with a paid test task so you can see the work before committing.</p><p class="blur">Interview answers for this post, a test task plan and three follow-up messages for day 3, day 7 and day 14.</p><div class="dec-lock-cta"><a href="https://buy.stripe.com/7sYdR9diO8Qoafpc2OdAk06" data-rewardful id="dec-unlock">Unlock the full application, $5</a><small>Plus interview answers, the test task plan and follow-ups for this post. One time, use it on every job.</small><small class="pay-local">About ₱320 or Rs 1,400. Your kit opens the moment you pay, and you can sign in later with the same email.</small><small>No credit card? Any Visa or Mastercard debit card works, like your GCash Card or Maya virtual card.</small></div></div>';
+    var first=(task?"You need someone to "+task:"You need someone who can take this off your plate")+(work.length?", using "+work[0]:"")+(zone?", during "+zone.replace(/\s+hours$/i,"")+" hours":"")+".";
+    h+='<div class="dec-card dec-lock"><h3>Your application draft</h3><p class="first">'+esc(first)+'</p><p class="dim">That is line one. Line two is one real example of your own, even a small one.</p><p class="dim" style="margin-top:0.6rem">The kit lays out the rest from this post and marks the parts only you can fill in. It also has 20 interview answers, 6 test tasks and 5 follow-up messages.</p><div class="dec-lock-cta"><a href="https://buy.stripe.com/7sYdR9diO8Qoafpc2OdAk06" data-rewardful id="dec-unlock">Finish my application, $5</a><small>One time. Use it on every job.</small><small class="pay-local">About ₱320 or Rs 1,400. Your kit opens the moment you pay, and you can sign in later with the same email.</small><small>No credit card? Any Visa or Mastercard debit card works, like your GCash Card or Maya virtual card.</small></div></div>';
     return h;
   }
   var LAST=null,POSTN=0;
@@ -303,8 +301,8 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
   function refPost(o){return fetch(REF_API,{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify(o)}).then(function(r){return r.json()})}
   function myCode(){var c=ls("ve_ref_code");if(!/^[a-z0-9]{8}$/.test(c||"")){var a="abcdefghjkmnpqrstuvwxyz23456789",b=new Uint8Array(8);crypto.getRandomValues(b);c="";for(var i=0;i<8;i++)c+=a[b[i]%a.length];ls("ve_ref_code",c)}return c}
-  function myLink(){return "https://virtueasy.com/get-hired-kit/?r="+myCode()+"#decode"}
-  function shared(){var c=myCode();if(ls("ve_ref_shared")===c)return Promise.resolve();ls("ve_ref_shared",c);return refPost({action:"ref-share",code:c}).catch(function(){ls("ve_ref_shared","")})}
+  function myLink(){return LINK}
+  function shared(){} /* Share-to-unlock closed to new sharers 2026-12-12 (Morgan). checkWon below still honors anyone who shared before that. */
   function fromCode(){var c=ls("ve_ref_from");return /^[a-z0-9]{8}$/.test(c||"")?c:null}
   function friendEvent(kind){var c=fromCode();if(c)refPost({action:"ref-event",code:c,kind:kind}).catch(function(){})}
   (function arrived(){
@@ -339,7 +337,7 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
     friendEvent("checkout_click");
     if(!/[?&]client_reference_id=/.test(a.href))a.href+=(a.href.indexOf("?")<0?"?":"&")+"client_reference_id=ref_"+c;
   },true);
-  var SHARE='<div class="dec-card dec-share"><h3>Know a VA who is applying this week?</h3><p>Send them this free decoder. It takes two minutes and no sign-up.</p><p class="gift">Share it. When one friend opens your link, your full kit unlocks free.</p><button type="button" class="solid write" id="dec-write">Write my post for me</button><div class="post" id="dec-post-box"><textarea id="dec-post" aria-label="Your post, ready to paste"></textarea><div class="row"><button type="button" class="solid" id="dec-post-copy">Copy my post</button><button type="button" id="dec-write-2">Another version</button></div></div><div class="row"><button type="button" id="dec-share">Share it</button><button type="button" id="dec-copy">Copy the link</button></div><p class="ok" id="dec-share-ok" role="status"></p><hr><h3>Want the free starter pack too?</h3><p class="dim">One email with links to all four free tools, then job tips now and then. Optional. Unsubscribe anytime.</p><div class="mail"><input type="email" id="dec-mail" placeholder="you@email.com" autocomplete="email" aria-label="Your email"><button type="button" class="solid" id="dec-mail-go">Send it</button></div><p class="ok" id="dec-mail-ok" role="status"></p></div>';
+  var SHARE='<div class="dec-card dec-share"><h3>Know a VA who is applying this week?</h3><p>Send them this free decoder. It takes two minutes and no sign-up.</p><button type="button" class="solid write" id="dec-write">Write my post for me</button><div class="post" id="dec-post-box"><textarea id="dec-post" aria-label="Your post, ready to paste"></textarea><div class="row"><button type="button" class="solid" id="dec-post-copy">Copy my post</button><button type="button" id="dec-write-2">Another version</button></div></div><div class="row"><button type="button" id="dec-share">Share it</button><button type="button" id="dec-copy">Copy the link</button></div><p class="ok" id="dec-share-ok" role="status"></p><hr><h3>Want the free starter pack too?</h3><p class="dim">One email with links to all four free tools, then job tips now and then. Optional. Unsubscribe anytime.</p><div class="mail"><input type="email" id="dec-mail" placeholder="you@email.com" autocomplete="email" aria-label="Your email"><button type="button" class="solid" id="dec-mail-go">Send it</button></div><p class="ok" id="dec-mail-ok" role="status"></p></div>';
   function said(id,txt){var el=document.getElementById(id);if(el)el.textContent=txt}
   function copyLink(){
     shared();
