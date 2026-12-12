@@ -59,6 +59,10 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
 .ap .pick{display:block;color:var(--ink);text-decoration:none}
 .ap .pick .more{display:inline-block;font-weight:700;color:var(--pink-ink);text-decoration:underline;text-underline-offset:3px}
 .ap .gone{background:var(--warn-bg);border-left:4px solid var(--warn);padding:12px 14px;margin-bottom:14px;font-weight:600}
+.ap .every{list-style:none;margin:0 0 16px;padding:0}
+.ap .every li{position:relative;padding:5px 0 5px 28px;line-height:1.4}
+.ap .every li::before{content:"\2713";position:absolute;left:4px;top:5px;font-weight:700;color:var(--pink-ink)}
+.ap .card p.once{font-size:1.125rem;font-weight:700;line-height:1.35;text-align:center;margin:12px 0 0}
 .ap [hidden]{display:none!important}
 </style>
 <script>(function(w,r){w._rwq=r;w[r]=w[r]||function(){(w[r].q=w[r].q||[]).push(arguments)}})(window,'rewardful');</script>
@@ -119,9 +123,11 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
       <p class="small" style="margin-bottom:14px">Yours to keep, free. The rest of this application:</p>
       <ul class="locked"><li>Your week one plan for this client</li><li>An honest answer to "<span id="q2"></span>"</li><li>Your close, with a question for the client</li></ul>
       <div id="buybox">
-        <a class="btn pink wide" id="buy" href="https://buy.stripe.com/7sYdR9diO8Qoafpc2OdAk06" data-rewardful>Finish my application, $5</a>
-        <p class="small">About ₱320 or Rs 1,400. One time. Your finished application opens the moment you pay, ready to copy.</p>
-        <p class="small">You also get the finished application for every other job on this list, plus 20 interview answers, 6 test tasks and 5 follow-up messages for any job you apply to.</p>
+        <h3>One kit. Every application.</h3>
+        <ul class="every"><li>This application, finished</li><li>The finished application for every other job on our list</li><li>Any other job post: paste it in and get a draft. Use it as many times as you like</li><li>20 interview answers, 6 test tasks and 5 follow-up messages</li></ul>
+        <a class="btn pink wide" id="buy" href="https://buy.stripe.com/7sYdR9diO8Qoafpc2OdAk06" data-rewardful>Get the whole kit, $5</a>
+        <p class="once">$5 once. Not per application.</p>
+        <p class="small">About ₱320 or Rs 1,400. No subscription. It opens the moment you pay, and you can sign back in with the same email for your next job.</p>
         <p class="small">No credit card? Any Visa or Mastercard debit card works, like your GCash Card or Maya virtual card.</p>
       </div>
       <a class="btn pink wide" id="mine" href="/get-hired-kit/ghk-2026-access" hidden>Open it in my kit</a>

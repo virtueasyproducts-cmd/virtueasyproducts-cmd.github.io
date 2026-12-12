@@ -66,6 +66,7 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
 .dec-lock .first{font-size:1.0625rem;line-height:1.5;margin-bottom:8px}
 .dec-lock-cta{margin-top:18px;text-align:center}
 .dec-lock-cta a{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;padding:8px 18px;border-radius:var(--r-m);background:var(--pink);color:var(--ink);font-weight:700;font-size:1rem;line-height:1.15;letter-spacing:0.06em;text-transform:uppercase;transition:background-color .15s,box-shadow .15s}
+.dec-lock-cta small.once{font-size:1.0625rem;font-weight:700;color:var(--paper)}
 .dec-lock-cta small{display:block;margin-top:10px;font-size:0.875rem;line-height:1.4;color:var(--mute-d)}
 @media(hover:hover){.dec-lock-cta a:hover{background:var(--pink-hi);box-shadow:0 8px 22px -10px rgba(255,31,122,0.8)}}
 .dec-share .row{display:grid;gap:10px;margin-top:12px}
@@ -194,12 +195,12 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
     <p class="lede">You found the job. You sent the application. Nobody wrote back. This kit covers everything between the job post and the yes: reading the listing, writing the application, the interview, the paid test task and the follow-up.</p>
     <div class="buy">
       <span class="price-num sticker">$5</span>
-      <span class="price-label say">one time, instant access</span>
+      <span class="price-label say">once, for every job you apply to</span>
     </div>
     <a href="https://buy.stripe.com/7sYdR9diO8Qoafpc2OdAk06" class="btn pink wide" data-rewardful>Get the Kit</a>
     <p class="pay-local fine">About ₱320 or Rs 1,400. Your kit opens the moment you pay, and you can sign in later with the same email.</p><p class="fine">No credit card? Any Visa or Mastercard debit card works, like your GCash Card or Maya virtual card. In Pakistan, turn on international online payments in your bank or wallet app first.</p>
     <p class="fine">Payments processed securely by Messick Marketing, the company behind Virtueasy.</p>
-    <p class="fine">One-time payment. No subscription. Already bought it? <a href="login">Sign in</a>.</p>
+    <p class="fine">One payment, lifetime access, as many job posts as you like. No subscription. Already bought it? <a href="login">Sign in</a>.</p>
     <p class="quiet"><a href="#sample">See two real pages from inside the kit<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
     <p class="quiet"><a href="#decode">Or try it free first: decode a job post<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
   </div>
@@ -277,7 +278,7 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
     task=task?task.charAt(0).toLowerCase()+task.slice(1):"";
     var zone=null;r.hours.forEach(function(x){if(!zone&&!/^\d/.test(x)&&/EST|ET|PST|PT|CST|CT|GMT|UTC|AEST|Eastern|Pacific|Central|Mountain|business hours/i.test(x))zone=x});
     var first=(task?"You need someone to "+task:"You need someone who can take this off your plate")+(work.length?", using "+work[0]:"")+(zone?", during "+zone.replace(/\s+hours$/i,"")+" hours":"")+".";
-    h+='<div class="dec-card dec-lock"><h3>Your application draft</h3><p class="first">'+esc(first)+'</p><p class="dim">That is line one. Line two is one real example of your own, even a small one.</p><p class="dim" style="margin-top:0.6rem">The kit lays out the rest from this post and marks the parts only you can fill in. It also has 20 interview answers, 6 test tasks and 5 follow-up messages.</p><div class="dec-lock-cta"><a href="https://buy.stripe.com/7sYdR9diO8Qoafpc2OdAk06" data-rewardful id="dec-unlock">Finish my application, $5</a><small>One time. Use it on every job.</small><small class="pay-local">About ₱320 or Rs 1,400. Your kit opens the moment you pay, and you can sign in later with the same email.</small><small>No credit card? Any Visa or Mastercard debit card works, like your GCash Card or Maya virtual card.</small></div></div>';
+    h+='<div class="dec-card dec-lock"><h3>Your application draft</h3><p class="first">'+esc(first)+'</p><p class="dim">That is line one. Line two is one real example of your own, even a small one.</p><p class="dim" style="margin-top:0.6rem">The kit lays out the rest from this post and marks the parts only you can fill in. It also has 20 interview answers, 6 test tasks and 5 follow-up messages.</p><div class="dec-lock-cta"><a href="https://buy.stripe.com/7sYdR9diO8Qoafpc2OdAk06" data-rewardful id="dec-unlock">Get the whole kit, $5</a><small class="once">$5 once. Not per application.</small><small>Paste in every job post you apply to, as many as you like.</small><small class="pay-local">About ₱320 or Rs 1,400. Your kit opens the moment you pay, and you can sign in later with the same email.</small><small>No credit card? Any Visa or Mastercard debit card works, like your GCash Card or Maya virtual card.</small></div></div>';
     return h;
   }
   var LAST=null,POSTN=0;
@@ -543,7 +544,7 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
   <div class="in">
     <div class="kitcard">
       <p class="kick">Everything included</p>
-      <h2>Built for the next job you apply to.</h2>
+      <h2>Built for every job you apply to.</h2>
       <ul class="ticks">
         <li><span class="tk" aria-hidden="true">✓</span>Listing decoder: 6 questions to run on every job post</li>
         <li><span class="tk" aria-hidden="true">✓</span>7 scam warning signs, so you know when to walk away</li>
