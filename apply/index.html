@@ -216,10 +216,12 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
     function say(t){b.textContent=t;setTimeout(function(){b.textContent=old},1800)}
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(function(){say("Copied")},function(){say("Select the text to copy it")});else say("Select the text to copy it");
   };
-  /* Tag the checkout with the job, unless an affiliate or referral id is already there. */
+  /* Tag the checkout with the job and where the visitor came from (?src= on the link, or the app they
+     tapped from), unless an affiliate or referral id is already there. Kept for the visit. */
+  var src="";try{src=(new URLSearchParams(location.search).get("src")||sessionStorage.getItem("ve-src")||(/facebook|fb\.com/i.test(document.referrer)?"facebook":/instagram/i.test(document.referrer)?"instagram":/tiktok/i.test(document.referrer)?"tiktok":"")).replace(/[^A-Za-z0-9_-]/g,"").slice(0,40);if(src)sessionStorage.setItem("ve-src",src)}catch(x){}
   document.addEventListener("click",function(e){
     var a=e.target&&e.target.closest&&e.target.closest("#buy");if(!a)return;ev("apply_buy");
-    if(!/[?&]client_reference_id=/.test(a.href))a.href+=(a.href.indexOf("?")<0?"?":"&")+"client_reference_id=apply_"+J.id;
+    if(!/[?&]client_reference_id=/.test(a.href))a.href+=(a.href.indexOf("?")<0?"?":"&")+"client_reference_id=apply_"+J.id+(src?"-"+src:"");
   },true);
 })();
 </script>
