@@ -203,9 +203,12 @@ export function renderEmail(jobs) {
 
   ${sections}
 
-  <tr><td style="padding-top:32px;">
-    <a href="https://virtueasy.com/starterkit/" style="background:${PINK};color:#ffffff;font-size:14px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;text-decoration:none;padding:14px 28px;display:inline-block;">
-      Get the VA Starter Kit
+  <tr><td style="padding-top:32px;color:${INK};font-size:16px;line-height:1.6;">
+    Found one worth applying to? The VA Get Hired Kit turns the job post into your application. $5 once, for every job you apply to.
+  </td></tr>
+  <tr><td style="padding-top:16px;">
+    <a href="https://virtueasy.com/get-hired-kit/" style="background:${PINK};color:#ffffff;font-size:14px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;text-decoration:none;padding:14px 28px;display:inline-block;">
+      See the $5 kit
     </a>
   </td></tr>
 
