@@ -147,6 +147,16 @@ function renderJob(job) {
   </tr>`;
 }
 
+// Offer block at the very top of every digest, above the first job listing.
+const DECODER_OFFER = `
+<table width="100%" cellpadding="0" cellspacing="0" style="background:#0A0A0A;border-radius:8px;margin:0 0 24px 0;">
+  <tr><td style="padding:24px;font-family:Barlow,Arial,sans-serif;color:#F8F8F8;">
+    <p style="margin:0 0 8px 0;font-family:'Bebas Neue',Impact,sans-serif;font-size:26px;letter-spacing:1px;color:#F8F8F8;">Before you apply, find the hidden test</p>
+    <p style="margin:0 0 18px 0;font-size:15px;line-height:1.5;color:#F8F8F8;">Many VA job posts hide a small test, like a code word or a specific subject line. Miss it and your application gets skipped. Paste any post below into the free Job Post Decoder and see what the client is really checking for.</p>
+    <a href="https://virtueasy.com/start/#decode" style="display:inline-block;background:#FF1F7A;color:#ffffff;text-decoration:none;font-weight:bold;padding:12px 22px;border-radius:6px;font-size:15px;">Decode a job post</a>
+  </td></tr>
+</table>`;
+
 export function renderEmail(jobs) {
   const grouped = groupByCategory(jobs);
   const sections = grouped.map(([cat, list]) => `
@@ -168,6 +178,9 @@ export function renderEmail(jobs) {
 <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background:#f4f4f4;padding:24px 12px;">
 <tr><td align="center">
 <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="max-width:600px;background:#ffffff;padding:32px;font-family:Helvetica,Arial,sans-serif;">
+
+  <tr><td>${DECODER_OFFER}
+  </td></tr>
 
   <tr><td style="font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:${PINK};">
     Your Monday job list
