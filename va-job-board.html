@@ -59,7 +59,7 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
     .jb .jobs-count{font-weight:700;color:var(--ink)}
     .jb .jobs-list{display:block}
     .jb .jobs-list>*+*{border-top:1px solid var(--line)}
-    .jb .job-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:start;padding:16px;background:#fff;color:var(--ink);text-decoration:none;cursor:pointer;transition:background-color .15s}
+    .jb .job-card,.jb .kit-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:start;padding:16px;background:#fff;color:var(--ink);text-decoration:none;cursor:pointer;transition:background-color .15s}
     .jb a.job-card:active{background:#EFEFEF}
     @media(hover:hover){.jb a.job-card:hover{background:var(--paper)}}
     .jb .job-left{min-width:0}
@@ -101,6 +101,11 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
     .jb .early-banner button:active,.jb .rate-banner a.rate-cta:active{transform:translateY(1px) scale(.985)}
     @media(hover:hover){.jb .early-banner button:hover{background:var(--pink-hi)}.jb .rate-banner a.rate-cta:hover{background:#2A262B}}
 
+    /* kit card every 10 jobs: same shape as a listing, labelled as ours so nobody takes it for a job */
+    .jb .jobs-list>.kit-card{background:#FFF1F7;box-shadow:inset 4px 0 0 var(--pink)}
+    @media(hover:hover){.jb a.kit-card:hover{background:#FFE6F0}}
+    .jb .kit-card .job-tag.ours{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+
     /* photo and the kit */
     .jb .vz-photo{max-width:none;padding:0;margin:0 0 16px}
     .jb .blueprint-banner{max-width:none;margin:0;padding:0}
@@ -136,9 +141,14 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
     .jb .popup-success .check{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--ok-bg);color:var(--ok);font-size:1.5rem;font-weight:700}
     .jb .popup-success h3{font-family:var(--display);font-size:2.25rem;line-height:1;letter-spacing:0.02em;color:var(--ink)}
     .jb .popup-success p{margin:0}
+    .jb .popup-kit{display:none}
+    .jb .popup-kit a{display:flex;align-items:center;justify-content:center;min-height:52px;padding:8px 16px;border-radius:var(--r-m);font-weight:700;font-size:1rem;letter-spacing:0.06em;text-transform:uppercase;text-decoration:none}
+    .jb .popup-kit .kit-go{background:var(--pink);color:var(--ink)}
+    .jb .popup-kit .job-go{margin-top:10px;border:2px solid var(--ink);color:var(--ink)}
+    @media(hover:hover){.jb .popup-kit .kit-go:hover{background:var(--pink-hi)}}
 
     @media(max-width:600px){
-      .jb .job-card{grid-template-columns:minmax(0,1fr)}
+      .jb .job-card,.jb .kit-card{grid-template-columns:minmax(0,1fr)}
       .jb .job-right{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 12px;text-align:left}
       .jb .job-salary{white-space:normal}
       .jb .job-apply{margin-left:auto}
@@ -250,7 +260,7 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
     <div class="early-banner" id="early-banner">
       <div class="early-banner-text">
         <p class="lock">Fresh this week</p>
-        <p class="headline"><span id="early-count">0</span> new jobs posted this week</p>
+        <p class="headline"><span id="early-count">New jobs</span> posted this week</p>
         <p class="sub">Early applicants get read first. Get each week's new jobs in your inbox every Monday so you never miss one.</p>
       </div>
       <button id="early-cta">Email me new jobs</button>
@@ -259,7 +269,7 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
     <div class="rate-banner" id="rate-banner">
       <div class="rate-banner-text">
         <p class="eyebrow">Pay not listed</p>
-        <p class="headline"><span id="rate-count">0</span> of the jobs on this board do not say what they pay</p>
+        <p class="headline"><span id="rate-count">Many</span> of the jobs on this board do not say what they pay</p>
         <p class="sub">Decide your number before you reply, not after they name one. The rate calculator is free to try and takes about two minutes.</p>
       </div>
       <a class="rate-cta" href="/pricing-tool/" id="rate-cta">Work out my rate</a>
@@ -287,13 +297,13 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
 
   <section class="jb-more on-black">
   <div class="in">
-<div class="vz-photo"><div class="vz-photo-in"><img src="/assets/photos/va-job-search.jpg" alt="A virtual assistant checking a job listing on her phone beside her laptop" width="960" height="640" loading="lazy" style="object-position:center 40%"><div class="vz-chip"><i></i><div><b>Updated every day</b><small>Remote VA, admin and social media jobs</small></div></div></div></div>
+<div class="vz-photo"><div class="vz-photo-in"><img src="/assets/photos/va-job-search.jpg" alt="A virtual assistant checking a job listing on her phone beside her laptop" width="960" height="640" loading="lazy" style="object-position:center 40%"><div class="vz-chip"><i></i><div><b>Updated every day</b> <small>Remote VA, admin and social media jobs</small></div></div></div></div>
   <div class="blueprint-banner">
     <div class="blueprint-inner kitcard">
       <div class="blueprint-text">
         <p class="eyebrow">Land more clients</p>
         <h2>The VA Starter Kit</h2>
-        <p>Everything you need to launch, pitch, and scale your VA business.</p>
+        <p>Everything you need to launch, pitch, and scale your VA business. $9 once.</p>
       </div>
       <a href="/starterkit/" class="blueprint-btn">Get the Starter Kit →</a>
     </div>
@@ -329,7 +339,14 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
       <div class="popup-success" id="popup-success">
         <div class="check">✓</div>
         <h3>You're In</h3>
-        <p>New jobs land in your inbox every Monday. Opening your job now.</p>
+        <p>New jobs land in your inbox every Monday.</p>
+      </div>
+      <div class="popup-kit" id="popup-kit">
+        <p class="popup-eyebrow" id="popup-kit-eyebrow">Before you apply</p>
+        <h2>Make your first two lines count</h2>
+        <p>Paste this job post into the Get Hired Kit and it builds your application around it, plus interview answers and follow-ups. $5 once, for every job you apply to.</p>
+        <a class="kit-go" id="popup-kit-go" href="/get-hired-kit/" target="_blank" rel="noopener">See the $5 kit</a>
+        <a class="job-go" id="popup-job-go" href="#" target="_blank" rel="noopener noreferrer">Open the job →</a>
       </div>
     </div>
   </div>
@@ -436,7 +453,7 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
 
     if (earlyCount > 0) {
       const ec = (earlyBannerNode || document).querySelector('#early-count');
-      if (ec) ec.textContent = earlyCount;
+      if (ec) ec.textContent = `${earlyCount} new ${earlyCount === 1 ? 'job' : 'jobs'}`;
       if (earlyBannerNode) earlyBannerNode.classList.add('show');
     }
 
@@ -533,7 +550,37 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
       placeRateBanner(jobs);
       placeGhkBanner();
       placeDeelBanner();
+      placeKitCards();
     }
+
+    // Added 2026-12-13: a kit card in the list after job 20, 30, 40 and so on. The banners above
+    // cover the first 15 jobs. Not a .job-card, so it never counts as a job or opens the popup.
+    const KIT_LINES = [
+      ['Found one worth applying to?', 'The Get Hired Kit turns the job post into your application'],
+      ['Applied and heard nothing back?', 'The Get Hired Kit has 5 follow-up messages ready to send'],
+      ['Got an interview?', 'The Get Hired Kit has 20 interview answers and 6 test tasks']
+    ];
+    function placeKitCards() {
+      const cards = document.querySelectorAll('#jobs-list .job-card');
+      for (let n = 20, i = 0; n < cards.length; n += 10, i++) {
+        const [title, sub] = KIT_LINES[i % KIT_LINES.length];
+        afterCard(cards[n - 1]).insertAdjacentHTML('afterend', `
+          <a class="kit-card" href="/get-hired-kit/">
+            <div class="job-left">
+              <div class="job-title">${title}</div>
+              <div class="job-company">${sub}</div>
+              <div class="job-tags"><span class="job-tag ours">From Virtueasy, not a job</span></div>
+            </div>
+            <div class="job-right">
+              <span class="job-salary">$5 once</span>
+              <span class="job-apply">See the kit</span>
+            </div>
+          </a>`);
+      }
+    }
+    document.getElementById('jobs-list').addEventListener('click', e => {
+      if (e.target.closest('a.kit-card') && typeof window.clarity === 'function') window.clarity('event', 'jobboard_kit_card');
+    });
 
     // Added 2026-12-05 (Vera): each card is followed by its own decoder link,
     // so a banner goes after that link, never between a job and its link.
@@ -651,14 +698,31 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
 
     // Closing without subscribing is a real choice — remember it.
     let pendingJobUrl = null;
-    let pendingJobWin = null;
 
+    // window.open returns null when given 'noopener', which used to open the job in a new tab
+    // and also replace the board. Cut the opener by hand instead.
     function continueToJob() {
       if (!pendingJobUrl) return;
       const url = pendingJobUrl;
       pendingJobUrl = null;
-      const w = window.open(url, '_blank', 'noopener');
-      if (!w) window.location.href = url;
+      const w = window.open(url, '_blank');
+      if (w) { try { w.opener = null; } catch(_) {} }
+      else window.location.href = url;
+    }
+
+    // Added 2026-12-13: after someone signs up or taps No thanks, one kit offer before the job opens.
+    function showPopupStep(step) {
+      document.getElementById('popup-form-wrap').style.display = step === 'form' ? '' : 'none';
+      document.getElementById('popup-success').style.display = step === 'success' ? 'flex' : 'none';
+      document.getElementById('popup-kit').style.display = step === 'kit' ? 'block' : 'none';
+    }
+
+    function showKitStep(joined) {
+      document.getElementById('popup-kit-eyebrow').textContent = joined ? "You're on the list. Before you apply" : 'Before you apply';
+      document.getElementById('popup-job-go').href = pendingJobUrl;
+      showPopupStep('kit');
+      document.getElementById('popup-job-go').focus({ preventScroll: true });
+      try { if (typeof window.clarity === 'function') window.clarity('event', 'jobboard_kit_popup_shown'); } catch(_) {}
     }
 
     function dismissPopup() {
@@ -683,7 +747,18 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
     }
 
     document.getElementById('popup-close').addEventListener('click', dismissPopup);
-    document.getElementById('popup-skip').addEventListener('click', dismissPopup);
+    document.getElementById('popup-skip').addEventListener('click', () => {
+      if (!pendingJobUrl) { dismissPopup(); return; }
+      try { if (!localStorage.getItem(POPUP_KEY)) localStorage.setItem(DISMISS_KEY, '1'); } catch(e) {}
+      showKitStep(false);
+    });
+    document.getElementById('popup-job-go').addEventListener('click', () => {
+      pendingJobUrl = null;
+      setTimeout(hidePopup, 0);
+    });
+    document.getElementById('popup-kit-go').addEventListener('click', () => {
+      try { if (typeof window.clarity === 'function') window.clarity('event', 'jobboard_kit_popup_click'); } catch(_) {}
+    });
 
     // Click the backdrop to close.
     document.getElementById('popup').addEventListener('click', e => {
@@ -691,7 +766,7 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
     });
 
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') dismissPopup();
+      if (e.key === 'Escape' && document.getElementById('popup').classList.contains('active')) dismissPopup();
     });
 
     // Banner CTA re-opens the popup even after a dismissal.
@@ -701,6 +776,7 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
 
     document.getElementById('early-cta').addEventListener('click', () => {
       popupTriggered = true;
+      showPopupStep('form');
       document.getElementById('popup').classList.add('active');
       document.getElementById('popup-email').focus();
     });
@@ -764,11 +840,9 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
         if (cta) cta.remove();
       }
 
-      document.getElementById('popup-form-wrap').style.display = 'none';
-      const success = document.getElementById('popup-success');
-      success.style.display = 'flex';
-
-      setTimeout(() => { hidePopup(); continueToJob(); }, 1600);
+      if (pendingJobUrl) { showKitStep(true); return; }
+      showPopupStep('success');
+      setTimeout(hidePopup, 1600);
     });
 
     // ── INIT ─────────────────────────────────────────────────────
