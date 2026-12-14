@@ -25,6 +25,13 @@
   // Pages that sit behind the purchase. No banner, nothing to sell.
   var QUIET_PAGES = /\/(unlock|dashboard|login|ok-2026-access|app)(\.html)?$/;
 
+  // Source tags on buy links (2026-12-12). Not a promo: it runs after END too. source.js loads once.
+  try {
+    var srcTags = document.createElement("script");
+    srcTags.src = "/assets/js/source.js";
+    document.head.appendChild(srcTags);
+  } catch (e) {}
+
   if (Date.now() >= END) return;
   // The kit sales pages load this file directly as well as through track.js, so the
   // free price is in place before a slow phone can tap a $9 button. Run once.
