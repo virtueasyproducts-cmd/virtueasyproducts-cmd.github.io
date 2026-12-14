@@ -286,7 +286,12 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
     .mail .note{font-size:0.875rem;color:var(--mute);margin-top:10px}
     .mail .err{margin-top:10px;border-radius:0 var(--r-s) var(--r-s) 0}
     .mail .ok{display:flex;gap:8px;align-items:center;padding:14px;border-radius:var(--r-m);background:var(--ok-bg);color:var(--ink);font-size:1rem;font-weight:600;line-height:1.4}
-    .mail .ok .ic{color:var(--ok)}
+    .mail .ok .ic{color:var(--ok);flex-shrink:0}
+    /* Thank-you after the first-screen signup: shows the $5 kit (Morgan's yes, 2026-12-14). */
+    .mail .thanks{padding:16px;border-radius:var(--r-m);background:#fff;color:var(--ink)}
+    .mail .thanks p{font-size:1.0625rem;line-height:1.45;margin:0 0 12px}
+    .mail .thanks .ok{font-size:1rem;margin-bottom:14px}
+    .mail .thanks .btn{display:flex;width:100%}
 
 
     /* 10. start v2 (2026-11-30): email in the first screen, four named tools */
@@ -492,7 +497,12 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
         <p class="err" id="mail-err" role="alert"></p>
         <p class="note">Free. Unsubscribe anytime.</p>
       </div>
-      <p class="ok" id="mail-ok" role="status" hidden><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>You're in! Check your inbox.</p>
+      <div class="thanks" id="mail-ok" role="status" hidden>
+        <p class="ok"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>You're in! Your four free tools are on the way to your inbox.</span></p>
+        <p>Applying to a job today? The Get Hired Kit turns a job post into a finished application you can send.</p>
+        <p><b>$5 once.</b> Not per application.</p>
+        <a class="btn pink" id="thanks-kit" href="/get-hired-kit/">See the kit, $5</a>
+      </div>
       </div>
       <p class="quiet"><a href="#decode">Or paste a job post and decode it now<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
     </div>
@@ -811,6 +821,7 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
     var mIn=document.getElementById("mail-in"), mGo=document.getElementById("mail-go");
     function join(){joinFrom(mIn,mGo,document.getElementById("mail-err"),document.getElementById("mail-wrap"),document.getElementById("mail-ok"),"")}
     mGo.addEventListener("click",join);
+    document.getElementById("thanks-kit").addEventListener("click",function(){try{if(window.clarity)clarity("event","start_thanks_kit")}catch(e){}});
     mIn.addEventListener("keydown",function(e){if(e.key==="Enter")join()});
     /* The result box is rebuilt on every decode, so listen on the result section. */
     function joinRes(){joinFrom(document.getElementById("mail-in2"),document.getElementById("mail-go2"),document.getElementById("mail-err2"),out.querySelector(".mr-wrap"),document.getElementById("mail-ok2"),"start_result_signup")}
