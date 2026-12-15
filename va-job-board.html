@@ -343,8 +343,8 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
       </div>
       <div class="popup-kit" id="popup-kit">
         <p class="popup-eyebrow" id="popup-kit-eyebrow">Before you apply</p>
-        <h2>Make your first two lines count</h2>
-        <p>Paste this job post into the Get Hired Kit and it builds your application around it, plus interview answers and follow-ups. $5 once, for every job you apply to.</p>
+        <h2 id="popup-kit-title">Make your first two lines count</h2>
+        <p id="popup-kit-text">Paste this job post into the Get Hired Kit and it builds your application around it, plus interview answers and follow-ups. $5 once, for every job you apply to.</p>
         <a class="kit-go" id="popup-kit-go" href="/get-hired-kit/" target="_blank" rel="noopener">See the $5 kit</a>
         <a class="job-go" id="popup-job-go" href="#" target="_blank" rel="noopener noreferrer">Open the job →</a>
       </div>
@@ -720,6 +720,21 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
     function showKitStep(joined) {
       document.getElementById('popup-kit-eyebrow').textContent = joined ? "You're on the list. Before you apply" : 'Before you apply';
       document.getElementById('popup-job-go').href = pendingJobUrl;
+      // Added 2026-12-15 (Vera): if we have already written the application for this job, offer that
+      // instead of the general kit page. The button opens a new tab, which starts with no saved
+      // source, so carry the source on the link or the checkout loses where the visitor came from.
+      let src = '';
+      try { src = (sessionStorage.getItem('ve-src') || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40); } catch(_) {}
+      const writtenId = written[String(pendingJobUrl || '').split('?')[0]];
+      const kitGo = document.getElementById('popup-kit-go');
+      if (writtenId) {
+        document.getElementById('popup-kit-title').textContent = 'We started this application for you';
+        document.getElementById('popup-kit-text').textContent = 'We read this job post. Answer two questions and your first two lines are written, free. The finished application is in the Get Hired Kit. $5 once, for every job you apply to.';
+        kitGo.textContent = 'Write my application';
+        kitGo.href = '/apply/?job=' + writtenId + '&go=1' + (src ? '&src=' + src : '');
+      } else if (src) {
+        kitGo.href = '/get-hired-kit/?src=' + src;
+      }
       showPopupStep('kit');
       document.getElementById('popup-job-go').focus({ preventScroll: true });
       try { if (typeof window.clarity === 'function') window.clarity('event', 'jobboard_kit_popup_shown'); } catch(_) {}
