@@ -213,7 +213,7 @@ textarea.final{min-height:220px}
   window.__ghkUnlock = fetch(GHK_API, {
     method:'POST', headers:{'Content-Type':'application/json'},
     body: JSON.stringify({ action:'product-verify', product:'gethired', token: t })
-  }).then(function(r){ return r.json(); }).then(function(d){
+  }).then(function(r){ if(!r.ok) throw new Error("Access service unavailable"); return r.json(); }).then(function(d){
     // The encrypted block sits at the end of the page; wait until it has been parsed.
     return new Promise(function(res){ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', function(){ res(d); }) : res(d); });
   }).then(function(d){

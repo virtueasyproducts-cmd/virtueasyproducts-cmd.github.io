@@ -95,9 +95,9 @@ p{font-size:0.95rem;color:var(--muted);line-height:1.6;max-width:340px;margin:0 
       if (sessionId && data.free && typeof window.fbq === "function") {
         fbq("track", "Lead", { content_name: "VA Get Hired Kit (free claim)", content_ids: ["gethired"] },
           { eventID: "freeclaim_gethired_" + sessionId });
-      } else if (sessionId && typeof window.fbq === "function") {
+      } else if (sessionId && typeof window.fbq === "function" && Number.isFinite(data.amount_total) && data.currency === "USD") {
         fbq("track", "Purchase", {
-          value: 5.00, currency: "USD",
+          value: data.amount_total / 100, currency: data.currency,
           content_name: "VA Get Hired Kit",
           content_ids: ["gethired"], content_type: "product", num_items: 1
         }, { eventID: "purchase_gethired_" + sessionId });

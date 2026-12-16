@@ -546,7 +546,7 @@ textarea.journal-input::placeholder{color:rgba(255,255,255,0.2)}
   function b64(s){ var bin = atob(s), out = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i); return out; }
   function ready(v){ return new Promise(function(res){ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', function(){ res(v); }) : res(v); }); }
   fetch(API, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ action:'product-verify', product:'starterkit', token: t }) })
-  .then(function(r){ return r.json(); }).then(ready).then(function(d){
+  .then(function(r){ if(!r.ok) throw new Error("Access service unavailable"); return r.json(); }).then(ready).then(function(d){
     if(!(d && d.valid && d.contentKey)){ try { localStorage.removeItem(TOKEN); } catch(e) {} window.location.replace('login'); return; }
     var raw = b64(document.getElementById('kitData').textContent.trim());
     return crypto.subtle.importKey('raw', b64(d.contentKey), 'AES-GCM', false, ['decrypt'])
