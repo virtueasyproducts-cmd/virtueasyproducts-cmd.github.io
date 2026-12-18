@@ -152,7 +152,7 @@ textarea.final{min-height:220px}
 @media(max-width:820px){
   /* iPhone Safari zooms into any field under 16px. */
   .field input,.field select,.field textarea,.tracker-table input,.tracker-table select{font-size:16px}
-  .sidebar{position:sticky;top:56px;z-index:90;scrollbar-width:none}
+  .sidebar{scrollbar-width:none}
   .sidebar::-webkit-scrollbar{display:none}
   .card{padding:18px 16px}
   details.acc .acc-body{padding:0 12px 14px}
@@ -172,15 +172,21 @@ textarea.final{min-height:220px}
   .del-btn{font-size:22px;padding:6px 14px;min-height:40px}
 
   .app-layout{flex-direction:column}
-  .sidebar{width:100%;height:auto;position:sticky;top:56px;z-index:90;display:flex;overflow-x:auto;padding:8px 8px;border-right:none;border-bottom:1px solid var(--border)}
+  /* 2026-12-18: on phones only the step tabs stay pinned. The logo bar scrolls away, so the two
+     pinned bars no longer cover a sixth of the screen, and the tabs are shorter with room between labels. */
+  .topbar{padding:0 16px;position:static}
+  .sidebar{width:100%;height:auto;position:sticky;top:0;z-index:90;display:flex;gap:2px;overflow-x:auto;overscroll-behavior-x:contain;padding:4px 8px 0;border-right:none;border-bottom:1px solid var(--border);box-shadow:0 1px 3px rgba(0,0,0,0.06);
+    /* Edge shadows show only while more steps sit off-screen on that side. */
+    background:linear-gradient(to right,#fff 30%,rgba(255,255,255,0)) left center/36px 100% no-repeat local,linear-gradient(to left,#fff 30%,rgba(255,255,255,0)) right center/36px 100% no-repeat local,radial-gradient(farthest-side at 0 50%,rgba(17,24,39,0.16),rgba(17,24,39,0)) left center/14px 100% no-repeat scroll,radial-gradient(farthest-side at 100% 50%,rgba(17,24,39,0.16),rgba(17,24,39,0)) right center/14px 100% no-repeat scroll,#fff}
   .sidebar-heading,.sidebar-divider,.sidebar-job,.sidebar-btn{display:none}
-  .nav-item{flex-direction:column;gap:4px;padding:8px 10px;border-left:none;border-bottom:3px solid transparent;min-width:76px}
+  .nav-item{flex:0 0 auto;flex-direction:column;gap:3px;padding:6px 12px 7px;border-left:none;border-bottom:3px solid transparent;min-width:72px;min-height:56px;justify-content:center}
   .nav-item.active{border-bottom-color:var(--pink)}
-  .nav-label{font-size:11px;text-align:center;white-space:nowrap}
+  .nav-num{width:24px;height:24px;font-size:11px}
+  .nav-label{font-size:12px;text-align:center;white-space:nowrap}
+  .link-btn{display:inline-block;padding:12px 0;font-size:13px}
   .main{padding:24px 16px 80px}
   .field-grid,.compare{grid-template-columns:1fr}
   .stats{grid-template-columns:1fr 1fr}
-  .topbar{padding:0 16px}
 }
 </style>
 <script>(function(w,r){w._rwq=r;w[r]=w[r]||function(){(w[r].q=w[r].q||[]).push(arguments)}})(window,'rewardful');</script>
@@ -234,7 +240,7 @@ textarea.final{min-height:220px}
 </script>
 
 <div class="topbar">
-  <div class="logo">VIRTUE<span>EASY</span></div>
+  <div class="logo">VIRTU<span>EASY</span></div>
   <div class="kit-badge">Get Hired Kit</div>
 </div>
 
