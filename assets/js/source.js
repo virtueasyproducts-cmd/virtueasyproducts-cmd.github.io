@@ -64,4 +64,14 @@
   }
   document.addEventListener("click", tag, true);
   document.addEventListener("auxclick", tag, true);
+
+  /* Also tag every buy link already on the page (Dec 23): a long-press, "open in browser" or copied
+   * link never fires a click, and 5 Starter Kit checkouts since Dec 21 arrived with no source. */
+  function tagAll() {
+    var links = document.querySelectorAll('a[href^="https://buy.stripe.com/"]');
+    for (var i = 0; i < links.length; i++) tag({ target: links[i] });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", tagAll);
+  else tagAll();
+  window.addEventListener("load", tagAll);
 })();
