@@ -59,7 +59,12 @@
 
   function tag(event) {
     var a = event.target && event.target.closest ? event.target.closest('a[href^="https://buy.stripe.com/"]') : null;
-    if (!a || /[?&]client_reference_id=/.test(a.href)) return;
+    if (!a) return;
+    /* A page may ship its $9 link with a placeholder id, nojs_<page> (Dec 24). Anything that loads the
+     * link without running this script (a crawler, a link preview) keeps the placeholder; a real
+     * visitor gets it swapped for their source here. */
+    if (/[?&]client_reference_id=nojs_/.test(a.href)) a.href = a.href.replace(/[?&]client_reference_id=nojs_[A-Za-z0-9_-]*/, "");
+    if (/[?&]client_reference_id=/.test(a.href)) return;
     a.href += (a.href.indexOf("?") < 0 ? "?" : "&") + "client_reference_id=" + src + "_" + page();
   }
   document.addEventListener("click", tag, true);
