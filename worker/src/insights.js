@@ -156,6 +156,9 @@ export async function buildInsights(apiKey, jobsService, deps) {
   const list = await ml(apiKey, '/campaigns?filter[status]=sent&limit=50');
   const digests = (list.data || [])
     .filter(c => (c.name || '').startsWith(DIGEST_PREFIX))
+    // This runs right after the weekly send. Nobody has opened that one yet, so
+    // counting it would read as a 0% open rate. Leave out anything under a day old.
+    .filter(c => Date.now() - new Date(c.finished_at || c.created_at).getTime() > 86400000)
     .sort((a, b) => new Date(b.finished_at || b.created_at) - new Date(a.finished_at || a.created_at));
 
   if (digests.length < MIN_SENDS) {

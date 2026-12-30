@@ -15,6 +15,7 @@ account_id = "2bfca046889b3aa600b9cf0f39228024"
 # trigger limit, so the biweekly engagement report piggybacks on this same
 # run and fires on even ISO weeks (see scheduled() in index.js).
 # Wrangler replaces worker config wholesale - dropping this deletes the cron.
+# Day 1 is SUNDAY in Cloudflare cron, not Monday, so this runs Sundays.
 [triggers]
 crons = ["0 12 * * 1"]
 

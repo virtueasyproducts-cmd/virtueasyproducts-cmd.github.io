@@ -30,6 +30,10 @@ export const WELCOME_GRACE_DAYS = 10;
 // email either repeats jobs the board already shows or skips jobs entirely.
 export const EARLY_ACCESS_DAYS = 7;
 
+// MailerLite takes at most 50 requests per batch call.
+const ML_BATCH_SIZE = 50;
+const MAX_PROMOTION_BATCHES = 5;
+
 const PINK = '#FF1F7A';
 const INK = '#111111';
 const MUTED = '#6b6b6b';
@@ -363,9 +367,7 @@ async function campaignExistsForWeek(apiKey, name) {
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 /**
- * MailerLite allows ~120 requests a minute. Promoting the backlog on the
- * first run means one call per subscriber, which blew straight through it:
- * 117 succeeded and the next 28 came back 429.
+ * MailerLite allows ~120 requests a minute.
  *
  * Paces every call and backs off when told to. Honours Retry-After when the
  * response carries it, since guessing shorter just burns the next attempt.
@@ -432,15 +434,37 @@ export async function syncDigestReady(apiKey) {
   // the sequence, which hid 28 rate-limit failures behind a plausible number.
   const inSequence = pending.length - due.length;
 
+  // Added in batches, never one call each. Cloudflare's free plan allows 50
+  // outside requests per run. On 2026-12-20 and 12-27 about 40 people were due,
+  // the one-by-one adds used up the allowance, and both the send and the alert
+  // email after it were refused. Anyone past the cap below waits a week.
   let added = 0;
   const failed = [];
-  for (const s of due) {
-    const res = await mlWithRetry(apiKey, `/subscribers/${s.id}/groups/${DIGEST_READY_GROUP_ID}`, { method: 'POST' });
-    if (res.ok) added++;
-    else {
-      failed.push(s.id);
-      console.error(`digest: could not add ${s.id} to digest group - HTTP ${res.status}`);
+  const batchable = due.slice(0, ML_BATCH_SIZE * MAX_PROMOTION_BATCHES);
+  for (let i = 0; i < batchable.length; i += ML_BATCH_SIZE) {
+    const chunk = batchable.slice(i, i + ML_BATCH_SIZE);
+    let responses = [];
+    try {
+      const res = await mlWithRetry(apiKey, '/batch', {
+        method: 'POST',
+        body: JSON.stringify({
+          requests: chunk.map(s => ({
+            method: 'POST',
+            path: `api/subscribers/${s.id}/groups/${DIGEST_READY_GROUP_ID}`,
+          })),
+        }),
+      }, 2);
+      if (res.ok) responses = res.body?.responses || [];
+      else console.error(`digest: promotion batch refused - HTTP ${res.status}`);
+    } catch (err) {
+      console.error(`digest: promotion batch failed - ${err.message}`);
     }
+    // Responses come back in request order. A missing one counts as failed.
+    chunk.forEach((s, n) => {
+      const code = responses[n]?.code;
+      if (code >= 200 && code < 300) added++;
+      else failed.push(s.id);
+    });
   }
 
   // Not fatal. A subscriber who misses this week's promotion gets picked up

@@ -202,48 +202,48 @@ export default {
       return;
     }
 
+    // Everything is awaited, not handed to waitUntil: awaited cron work gets 15
+    // minutes, while waitUntil work can be cut off after 30 seconds.
+    // The digest and its alert go first so the report below can never use up
+    // the 50 outside requests a run is allowed before the email is sent.
+    let result;
+    try {
+      result = await createAndSendDigest(env.MAILERLITE_API_KEY, env.JOBS);
+      if (result.status === 'sent') {
+        console.log(`digest: sent ${result.id} with ${result.count} jobs to ${result.audience?.eligible ?? '?'} subscribers`);
+      } else if (result.status === 'send_failed') {
+        console.error(`digest: built ${result.id} but the send failed - ${result.error}`);
+      } else {
+        console.log(`digest: skipped - ${result.reason}`);
+      }
+    } catch (err) {
+      // Surfaces in `wrangler tail` and Workers logs. A failed week means
+      // nothing went out, which the reminder below reports explicitly.
+      console.error(`digest: failed - ${err.message}`);
+      result = { status: 'failed', error: err.message };
+    }
+
+    // Reminder is best-effort and reported separately. A dead Resend key
+    // must not make a successful digest look like a failed one.
+    try {
+      const r = await sendReminder(env, result);
+      console.log(`reminder: ${r.skipped ? 'skipped - ' + r.skipped : 'sent to ' + r.to}`);
+    } catch (err) {
+      console.error(`reminder: failed - ${err.message}`);
+    }
+
     // Engagement report rides on this same weekly cron, every other Monday.
     // A second cron trigger is rejected by the account limit, and week
     // parity needs no stored state to stay on a fortnightly rhythm.
     if (isEvenIsoWeek(new Date())) {
-      ctx.waitUntil((async () => {
-        try {
-          const r = await buildInsights(env.MAILERLITE_API_KEY, env.JOBS, { fetchJobs, normalizeCategory });
-          const { subject, html } = renderInsightsEmail(r);
-          const sent = await sendEmail(env, subject, html);
-          console.log(`insights: ${r.status} (${r.sends} sends) - ${sent.skipped ? 'not emailed: ' + sent.skipped : 'emailed ' + sent.to}`);
-        } catch (err) {
-          console.error(`insights: failed - ${err.message}`);
-        }
-      })());
+      try {
+        const r = await buildInsights(env.MAILERLITE_API_KEY, env.JOBS, { fetchJobs, normalizeCategory });
+        const { subject, html } = renderInsightsEmail(r);
+        const sent = await sendEmail(env, subject, html);
+        console.log(`insights: ${r.status} (${r.sends} sends) - ${sent.skipped ? 'not emailed: ' + sent.skipped : 'emailed ' + sent.to}`);
+      } catch (err) {
+        console.error(`insights: failed - ${err.message}`);
+      }
     }
-
-    ctx.waitUntil((async () => {
-      let result;
-      try {
-        result = await createAndSendDigest(env.MAILERLITE_API_KEY, env.JOBS);
-        if (result.status === 'sent') {
-          console.log(`digest: sent ${result.id} with ${result.count} jobs to ${result.audience?.eligible ?? '?'} subscribers`);
-        } else if (result.status === 'send_failed') {
-          console.error(`digest: built ${result.id} but the send failed - ${result.error}`);
-        } else {
-          console.log(`digest: skipped - ${result.reason}`);
-        }
-      } catch (err) {
-        // Surfaces in `wrangler tail` and Workers logs. A failed week means
-        // nothing went out, which the reminder below reports explicitly.
-        console.error(`digest: failed - ${err.message}`);
-        result = { status: 'failed', error: err.message };
-      }
-
-      // Reminder is best-effort and reported separately. A dead Resend key
-      // must not make a successful digest look like a failed one.
-      try {
-        const r = await sendReminder(env, result);
-        console.log(`reminder: ${r.skipped ? 'skipped - ' + r.skipped : 'sent to ' + r.to}`);
-      } catch (err) {
-        console.error(`reminder: failed - ${err.message}`);
-      }
-    })());
   },
 };
