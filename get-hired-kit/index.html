@@ -46,7 +46,7 @@ src="https://www.facebook.com/tr?id=1552355892525925&ev=PageView&noscript=1"
 .dec-box textarea::placeholder{color:#666;opacity:1}
 .dec-row{margin-top:12px}
 .dec-hint{display:block;margin-top:8px;font-size:0.9375rem;line-height:1.4;color:var(--mute-d);text-align:center}
-.dec-hint a{display:inline-block;padding:10px 0;color:var(--paper);font-weight:600;text-decoration:underline;text-decoration-color:var(--pink);text-underline-offset:3px}
+.dec-hint .dec-try{border:0;background:transparent;font:inherit;cursor:pointer}.dec-hint a,.dec-hint .dec-try{display:inline-block;padding:10px 0;color:var(--paper);font-weight:600;text-decoration:underline;text-decoration-color:var(--pink);text-underline-offset:3px}
 .dec-err{margin-top:12px;padding:10px 14px 10px 12px;border-left:4px solid var(--warn);border-radius:0 var(--r-s) var(--r-s) 0;background:var(--warn-bg);font-size:0.9375rem;font-weight:600;line-height:1.35;color:var(--ink)}
 .dec-err:empty{display:none}
 .dec-out{display:none;margin-top:18px;gap:12px;scroll-margin-top:68px}
@@ -204,6 +204,7 @@ html.us .pay-us{display:inline} /* 2026-12-18: the US ad shows a weak opening ag
     </div>
     <a href="https://buy.stripe.com/7sYdR9diO8Qoafpc2OdAk06" class="btn pink wide" data-rewardful>Get the Kit</a>
     <p class="pay-local fine"><span class="pay-ph">About ₱320 or Rs 1,400. </span><span class="pay-us">Pay with any major debit or credit card. </span>Your kit opens the moment you pay, and you can sign in later with the same email.</p><p class="fine pay-ph">No credit card? Any Visa or Mastercard debit card works, like your GCash Card or Maya virtual card. In Pakistan, turn on international online payments in your bank or wallet app first.</p>
+    <p class="fine">Have a discount code? Enter it at checkout.</p>
     <p class="fine">Payments processed securely by Messick Marketing, the company behind Virtueasy.</p>
     <p class="fine">One payment, lifetime access, as many job posts as you like. No subscription. Already bought it? <a href="login">Sign in</a>.</p>
     <p class="quiet"><a href="#sample">See two real pages from inside the kit<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
@@ -236,7 +237,7 @@ html.us .pay-us{display:inline} /* 2026-12-18: the US ad shows a weak opening ag
     </div>
     <div class="dec-row">
       <button class="btn pink wide" id="dec-go" type="button">Decode this post<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-      <span class="dec-hint">No job post handy? <a href="/va-job-board">Grab one from the job board</a>.</span>
+      <span class="dec-hint">No job post handy? <button type="button" class="dec-try" id="dec-try">Try a sample post</button> or <a href="/va-job-board">grab one from the job board</a>.</span>
     </div>
     <p class="dec-err" id="dec-err" role="alert"></p>
     <div class="dec-out" id="dec-out" aria-live="polite"></div><div class="dec-card dec-share" id="kit-later" style="margin-top:24px"><h3>Not applying today?</h3><p>Get this decoder, the job board, the rate calculator and the client audit in one email. All four are free.</p><div class="mail"><input type="email" id="kit-mail" placeholder="you@email.com" autocomplete="email" inputmode="email" aria-label="Your email"><button type="button" class="solid" id="kit-mail-go">Send them</button></div><p class="ok" id="kit-mail-ok" role="status"></p><p class="dim" style="margin-top:10px">Job tips now and then. Unsubscribe anytime.</p></div><script>/* 2026-12-19: most visitors land here from the US ad and leave. This lets them take the free tools, then welcome email 2 offers the kit. Same form as /start. Hidden once a decoder result shows its own box. */(function(){var box=document.getElementById("kit-later"),i=document.getElementById("kit-mail"),b=document.getElementById("kit-mail-go"),o=document.getElementById("kit-mail-ok");if(!box||!i||!b)return;function go(){var e=(i.value||"").trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)){o.textContent="Enter a valid email address.";i.focus();return}b.disabled=true;o.textContent="";var d=new FormData();d.append("fields[email]",e);d.append("ml-submit","1");fetch("https://assets.mailerlite.com/jsonp/2199748/forms/185198994698273934/subscribe",{method:"POST",body:d}).then(function(r){if(!r.ok)throw new Error("bad status");return r.json().catch(function(){return{success:true}})}).then(function(j){if(j&&j.success===false)throw new Error("rejected");o.textContent="Done. Check your inbox for the four tools.";i.disabled=true;try{if(window.fbq)fbq("track","Lead",{content_name:"kit_page"})}catch(x){}try{if(window.clarity)clarity("event","ghk_page_signup")}catch(x){}}).catch(function(){o.textContent="That did not go through. Try again in a moment.";b.disabled=false})}b.addEventListener("click",go);i.addEventListener("keydown",function(k){if(k.key==="Enter"){k.preventDefault();go()}});document.getElementById("dec-go").addEventListener("click",function(){setTimeout(function(){if(document.getElementById("dec-out").classList.contains("show"))box.style.display="none"},0)})})();</script>
@@ -286,16 +287,16 @@ html.us .pay-us{display:inline} /* 2026-12-18: the US ad shows a weak opening ag
     h+='<div class="dec-card dec-lock"><h3>Your application draft</h3><p class="first">'+esc(first)+'</p><p class="dim">That is line one. Line two is one real example of your own, even a small one.</p><p class="dim" style="margin-top:0.6rem">The kit lays out the rest from this post and marks the parts only you can fill in. It also has 20 interview answers, 6 test tasks and 5 follow-up messages.</p><div class="dec-lock-cta"><a href="https://buy.stripe.com/7sYdR9diO8Qoafpc2OdAk06" data-rewardful id="dec-unlock">Get the whole kit, $5</a><small class="once">$5 once. Not per application.</small><small>Paste in every job post you apply to, as many as you like.</small><small class="pay-local"><span class="pay-ph">About ₱320 or Rs 1,400. </span><span class="pay-us">Pay with any major debit or credit card. </span>Your kit opens the moment you pay, and you can sign in later with the same email.</small><small class="pay-ph">No credit card? Any Visa or Mastercard debit card works, like your GCash Card or Maya virtual card.</small></div></div>';
     return h;
   }
-  var LAST=null,POSTN=0;
+  var LAST=null,POSTN=0;/* Sample post, the same one /start uses (2026-12-31): a visitor on a phone has nothing to paste. It is never saved as the visitor's own job post. */var SAMPLE=["Part-time Virtual Assistant, 20 hours per week","","We are a small real estate team in Austin. We need a reliable VA to keep our inbox and calendar under control.","","What you will do:","- Clear the team inbox every morning and reply to routine questions","- Keep the calendar up to date and book showings","- Update client records every afternoon","- Build a simple weekly report","","Tools we use: Gmail, Google Calendar, Calendly, Follow Up Boss and Google Sheets.","Hours: mornings, Central time.","Pay: $8 to $12 per hour, paid weekly.","","To apply, start your message with the word Bluebonnet so we know you read this. Tell us which of these tools you have used before."].join("\n");document.getElementById("dec-try").addEventListener("click",function(){input.value=SAMPLE;err.textContent="";input.scrollTop=0;try{document.getElementById("dec-go").focus({preventScroll:true})}catch(e){}try{if(window.clarity)clarity("event","ghk_decoder_sample")}catch(e){}});
   var input=document.getElementById("dec-in"), out=document.getElementById("dec-out"), err=document.getElementById("dec-err");
   document.getElementById("dec-go").addEventListener("click",function(){
     var t=(input.value||"").trim();
     if(t.length<120){err.textContent="Paste the whole job post, at least a few lines, so there is something to decode.";input.focus();return;}
     err.textContent="";
     LAST=decode(t);POSTN=0;out.innerHTML=render(LAST)+SHARE;out.classList.add("show");
-    try{localStorage.setItem("ghk-last-post",t.slice(0,8000));localStorage.removeItem("ve-apply")}catch(e){}
+    if(t!==SAMPLE)try{localStorage.setItem("ghk-last-post",t.slice(0,8000));localStorage.removeItem("ve-apply")}catch(e){}
     try{if(window.clarity)clarity("event","ghk_decoder_run")}catch(e){}
-    try{if(window.fbq)fbq("trackCustom","DecoderRun")}catch(e){}
+    try{if(window.fbq)fbq("trackCustom","DecoderRun",{sample:t===SAMPLE})}catch(e){}
     out.scrollIntoView({behavior:"smooth",block:"start"});
   });
   out.addEventListener("click",function(e){if(e.target&&e.target.id==="dec-unlock"){try{if(window.clarity)clarity("event","ghk_decoder_unlock_click")}catch(x){}}});
